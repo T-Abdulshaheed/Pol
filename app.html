@@ -1974,10 +1974,23 @@
     document.addEventListener('click', (e) => {
       if (!e.target.closest('#header-lang-btn') && !e.target.closest('#gate-lang-wrap') && !e.target.closest('.lang-menu-pop')) {
         closeLangMenus();
-        closeProfileModal();
-        closeReportModal();
       }
     });
+
+    (function setupModalBackdropClose() {
+      const pm = document.getElementById('profile-modal');
+      if (pm) {
+        pm.addEventListener('click', (e) => {
+          if (e.target === pm) closeProfileModal();
+        });
+      }
+      const rm = document.getElementById('report-modal');
+      if (rm) {
+        rm.addEventListener('click', (e) => {
+          if (e.target === rm) closeReportModal();
+        });
+      }
+    })();
 
     function syncCertDefaultsForLanguage(prevLang, nextLang) {
       const titleEl = document.getElementById('cert-title-input');

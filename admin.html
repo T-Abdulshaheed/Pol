@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>پانێڵی بەڕێوەبردن - بڵاوکردنەوەی پۆست</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #f4f6f8;
+      color: #1f2937;
+      max-width: 720px;
+      margin: 40px auto;
+      padding: 0 16px;
+      line-height: 1.6;
+    }
+    .card {
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      margin-bottom: 24px;
+    }
+    h2, h3 {
+      margin-top: 0;
+      color: #111827;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0 16px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 16px;
+      font-family: inherit;
+      box-sizing: border-box;
+    }
+    button {
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    button:hover {
+      background-color: #1d4ed8;
+    }
+    .btn-logout {
+      background-color: #6b7280;
+      float: left;
+      padding: 8px 14px;
+      font-size: 14px;
+    }
+    .btn-delete {
+      background-color: #dc2626;
+      padding: 6px 12px;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+    .btn-delete:hover {
+      background-color: #b91c1c;
+    }
+    .hidden {
+      display: none;
+    }
+    .status {
+      margin-top: 12px;
+      font-weight: bold;
+    }
+    .post-item {
+      border-bottom: 1px solid #e5e7eb;
+      padding: 14px 0;
+    }
+    .post-item:last-child {
+      border-bottom: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- بەشی چوونەژوورەوە -->
+  <div id="login-section" class="card">
+    <h2>چوونەژوورەوەی بەڕێوەبەر</h2>
+    <form id="login-form">
+      <label for="admin-email">ئیمێڵی ئەدمین</label>
+      <input type="email" id="admin-email" placeholder="example@gmail.com" required />
+
+      <label for="admin-password">وشەی نهێنی</label>
+      <input type="password" id="admin-password" placeholder="••••••••" required />
+
+      <button type="submit">چوونەژوورەوە</button>
+    </form>
+    <p id="login-status" class="status"></p>
+  </div>
+
+  <!-- بەشی نووسینی پۆست (تەنها دوای چوونەژوورەوە دەردەکەوێت) -->
+  <div id="admin-section" class="hidden">
+    <div class="card">
+      <button id="logout-btn" class="btn-logout">چوونەدەرەوە</button>
+      <h2>بڵاوکردنەوەی پۆستی نوێ</h2>
+      <form id="post-form">
+        <label for="post-title">ناونیشانی بابەت</label>
+        <input type="text" id="post-title" placeholder="ناونیشان لێرە بنووسە..." required />
+
+        <label for="post-content">ناوەڕۆک و زانیارییەکان</label>
+        <textarea id="post-content" rows="6" placeholder="دەقی پۆستەکە لێرە بنووسە..." required></textarea>
+
+        <button type="submit" id="publish-btn">بڵاوکردنەوە</button>
+      </form>
+      <p id="post-status" class="status"></p>
+    </div>
+
+    <div class="card">
+      <h3>پۆستە بڵاوکراوەکان</h3>
+      <div id="admin-posts-list">بارکردن...</div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { 
+      getAuth, 
+      signInWithEmailAndPassword, 
+      onAuthStateChanged, 
+      signOut 
+    } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+    import { 
+      getFirestore, 
+      collection, 
+      addDoc, 
+      deleteDoc, 
+      doc, 
+      query, 
+      orderBy, 
+      onSnapshot, 
+      serverTimestamp 
+    } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+    // ١. زانیارییەکانی پڕۆژەکەت لە Firebase لێرە دابنێ
+    const firebaseConfig = {
+      apiKey: "AIzaSyARX-VBOow64TBmcPwZoy48_UzAYtdp9Yc",
+      authDomain: "pol-site.firebaseapp.com",
+      projectId: "pol-site"
+    };
+
+    // ٢. ئیمێڵی تایبەتی خۆت لێرە بنووسە تا تەنها تۆ ڕێگەت پێ بدرێت
+    const ADMIN_EMAIL = "shahidsenamoky@gmai.com";
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const loginSection = document.getElementById("login-section");
+    const adminSection = document.getElementById("admin-section");
+    const loginStatus = document.getElementById("login-status");
+    const postStatus = document.getElementById("post-status");
+
+    // پشکنینی دۆخی چوونەژوورەوە
+    onAuthStateChanged(auth, (user) => {
+      if (user && user.email === ADMIN_EMAIL) {
+        loginSection.classList.add("hidden");
+        adminSection.classList.remove("hidden");
+        loadAdminPosts();
+      } else {
+        if (user) {
+          signOut(auth);
+          loginStatus.textContent = "ئەم ئیمێڵە دەسەڵاتی بەڕێوەبردنی نییە.";
+          loginStatus.style.color = "#dc2626";
+        }
+        loginSection.classList.remove("hidden");
+        adminSection.classList.add("hidden");
+      }
+    });
+
+    // چوونەژوورەوە
+    document.getElementById("login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("admin-email").value.trim();
+      const password = document.getElementById("admin-password").value;
+
+      if (email !== ADMIN_EMAIL) {
+        loginStatus.textContent = "تەنها ئیمێڵی ئەدمین ڕێگەپێدراوە.";
+        loginStatus.style.color = "#dc2626";
+        return;
+      }
+
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        loginStatus.textContent = "";
+      } catch (error) {
+        loginStatus.textContent = "هەڵە لە چوونەژوورەوە: " + error.message;
+        loginStatus.style.color = "#dc2626";
+      }
+    });
+
+    // چوونەدەرەوە
+    document.getElementById("logout-btn").addEventListener("click", () => {
+      signOut(auth);
+    });
+
+    // ناردنی پۆستی نوێ بۆ Firestore
+    document.getElementById("post-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const title = document.getElementById("post-title").value.trim();
+      const content = document.getElementById("post-content").value.trim();
+      const publishBtn = document.getElementById("publish-btn");
+
+      publishBtn.disabled = true;
+      postStatus.textContent = "خەریکی بڵاوکردنەوەیە...";
+      postStatus.style.color = "#2563eb";
+
+      try {
+        await addDoc(collection(db, "posts"), {
+          title: title,
+          content: content,
+          createdAt: serverTimestamp()
+        });
+        document.getElementById("post-form").reset();
+        postStatus.textContent = "پۆستەکە بە سەرکەوتوویی بڵاوکرایەوە!";
+        postStatus.style.color = "#16a34a";
+      } catch (error) {
+        postStatus.textContent = "هەڵە لە بڵاوکردنەوە: " + error.message;
+        postStatus.style.color = "#dc2626";
+      } finally {
+        publishBtn.disabled = false;
+      }
+    });
+
+    // پیشاندان و سڕینەوەی پۆستەکان لە پانێڵی ئەدمین
+    function loadAdminPosts() {
+      const q = query(collection(db, "posts"), orderBy("createdAt", "desc"));
+      onSnapshot(q, (snapshot) => {
+        const list = document.getElementById("admin-posts-list");
+        list.innerHTML = "";
+        if (snapshot.empty) {
+          list.innerHTML = "<p>هیچ پۆستێک بڵاونەکراوەتەوە.</p>";
+          return;
+        }
+        snapshot.forEach((postDoc) => {
+          const post = postDoc.data();
+          const div = document.createElement("div");
+          div.className = "post-item";
+          
+          const h4 = document.createElement("h4");
+          h4.style.margin = "0 0 6px";
+          h4.textContent = post.title;
+
+          const p = document.createElement("p");
+          p.style.margin = "0";
+          p.textContent = post.content;
+
+          const delBtn = document.createElement("button");
+          delBtn.className = "btn-delete";
+          delBtn.textContent = "سڕینەوە";
+          delBtn.onclick = async () => {
+            if (confirm("دڵنیایت لە سڕینەوەی ئەم پۆستە؟")) {
+              await deleteDoc(doc(db, "posts", postDoc.id));
+            }
+          };
+
+          div.appendChild(h4);
+          div.appendChild(p);
+          div.appendChild(delBtn);
+          list.appendChild(div);
+        });
+      });
+    }
+  </script>
+</body>
+</html>

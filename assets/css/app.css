@@ -1,0 +1,340 @@
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: radial-gradient(circle at top right, #EEF4F2 0%, #F4F5F2 55%, #ECEFE9 100%);
+  color: #16252B;
+  font-family: 'Vazirmatn', 'Noto Sans Arabic', Tahoma, Arial, sans-serif;
+}
+
+/* Full-screen desktop app shell fitting inside 100dvh without outer vertical scrolling */
+#app-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+#app-shell.hidden,
+#auth-gate.hidden {
+  display: none !important;
+}
+
+#main-workspace {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.tab-panel {
+  display: none;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.tab-panel.active {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Soft elevated cards matching the calm smartboard aesthetic */
+.calm-card {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(203, 213, 225, 0.72);
+  box-shadow: 0 10px 30px -12px rgba(22, 37, 43, 0.08), 0 2px 6px rgba(22, 37, 43, 0.03);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(226, 232, 240, 0.45);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb {
+  background: #A9BBC0;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #1B5E63;
+}
+
+/* Tactile smartboard button transitions */
+.smart-btn {
+  transition: transform 0.13s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+}
+.smart-btn:active {
+  transform: scale(0.97);
+}
+
+/* Slide-over navigation drawer items */
+.nav-tab {
+  color: #334850;
+  border: 1px solid transparent;
+  width: 100%;
+  justify-content: flex-start;
+  text-align: right;
+}
+.nav-tab:hover:not(.nav-tab-active) {
+  background: #F1F5F4;
+  color: #16252B;
+}
+.nav-tab-active {
+  background: linear-gradient(135deg, #1B5E63 0%, #154B4F 100%);
+  color: #FFFFFF !important;
+  box-shadow: 0 8px 18px -6px rgba(27, 94, 99, 0.48);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+#nav-drawer-backdrop {
+  transition: opacity 0.22s ease;
+}
+#nav-drawer {
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+html[dir="rtl"] #nav-drawer.drawer-closed {
+  transform: translateX(100%);
+}
+html[dir="ltr"] #nav-drawer {
+  right: auto;
+  left: 0;
+  border-left-width: 0;
+  border-right-width: 1px;
+}
+html[dir="ltr"] #nav-drawer.drawer-closed {
+  transform: translateX(-100%);
+}
+html[dir="ltr"] .nav-tab {
+  text-align: left;
+}
+html[dir="ltr"] #menu-posts-dot {
+  left: auto;
+  right: -0.25rem;
+}
+html[dir="ltr"] #auth-modal-close-btn {
+  left: auto;
+  right: 1rem;
+}
+html[dir="ltr"] #post-lightbox-close {
+  left: auto;
+  right: 1.25rem;
+}
+html[dir="ltr"] #toast-container {
+  left: auto;
+  right: 1rem;
+}
+html[dir="ltr"] #gate-lang-wrap {
+  left: auto;
+  right: 1rem;
+}
+html[dir="rtl"] .lang-menu-pop {
+  left: 0;
+  right: auto;
+}
+html[dir="ltr"] .lang-menu-pop {
+  right: 0;
+  left: auto;
+}
+html[dir="ltr"] .cert-footer-sig {
+  text-align: left;
+}
+html[dir="ltr"] .cert-footer-date {
+  text-align: right;
+}
+
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(0.94) translateY(6px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+.animate-pop {
+  animation: popIn 0.28s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+}
+
+@keyframes pulseAlert {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.45); }
+  50% { transform: scale(1.012); box-shadow: 0 0 0 14px rgba(220, 38, 38, 0); }
+}
+.noise-alert-active {
+  animation: pulseAlert 1.15s infinite;
+}
+
+/* ==================== MODERN LUXURY STAR CERTIFICATE ==================== */
+.modern-cert-outer {
+  position: relative;
+  background: linear-gradient(145deg, #FFFDF9 0%, #FCF6E9 50%, #F5E9D2 100%);
+  border-radius: 26px;
+  padding: 12px;
+  box-shadow:
+    0 24px 55px -16px rgba(62, 23, 15, 0.25),
+    0 4px 16px rgba(126, 46, 34, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  border: 2.5px solid #7E2E22;
+  overflow: hidden;
+}
+
+.modern-cert-inner {
+  position: relative;
+  border-radius: 18px;
+  border: 1.5px solid rgba(200, 146, 54, 0.65);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.88) 0%, rgba(252, 246, 233, 0.52) 55%, rgba(244, 231, 206, 0.45) 100%);
+  overflow: hidden;
+}
+
+/* Subtle modern corner brackets */
+.cert-bracket {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  pointer-events: none;
+  z-index: 3;
+}
+.cert-bracket.tr { top: 12px; right: 12px; border-top: 3px solid #7E2E22; border-right: 3px solid #7E2E22; border-top-right-radius: 10px; }
+.cert-bracket.tl { top: 12px; left: 12px; border-top: 3px solid #7E2E22; border-left: 3px solid #7E2E22; border-top-left-radius: 10px; }
+.cert-bracket.br { bottom: 12px; right: 12px; border-bottom: 3px solid #7E2E22; border-right: 3px solid #7E2E22; border-bottom-right-radius: 10px; }
+.cert-bracket.bl { bottom: 12px; left: 12px; border-bottom: 3px solid #7E2E22; border-left: 3px solid #7E2E22; border-bottom-left-radius: 10px; }
+
+.cert-name-underline {
+  height: 4px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, transparent 0%, #C89236 18%, #7E2E22 50%, #C89236 82%, transparent 100%);
+}
+
+.cert-capsule {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(126, 46, 34, 0.22);
+  box-shadow: 0 4px 12px -4px rgba(92, 31, 22, 0.1);
+  backdrop-filter: blur(6px);
+}
+
+/* Clean landscape print styles for ONLY the certificate */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 8mm;
+  }
+  html, body {
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #FFFFFF !important;
+  }
+  #auth-gate,
+  #gate-lang-wrap,
+  #app-shell,
+  #confirm-modal,
+  #class-modal,
+  #profile-modal,
+  #report-modal,
+  #pwa-modal,
+  #post-lightbox-modal,
+  #auth-modal,
+  #nav-drawer-backdrop,
+  #nav-drawer,
+  #toast-container,
+  #cert-confetti-canvas,
+  #cert-fullscreen-actions {
+    display: none !important;
+  }
+  #cert-fullscreen-overlay {
+    display: flex !important;
+    position: static !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: 190mm !important;
+    max-height: 190mm !important;
+    background: #FFFFFF !important;
+    backdrop-filter: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    align-items: stretch !important;
+    justify-content: stretch !important;
+  }
+  #cert-fullscreen-stage {
+    display: flex !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    box-shadow: none !important;
+  }
+  #cert-fullscreen-stage *,
+  .modern-cert-outer,
+  .modern-cert-inner {
+    animation: none !important;
+    transition: none !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .modern-cert-outer {
+    width: 100% !important;
+    height: 100% !important;
+    box-shadow: none !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+  .modern-cert-inner {
+    width: 100% !important;
+    height: 100% !important;
+  }
+  /* Report Print Mode (when printing Class Report instead of Certificate) */
+  body.printing-report #cert-fullscreen-overlay {
+    display: none !important;
+  }
+  body.printing-report #report-modal {
+    display: block !important;
+    position: static !important;
+    inset: auto !important;
+    background: #FFFFFF !important;
+    backdrop-filter: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+  body.printing-report #report-modal-box {
+    max-width: none !important;
+    max-height: none !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    animation: none !important;
+  }
+  body.printing-report #report-modal-scroll {
+    overflow: visible !important;
+    max-height: none !important;
+  }
+  body.printing-report .no-print {
+    display: none !important;
+  }
+  body.printing-report * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}

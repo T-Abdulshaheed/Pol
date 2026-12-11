@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مەرجەکانی بەکارهێنان — پۆلەکەم</title>
+  <meta name="theme-color" content="#1B5E63" />
+  <link id="site-favicon" rel="icon" type="image/svg+xml" />
+
+  <!-- Kurdish-Friendly Fonts: Vazirmatn & Noto Sans Arabic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800;900&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Vazirmatn"', '"Noto Sans Arabic"', 'Tahoma', 'Arial', 'sans-serif']
+          },
+          colors: {
+            calm: {
+              bg: '#F3F5F2',
+              surface: '#FFFFFF',
+              ink: '#16252B',
+              muted: '#5B6F76',
+              teal: '#1B5E63',
+              tealDark: '#13464A',
+              tealSoft: '#E4F1F2',
+              sienna: '#7E2E22',
+              siennaDark: '#5C1F16',
+              gold: '#C89236',
+              beige: '#FCF7EC'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top right, #EEF4F2 0%, #F4F5F2 55%, #ECEFE9 100%);
+      color: #16252B;
+      font-family: 'Vazirmatn', 'Noto Sans Arabic', Tahoma, Arial, sans-serif;
+    }
+    .calm-card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(203, 213, 225, 0.72);
+      box-shadow: 0 10px 30px -12px rgba(22, 37, 43, 0.08), 0 2px 6px rgba(22, 37, 43, 0.03);
+    }
+    .smart-btn {
+      transition: transform 0.13s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.16s ease, background-color 0.16s ease, opacity 0.16s ease;
+    }
+    .smart-btn:active { transform: scale(0.97); }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.95) translateY(6px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop { animation: popIn 0.25s cubic-bezier(0.2, 0.9, 0.3, 1) forwards; }
+    html[dir="rtl"] .lang-menu-pop { left: 0; right: auto; }
+    html[dir="ltr"] .lang-menu-pop { right: 0; left: auto; }
+  </style>
+</head>
+<body class="antialiased flex flex-col min-h-screen">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <a href="./index.html" class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-calm-teal to-calm-tealDark text-white flex items-center justify-center shadow-md shadow-calm-teal/20">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+          </svg>
+        </div>
+        <span class="text-lg font-black text-calm-ink" data-chrome="brand_name">پۆلەکەم</span>
+      </a>
+
+      <div class="flex items-center gap-2">
+        <!-- Language Switcher -->
+        <div class="relative">
+          <button id="lang-btn" type="button" onclick="toggleLangMenu(event);" aria-label="Language"
+            class="smart-btn flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-calm-ink border border-slate-200 font-black text-xs">
+            <svg class="w-4 h-4 text-calm-teal shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 010 18M12 3a14.5 14.5 0 000 18" />
+            </svg>
+            <span id="lang-code-badge" dir="ltr" class="tracking-wider">KU</span>
+          </button>
+          <div id="lang-menu" class="lang-menu-pop hidden absolute top-full mt-1.5 w-36 bg-white rounded-2xl shadow-xl border border-slate-200/90 p-1.5 z-50 animate-pop">
+            <button type="button" data-lang-opt="ckb" onclick="setSiteLang('ckb');" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-extrabold hover:bg-slate-100 text-calm-ink"><span>کوردی</span><span class="lang-check hidden text-calm-teal">✓</span></button>
+            <button type="button" data-lang-opt="ar" onclick="setSiteLang('ar');" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-extrabold hover:bg-slate-100 text-calm-ink"><span>العربية</span><span class="lang-check hidden text-calm-teal">✓</span></button>
+            <button type="button" data-lang-opt="en" onclick="setSiteLang('en');" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-extrabold hover:bg-slate-100 text-calm-ink"><span>English</span><span class="lang-check hidden text-calm-teal">✓</span></button>
+          </div>
+        </div>
+
+        <a href="./index.html" class="hidden sm:inline-flex smart-btn px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs sm:text-sm" data-chrome="back_home">گەڕانەوە بۆ سەرەکی</a>
+        <a href="./app.html" class="smart-btn px-4 py-2 rounded-xl bg-gradient-to-l from-calm-teal to-calm-tealDark hover:opacity-95 text-white font-black text-xs sm:text-sm shadow-sm" data-chrome="open_app">چوونە ناو بەرنامە</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Legal Document -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <!-- Legal Navigation Pills -->
+    <div class="flex flex-wrap items-center gap-2 mb-6">
+      <a href="./privacy.html" class="smart-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 hover:bg-slate-200 text-slate-700 transition" data-chrome="nav_privacy">سیاسەتی پاراستنی نهێنی</a>
+      <a href="./terms.html" class="smart-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-black bg-calm-teal text-white shadow-xs" data-chrome="nav_terms">مەرجەکانی بەکارهێنان</a>
+      <a href="./refund.html" class="smart-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 hover:bg-slate-200 text-slate-700 transition" data-chrome="nav_refund">سیاسەتی گەڕاندنەوەی پارە</a>
+    </div>
+
+    <article class="calm-card rounded-3xl p-6 sm:p-10">
+      <div class="pb-6 mb-6 border-b border-slate-100">
+        <span id="legal-badge" class="inline-block px-3.5 py-1 rounded-full bg-calm-tealSoft text-calm-tealDark text-xs font-black mb-3"></span>
+        <h1 id="legal-heading" class="text-2xl sm:text-4xl font-black text-calm-ink leading-tight mb-2"></h1>
+        <div class="text-xs font-extrabold text-calm-muted" data-chrome="updated_label">دوایین نوێکردنەوە: ١١ی کانوونی یەکەمی ٢٠٢٦</div>
+      </div>
+
+      <p id="legal-intro" class="text-sm sm:text-base font-bold text-slate-700 leading-relaxed mb-7"></p>
+
+      <div id="legal-sections" class="space-y-6"></div>
+    </article>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white/95 border-t border-slate-200/80 py-6 mt-auto">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-3 text-xs font-extrabold text-calm-muted">
+      <span data-chrome="rights">© ٢٠٢٦ پۆلەکەم — دروستکراوە لەلایەن مامۆستا عبدالشهید. هەموو مافەکان پارێزراون.</span>
+      <a href="mailto:support@polakam.com" dir="ltr" class="text-calm-teal hover:underline">support@polakam.com</a>
+    </div>
+  </footer>
+
+  <script>
+    (function initSiteFavicon() {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><defs><linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1B5E63"/><stop offset="100%" stop-color="#113B3F"/></linearGradient><linearGradient id="gd" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FDE68A"/><stop offset="55%" stop-color="#C89236"/><stop offset="100%" stop-color="#7E2E22"/></linearGradient></defs><rect x="16" y="16" width="480" height="480" rx="110" fill="url(#bg)"/><rect x="30" y="30" width="452" height="452" rx="96" fill="none" stroke="#FDE68A" stroke-opacity="0.35" stroke-width="5"/><rect x="88" y="120" width="336" height="215" rx="26" fill="#FCF7EC" stroke="#7E2E22" stroke-width="10"/><rect x="110" y="142" width="292" height="171" rx="14" fill="#FFFFFF"/><path d="M206 335 L182 396 M306 335 L330 396 M158 396 H354" stroke="#FDE68A" stroke-width="14" stroke-linecap="round"/><circle cx="182" cy="228" r="52" fill="#FCF7EC" stroke="url(#gd)" stroke-width="7"/><path d="M182 188 L193 211 L218 214.5 L200 232 L204.5 257 L182 245 L159.5 257 L164 232 L146 214.5 L171 211 Z" fill="url(#gd)"/><rect x="256" y="182" width="120" height="18" rx="9" fill="#1B5E63"/><rect x="256" y="218" width="102" height="14" rx="7" fill="#94A3B8"/><rect x="256" y="248" width="114" height="14" rx="7" fill="#CBD5E1"/></svg>`;
+      const href = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      const fav = document.getElementById('site-favicon');
+      if (fav) fav.href = href;
+    })();
+    const LANG_STORAGE_KEY = 'polakam_lang';
+    const LANG_CODES = { ckb: 'KU', ar: 'AR', en: 'EN' };
+    const CHROME = {"ckb": {"brand_name": "پۆلەکەم", "back_home": "گەڕانەوە بۆ سەرەکی", "open_app": "چوونە ناو بەرنامە", "nav_privacy": "سیاسەتی پاراستنی نهێنی", "nav_terms": "مەرجەکانی بەکارهێنان", "nav_refund": "سیاسەتی گەڕاندنەوەی پارە", "updated_label": "دوایین نوێکردنەوە: ١١ی کانوونی یەکەمی ٢٠٢٦", "rights": "© ٢٠٢٦ پۆلەکەم — دروستکراوە لەلایەن مامۆستا عبدالشهید. هەموو مافەکان پارێزراون."}, "ar": {"brand_name": "صفي", "back_home": "العودة للرئيسية", "open_app": "افتح البرنامج", "nav_privacy": "سياسة الخصوصية", "nav_terms": "شروط الاستخدام", "nav_refund": "سياسة الاسترداد", "updated_label": "آخر تحديث: 11 ديسمبر 2026", "rights": "© 2026 صفي — تطوير أ. عبدالشهيد. جميع الحقوق محفوظة."}, "en": {"brand_name": "My Class", "back_home": "Back to Home", "open_app": "Launch App", "nav_privacy": "Privacy Policy", "nav_terms": "Terms of Service", "nav_refund": "Refund Policy", "updated_label": "Last Updated: December 11, 2026", "rights": "© 2026 My Class — Created by Mr. Abdulshaheed. All rights reserved."}};
+    const PAGE = {"ckb": {"page_title": "مەرجەکانی بەکارهێنان — پۆلەکەم", "badge": "مەرج و ڕێساکان", "heading": "مەرجەکانی بەکارهێنان (Terms of Service)", "intro": "بە دروستکردنی هەژمار یان بەکارهێنانی پلاتفۆرمی «پۆلەکەم» (My Class)، تۆ ڕەزامەندی لەسەر ئەم مەرجانەی خوارەوە دەردەبڕیت.", "sections": [{"title": "١. پێناسەی خزمەتگوزاری", "items": ["«پۆلەکەم» پلاتفۆرمێکی دیجیتاڵیی بەڕێوەبردنی پۆل و تەختەی زیرەکە کە ئامرازەکانی هەڵبژاردنی قوتابی، خاڵدان، گرووپ، پێوەری دەنگ، کاتژمێر، مەیدانی پێشبڕکێ و بڕوانامە پێشکەش دەکات."]}, {"title": "٢. هەژمار و مۆڵەتی کۆدی چالاککردنی ساڵانە", "items": ["بۆ بەکارهێنانی بەرنامەکە پێویستت بە هەژمارێکی ئیمێڵی دروست و کۆدی چالاککردنی ساڵانە هەیە.", "هەر کۆدێکی چالاککردن تەنها بۆ یەک هەژمار و بۆ ماوەی ٣٦٥ ڕۆژ لە ڕێکەوتی چالاککردنەوە کار دەکات.", "دوای چالاککردنی کۆدەکە لەسەر ئیمێڵێک، ناتوانرێت هەمان کۆد بگوازرێتەوە بۆ ئیمێڵێکی تر یان بفرۆشرێتەوە.", "خاوەنی هەژمار دەتوانێت بە هەمان ئیمێڵ لەسەر ئامێرە کەسییەکانی خۆی (مۆبایل، کۆمپیوتەر، تەختەی زیرەک) داخڵ ببێت، بەڵام هاوبەشکردنی یەک هەژمار لە نێوان چەندین مامۆستای جیاوازدا ڕێگەپێدراو نییە."]}, {"title": "٣. بەکارهێنانی گونجاو و بەرپرسیارێتی", "items": ["بەکارهێنەر بەرپرسیارە لە پاراستنی وشەی نهێنیی هەژمارەکەی و دروستیی ئەو ناوەڕۆکەی لە پۆل و پێشبڕکێکاندا تۆماری دەکات.", "هەر هەوڵێک بۆ تێکدانی سیستەم، فێڵکردن لە کۆدەکان، یان بەکارهێنانی نایاسایی دەبێتە هۆی ڕاگرتنی هەژمارەکە لەلایەن بەڕێوەبەرەوە."]}, {"title": "٤. خاوەندارێتیی فیکری و نوێکردنەوە", "items": ["هەموو دیزاین، کۆد، لۆگۆ و نیشانەی بازرگانیی «پۆلەکەم» موڵکی خاوەن پڕۆژەکەیە؛ کۆپیکردن یان دووبارە بڵاوکردنەوەی سەرچاوەی پڕۆژەکە بێ مۆڵەتی نووسراو قەدەغەیە.", "ئێمە مافی باشترکردن و نوێکردنەوەی تایبەتمەندییەکانمان هەیە بۆ پێشکەشکردنی باشترین ئەزموون بۆ مامۆستایان."]}, {"title": "٥. پەیوەندی و گۆڕانکاری لە مەرجەکاندا", "items": ["لە ئەگەری هەر گۆڕانکارییەکی بەرچاودا، مێژووی دوایین نوێکردنەوە لە سەرەوەی ئەم پەڕەیە دەگۆڕدرێت.", "بۆ هەر پرسیارێک سەبارەت بەم مەرجانە پەیوەندی بکە بە: support@polakam.com."]}]}, "ar": {"page_title": "شروط الاستخدام — صفي", "badge": "الشروط والأحكام", "heading": "شروط الاستخدام (Terms of Service)", "intro": "بإنشاء حساب أو استخدام منصة «صفي» (My Class)، فإنك توافق على الالتزام بشروط الاستخدام الموضحة أدناه.", "sections": [{"title": "1. وصف الخدمة", "items": ["«صفي» منصة رقمية لإدارة الصف والسبورة الذكية توفر أدوات اختيار الطلاب، النقاط، المجموعات، مقياس الضوضاء، المؤقت، ساحة المسابقات وشهادات التقدير."]}, {"title": "2. الحساب وترخيص كود التفعيل السنوي", "items": ["يتطلب الوصول الكامل إلى البرنامج تسجيل الدخول ببريد إلكتروني صحيح وتفعيل كود سنوي صالح.", "يعمل كل كود تفعيل لحساب واحد فقط ولمدة 365 يومًا تبدأ من لحظة التفعيل.", "بمجرد ربط الكود بحساب معين، لا يمكن نقله إلى بريد إلكتروني آخر أو إعادة بيعه.", "يحق لصاحب الحساب استخدام حسابه على أجهزته الخاصة، ولا يُسمح بمشاركة الحساب الواحد بين عدة معلمين مختلفين."]}, {"title": "3. الاستخدام المقبول والمسؤولية", "items": ["أنت مسؤول عن سرية كلمة مرورك وعن المحتوى والأسئلة التي تضيفها إلى حسابك.", "أي محاولة لاختراق النظام أو التحايل على أكواد التفعيل أو إساءة الاستخدام قد تؤدي إلى إيقاف الحساب من قبل الإدارة."]}, {"title": "4. الملكية الفكرية والتحديثات", "items": ["جميع الحقوق المتعلقة بتصميم وكود وشعار منصة «صفي» محفوظة؛ ويُمنع نسخ أو إعادة نشر المنصة دون إذن كتابي مسبق.", "نحتفظ بحق تطوير وتحديث الأدوات بشكل مستمر لتحسين الخدمة واستقرارها."]}, {"title": "5. التواصل والتعديلات", "items": ["قد نقوم بتحديث هذه الشروط عند الحاجة مع تحديث تاريخ «آخر تحديث» في أعلى هذه الصفحة.", "للاستفسارات المتعلقة بالشروط يرجى مراسلتنا عبر: support@polakam.com."]}]}, "en": {"page_title": "Terms of Service — My Class", "badge": "Legal Agreement", "heading": "Terms of Service", "intro": "By creating an account or accessing My Class (پۆلەکەم), you agree to be bound by the following Terms of Service.", "sections": [{"title": "1. Description of Service", "items": ["My Class is a digital classroom management and smartboard platform offering student rosters, spin wheel, points tracking, random groups, noise meter, activity timer, competition arena, and printable awards."]}, {"title": "2. Accounts & Annual Activation Code Licensing", "items": ["Access requires a registered email account and an active annual subscription redeemed via a valid activation code.", "Each activation code is licensed for one single user account and remains valid for 365 days from the date of redemption.", "Once redeemed, an activation code is permanently bound to that account and cannot be transferred or resold.", "You may sign in across multiple personal devices (laptop, phone, classroom smartboard), but sharing one account among multiple distinct teachers is prohibited."]}, {"title": "3. Acceptable Use & Account Security", "items": ["You are responsible for safeguarding your account password and for all content you create or import into your workspace.", "Any attempt to bypass licensing controls, abuse system resources, or violate applicable laws may result in immediate account suspension."]}, {"title": "4. Intellectual Property & Updates", "items": ["All source code, UI designs, graphics, and branding of My Class remain the intellectual property of its creator and may not be copied or redistributed without written permission.", "We continuously improve the platform and may add or refine features over time to enhance reliability and classroom utility."]}, {"title": "5. Changes & Contact", "items": ["We may revise these terms periodically; updates take effect upon posting with a revised \"Last Updated\" date.", "For questions regarding these terms, contact us at support@polakam.com."]}]}};
+
+    let currentLang = 'ckb';
+    try {
+      const saved = localStorage.getItem(LANG_STORAGE_KEY);
+      if (saved && PAGE[saved]) currentLang = saved;
+    } catch (e) {}
+
+    function toggleLangMenu(ev) {
+      if (ev) ev.stopPropagation();
+      document.getElementById('lang-menu').classList.toggle('hidden');
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#lang-btn') && !e.target.closest('#lang-menu')) {
+        document.getElementById('lang-menu').classList.add('hidden');
+      }
+    });
+
+    function setSiteLang(lang) {
+      if (!PAGE[lang]) lang = 'ckb';
+      currentLang = lang;
+      try {
+        localStorage.setItem(LANG_STORAGE_KEY, lang);
+        localStorage.setItem('arena_lang', lang);
+      } catch (e) {}
+
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'en' ? 'ltr' : 'rtl';
+
+      const ch = CHROME[lang];
+      const pg = PAGE[lang];
+      document.title = pg.page_title;
+
+      document.querySelectorAll('[data-chrome]').forEach((el) => {
+        const key = el.getAttribute('data-chrome');
+        if (ch[key] !== undefined) el.textContent = ch[key];
+      });
+
+      document.getElementById('legal-badge').textContent = pg.badge;
+      document.getElementById('legal-heading').textContent = pg.heading;
+      document.getElementById('legal-intro').textContent = pg.intro;
+
+      const wrap = document.getElementById('legal-sections');
+      wrap.innerHTML = '';
+      pg.sections.forEach((sec) => {
+        const box = document.createElement('section');
+        box.className = 'rounded-2xl bg-slate-50/85 border border-slate-200/80 p-5 space-y-2.5';
+
+        const h2 = document.createElement('h2');
+        h2.className = 'text-base sm:text-lg font-black text-calm-tealDark';
+        h2.textContent = sec.title;
+        box.appendChild(h2);
+
+        const ul = document.createElement('ul');
+        ul.className = 'space-y-2 text-xs sm:text-sm font-semibold text-slate-700 leading-relaxed';
+        sec.items.forEach((txt) => {
+          const li = document.createElement('li');
+          li.className = 'flex items-start gap-2';
+          const dot = document.createElement('span');
+          dot.className = 'w-1.5 h-1.5 rounded-full bg-calm-teal mt-2 shrink-0';
+          const span = document.createElement('span');
+          span.textContent = txt;
+          li.appendChild(dot);
+          li.appendChild(span);
+          ul.appendChild(li);
+        });
+        box.appendChild(ul);
+        wrap.appendChild(box);
+      });
+
+      document.getElementById('lang-code-badge').textContent = LANG_CODES[lang] || 'KU';
+      document.querySelectorAll('[data-lang-opt]').forEach((btn) => {
+        const active = btn.getAttribute('data-lang-opt') === lang;
+        btn.classList.toggle('bg-calm-tealSoft', active);
+        btn.classList.toggle('text-calm-tealDark', active);
+        const chk = btn.querySelector('.lang-check');
+        if (chk) chk.classList.toggle('hidden', !active);
+      });
+      document.getElementById('lang-menu').classList.add('hidden');
+    }
+
+    setSiteLang(currentLang);
+  </script>
+</body>
+</html>

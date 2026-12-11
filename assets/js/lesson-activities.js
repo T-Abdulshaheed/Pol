@@ -158,7 +158,7 @@ function drawWheel(canvas, dpr = 1) {
   ctx.beginPath();
   ctx.arc(cx, cy, radius, 0, Math.PI * 2);
   ctx.lineWidth = 6 * dpr;
-  ctx.strokeStyle = '#16252B';
+  ctx.strokeStyle = '#1F1D2B';
   ctx.stroke();
 
   // Center hub
@@ -168,12 +168,12 @@ function drawWheel(canvas, dpr = 1) {
   ctx.fillStyle = '#FFFFFF';
   ctx.fill();
   ctx.lineWidth = 4 * dpr;
-  ctx.strokeStyle = '#1B5E63';
+  ctx.strokeStyle = '#59449F';
   ctx.stroke();
 
   ctx.beginPath();
   ctx.arc(cx, cy, hubR * 0.42, 0, Math.PI * 2);
-  ctx.fillStyle = '#1B5E63';
+  ctx.fillStyle = '#59449F';
   ctx.fill();
 }
 

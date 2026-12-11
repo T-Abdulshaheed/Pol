@@ -10,8 +10,8 @@ function createAppIconSvgString() {
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
       <defs>
         <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#1B5E63" />
-          <stop offset="100%" stop-color="#113B3F" />
+          <stop offset="0%" stop-color="#614B82" />
+          <stop offset="100%" stop-color="#463480" />
         </linearGradient>
         <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stop-color="#FDE68A" />
@@ -26,7 +26,7 @@ function createAppIconSvgString() {
       <path d="M206 335 L182 396 M306 335 L330 396 M158 396 H354" stroke="#FDE68A" stroke-width="14" stroke-linecap="round" />
       <circle cx="182" cy="228" r="52" fill="#FCF7EC" stroke="url(#goldGrad)" stroke-width="7" />
       <path d="M182 188 L193 211 L218 214.5 L200 232 L204.5 257 L182 245 L159.5 257 L164 232 L146 214.5 L171 211 Z" fill="url(#goldGrad)" />
-      <rect x="256" y="182" width="120" height="18" rx="9" fill="#1B5E63" />
+      <rect x="256" y="182" width="120" height="18" rx="9" fill="#59449F" />
       <rect x="256" y="218" width="102" height="14" rx="7" fill="#94A3B8" />
       <rect x="256" y="248" width="114" height="14" rx="7" fill="#CBD5E1" />
     </svg>
@@ -82,8 +82,8 @@ async function initPwaSupport() {
       orientation: 'landscape',
       dir: 'rtl',
       lang: 'ckb',
-      theme_color: '#1B5E63',
-      background_color: '#F3F5F2',
+      theme_color: '#59449F',
+      background_color: '#F8F7FA',
       icons: [
         { src: icon192Url, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
         { src: icon512Url, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
@@ -196,6 +196,7 @@ window.onload = function () {
     syncCertDefaultsForLanguage('ckb', currentAppLang);
     renderStarCertificatePreview();
   }
+  syncPostsVisibilityForLang(true);
   switchTab(appState.activeTab || 'home');
   translateSubtree(document.body);
   window.dispatchEvent(new Event('pol-app-ready'));

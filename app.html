@@ -11,7 +11,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="theme-color" content="#1B5E63" />
+  <meta name="theme-color" content="#59449F" />
   <meta name="description" content="پۆلەکەم بۆ تەختەی زیرەک بە زمانی کوردی - مامۆستا عبدالشهید" />
   <link id="pwa-favicon" rel="icon" type="image/png" />
   <link id="pwa-apple-icon" rel="apple-touch-icon" />
@@ -31,7 +31,7 @@
 
 <body>
   <!-- ==================== MANDATORY TEACHER LOGIN GATE ==================== -->
-  <div id="auth-gate" class="fixed inset-0 z-40 flex flex-col items-center justify-center p-4 overflow-y-auto" style="background: radial-gradient(circle at top right, #E7F2F0 0%, #F4F5F2 55%, #EAEFE8 100%);">
+  <div id="auth-gate" class="fixed inset-0 z-40 flex flex-col items-center justify-center p-4 overflow-y-auto" style="background: radial-gradient(circle at top right, #F2EDFA 0%, #F8F7FA 55%, #F1EFF7 100%);">
     <!-- Compact Language Switcher on Login/Activation Gate -->
     <div id="gate-lang-wrap" class="fixed top-4 left-4 z-50">
       <div class="relative">
@@ -197,7 +197,7 @@
   <!-- ==================== MAIN APPLICATION SHELL ==================== -->
   <div id="app-shell" class="hidden">
     <!-- Single Slim Calm Header Bar -->
-    <header class="shrink-0 bg-white/92 backdrop-blur-md border-b border-slate-200/80 px-3 sm:px-5 py-2 flex items-center justify-between gap-2 z-20">
+    <header class="shrink-0 bg-white border-b border-[#EAE7F2] px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2 z-20">
       <!-- Right (RTL Start): Menu Button + Active Section Title -->
       <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
         <button id="drawer-toggle-btn" type="button" onclick="playUiClick('action'); openNavDrawer();" aria-label="کردنەوەی مینیو"
@@ -206,7 +206,6 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
           <span class="hidden sm:inline text-sm font-black">بەشەکان</span>
-          <span id="menu-posts-dot" class="hidden absolute -top-1 -left-1 w-2.5 h-2.5 rounded-full bg-amber-400 ring-2 ring-white"></span>
         </button>
 
         <div class="min-w-0 flex items-center gap-2">
@@ -500,18 +499,32 @@
                 </div>
               </button>
 
-              <!-- Card 9: Daily Posts -->
-              <button type="button" onclick="playUiClick('tab'); switchTab('posts');"
-                class="smart-btn text-start rounded-2xl border border-slate-200/85 bg-slate-50/75 hover:bg-white hover:border-calm-teal/50 hover:shadow-md p-4 flex items-start gap-3 transition">
-                <div class="w-11 h-11 rounded-2xl bg-teal-50 text-teal-700 flex items-center justify-center shrink-0">
+              <!-- Card 9: Daily Posts (Kurdish only) -->
+              <button id="home-card-posts" type="button" onclick="playUiClick('tab'); switchTab('posts');"
+                class="smart-btn text-start rounded-2xl border border-[#EAE7F2] bg-[#FAF9FC] hover:bg-white hover:border-calm-teal/50 hover:shadow-md p-4 flex items-start gap-3 transition">
+                <div class="w-11 h-11 rounded-2xl bg-calm-tealSoft text-calm-teal flex items-center justify-center shrink-0">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
                 </div>
                 <div class="min-w-0 flex-1">
                   <div class="flex items-center justify-between gap-2">
                     <span class="font-black text-sm sm:text-base text-calm-ink">پۆستە ڕۆژانەکان</span>
-                    <span id="home-card-posts-badge" class="px-2 py-0.5 rounded-lg bg-teal-100 text-teal-900 text-[11px] font-black shrink-0">0 پۆست</span>
                   </div>
                   <div class="text-xs font-semibold text-calm-muted mt-1 truncate">ئاگاداری و بابەتە ڕاستەوخۆکان</div>
+                </div>
+              </button>
+
+              <!-- Card 10: Feedback -->
+              <button id="home-card-feedback" type="button" onclick="playUiClick('tab'); switchTab('feedback');"
+                class="smart-btn text-start rounded-2xl border border-[#EAE7F2] bg-[#FAF9FC] hover:bg-white hover:border-calm-teal/50 hover:shadow-md p-4 flex items-start gap-3 transition">
+                <div class="w-11 h-11 rounded-2xl bg-calm-tealSoft text-calm-teal flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-black text-sm sm:text-base text-calm-ink">فیدباک</span>
+                    <span class="px-2 py-0.5 rounded-lg bg-calm-tealSoft text-calm-teal text-[11px] font-black shrink-0">پێشنیار</span>
+                  </div>
+                  <div class="text-xs font-semibold text-calm-muted mt-1 truncate">ناردنی پێشنیار یان ڕاپۆرتکردنی ناڕێکی</div>
                 </div>
               </button>
             </div>
@@ -1027,13 +1040,82 @@
           <iframe id="arena-iframe" title="مەیدانی پێشبڕکێ" class="w-full h-full flex-1 min-h-0 border-0 bg-transparent" allow="fullscreen; autoplay" allowfullscreen></iframe>
         </div>
       </section>
+
+      <!-- ==================== 10. FEEDBACK & SUGGESTIONS PANEL ==================== -->
+      <section id="panel-feedback" class="tab-panel">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 h-full min-h-0">
+          <!-- Send Feedback Form -->
+          <div class="lg:col-span-7 calm-card rounded-3xl p-5 sm:p-6 flex flex-col min-h-0 overflow-y-auto">
+            <div class="pb-4 mb-4 border-b border-slate-100">
+              <span class="inline-block px-3 py-0.5 rounded-full bg-calm-tealSoft text-calm-tealDark text-xs font-black mb-2">پەیوەندی لەگەڵ گەشەپێدەر</span>
+              <h2 class="text-xl sm:text-2xl font-black text-calm-ink">فیدباک و پێشنیارەکان</h2>
+              <p class="text-xs sm:text-sm text-calm-muted font-semibold mt-1">ئەگەر هەر ناڕێکییەکت بینی یان پێشنیارێکت هەیە بۆ باشترکردنی «پۆلەکەم»، لێرەوە بۆمان بنووسە؛ پەیامەکەت ڕاستەوخۆ دەگاتە بەڕێوەبەر.</p>
+            </div>
+
+            <form id="feedback-form" class="space-y-4 flex-1 flex flex-col">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="feedback-type-select" class="block text-xs font-extrabold text-slate-700 mb-1.5">جۆری پەیام</label>
+                  <select id="feedback-type-select" class="w-full rounded-xl border-2 border-slate-200 focus:border-calm-teal outline-none px-3.5 py-2.5 text-sm font-extrabold bg-slate-50/70">
+                    <option value="bug">ناڕێکی / کێشەی تەکنیکی</option>
+                    <option value="suggestion" selected>پێشنیار بۆ باشترکردن</option>
+                    <option value="general">تێبینیی گشتی</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="feedback-section-select" class="block text-xs font-extrabold text-slate-700 mb-1.5">بەشی پەیوەندیدار</label>
+                  <select id="feedback-section-select" class="w-full rounded-xl border-2 border-slate-200 focus:border-calm-teal outline-none px-3.5 py-2.5 text-sm font-bold bg-slate-50/70">
+                    <option value="general">گشتی / هەموو سایتەکە</option>
+                    <option value="home">پەڕەی سەرەکی</option>
+                    <option value="roster">لیستی قوتابییان</option>
+                    <option value="wheel">چەرخی هەڵبژاردن</option>
+                    <option value="points">خاڵی قوتابییان</option>
+                    <option value="groups">گرووپەکان</option>
+                    <option value="timer">کاتژمێری چالاکی</option>
+                    <option value="noise">پێوەری دەنگەدەنگ</option>
+                    <option value="arena">مەیدانی پێشبڕکێ</option>
+                    <option value="star">ئەستێرەی وانە</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="flex-1 flex flex-col min-h-[150px]">
+                <label for="feedback-message-input" class="block text-xs font-extrabold text-slate-700 mb-1.5">دەقی فیدباک یان پێشنیارەکەت</label>
+                <textarea id="feedback-message-input" required minlength="5" maxlength="2000"
+                  placeholder="تکایە بە ڕوونی ناڕێکییەکە یان پێشنیارەکەت لێرە بنووسە..."
+                  class="flex-1 w-full min-h-[140px] rounded-2xl border-2 border-slate-200 focus:border-calm-teal focus:ring-4 focus:ring-calm-teal/10 outline-none p-4 text-sm sm:text-base font-bold leading-relaxed resize-none bg-slate-50/70 text-calm-ink"></textarea>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <p id="feedback-status-msg" class="text-xs sm:text-sm font-extrabold min-h-[1.25rem]"></p>
+                <button type="submit" id="feedback-submit-btn"
+                  class="smart-btn px-7 py-3 rounded-2xl bg-gradient-to-l from-calm-teal to-calm-tealDark hover:opacity-95 disabled:opacity-60 text-white font-black text-sm sm:text-base shadow-md shadow-calm-teal/20">
+                  ناردنی فیدباک ✓
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- User's Previously Sent Feedback -->
+          <div class="lg:col-span-5 calm-card rounded-3xl p-5 flex flex-col min-h-0">
+            <div class="flex items-center justify-between pb-3.5 border-b border-slate-100 shrink-0">
+              <h3 class="text-base sm:text-lg font-black text-calm-ink">فیدباکە نێردراوەکانت</h3>
+              <span id="my-feedback-count" class="px-3 py-0.5 rounded-full bg-calm-tealSoft text-calm-tealDark font-black text-xs">0</span>
+            </div>
+            <div id="my-feedback-list" class="flex-1 min-h-0 overflow-y-auto pt-3 space-y-2.5">
+              <div class="py-10 text-center text-xs sm:text-sm font-bold text-calm-muted">هێشتا هیچ فیدباکێکت نەناردووە.</div>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
   </div>
 
   <!-- ==================== RIGHT SLIDE-OVER NAVIGATION DRAWER ==================== -->
-  <div id="nav-drawer-backdrop" onclick="closeNavDrawer();" class="hidden fixed inset-0 z-40 bg-slate-950/40 backdrop-blur-xs opacity-0"></div>
-  <aside id="nav-drawer" aria-label="مینیوی سەرەکی" class="fixed top-0 right-0 bottom-0 z-50 w-[300px] sm:w-[328px] max-w-[88vw] bg-white/98 backdrop-blur-xl border-l border-slate-200/90 shadow-2xl flex flex-col drawer-closed">
+  <div id="nav-drawer-backdrop" onclick="closeNavDrawer();" class="hidden fixed inset-0 z-40 opacity-0"></div>
+  <aside id="nav-drawer" aria-label="مینیوی سەرەکی" class="fixed top-0 right-0 bottom-0 z-50 w-[292px] sm:w-[316px] max-w-[86vw] bg-[#FCFBFD] border-l border-[#EAE7F2] shadow-xl flex flex-col drawer-closed">
     <!-- Drawer Header -->
     <div class="shrink-0 px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-2">
       <div class="flex items-center gap-3 min-w-0">
@@ -1106,27 +1188,36 @@
         </div>
       </div>
 
-      <!-- Group 3: Recognition & Publishing -->
+      <!-- Group 3: Recognition, Publishing & Feedback -->
       <div>
-        <div class="px-3 mb-1.5 text-[11px] font-black text-calm-muted tracking-wide">ڕێزلێنان و بڵاوکردنەوە</div>
+        <div class="px-3 mb-1.5 text-[11px] font-black text-calm-muted tracking-wide">ڕێزلێنان و پەیوەندی</div>
         <div class="space-y-1">
           <button data-tab="star" onclick="playUiClick('tab'); switchTab('star'); closeNavDrawer();" class="nav-tab smart-btn flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-extrabold">
             <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
             <span>ئەستێرەی وانە</span>
           </button>
-          <button data-tab="posts" onclick="playUiClick('tab'); switchTab('posts'); closeNavDrawer();" class="nav-tab smart-btn flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-extrabold">
-            <span class="flex items-center gap-3">
-              <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
-              <span>پۆستە ڕۆژانەکان</span>
-            </span>
-            <span id="nav-posts-badge" class="hidden px-2 py-0.5 rounded-full bg-amber-400 text-stone-950 text-xs font-black">0</span>
+          <button id="nav-posts-btn" data-tab="posts" onclick="playUiClick('tab'); switchTab('posts'); closeNavDrawer();" class="nav-tab smart-btn flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-extrabold">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
+            <span>پۆستە ڕۆژانەکان</span>
+          </button>
+          <button data-tab="feedback" onclick="playUiClick('tab'); switchTab('feedback'); closeNavDrawer();" class="nav-tab smart-btn flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-extrabold">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+            <span>فیدباک</span>
           </button>
         </div>
+      </div>
+
+      <!-- Admin-Only Panel Link (Visible strictly for Admin email) -->
+      <div id="admin-nav-wrap" class="hidden pt-2 border-t border-[#EAE7F2]">
+        <a href="./admin.html" class="nav-tab smart-btn flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-black bg-calm-tealSoft text-calm-tealDark hover:opacity-90">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span>پانێڵی بەڕێوەبردن</span>
+        </a>
       </div>
     </nav>
 
     <!-- Drawer Footer Utilities & Credit -->
-    <div class="shrink-0 p-3.5 border-t border-slate-100 bg-slate-50/80 space-y-2">
+    <div class="shrink-0 p-3.5 border-t border-[#EAE7F2] bg-[#F8F7FA] space-y-2">
       <button type="button" onclick="playUiClick('add'); closeNavDrawer(); openAddClassModal();"
         class="smart-btn w-full flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-calm-teal hover:bg-calm-tealDark text-white font-black text-xs sm:text-sm shadow-xs">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
@@ -1396,6 +1487,11 @@
         </div>
 
         <div class="space-y-2">
+          <a id="admin-account-link" href="./admin.html"
+            class="hidden smart-btn w-full py-2.5 rounded-xl bg-gradient-to-l from-calm-teal to-calm-tealDark hover:opacity-95 text-white font-black text-sm text-center shadow-sm">
+            ⚙ کردنەوەی پانێڵی بەڕێوەبردن
+          </a>
+
           <button type="button" id="user-sync-now-btn"
             class="smart-btn w-full py-2.5 rounded-xl bg-calm-tealSoft hover:bg-calm-teal/20 text-calm-tealDark font-black text-sm">
             ↻ هاوکاتکردن ئێستا

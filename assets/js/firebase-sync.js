@@ -11,7 +11,10 @@ import {
   getFirestore,
   collection,
   doc,
+  addDoc,
   setDoc,
+  query,
+  where,
   runTransaction,
   onSnapshot,
   serverTimestamp
@@ -28,7 +31,7 @@ const firebaseConfig = {
 };
 
 const SECTION_COLORS = {
-  teal: { bg: "#E4F1F2", text: "#13464A", dot: "#1B5E63" },
+  teal: { bg: "#E4F1F2", text: "#13464A", dot: "#59449F" },
   emerald: { bg: "#ECFDF5", text: "#065F46", dot: "#10B981" },
   amber: { bg: "#FFFBEB", text: "#92400E", dot: "#D97706" },
   sienna: { bg: "#FEF2F2", text: "#7E2E22", dot: "#991B1B" },
@@ -520,7 +523,7 @@ if (activationCodeForm) {
 
     activationSubmitBtn.disabled = true;
     activationStatusEl.textContent = "خەریکی پشکنین و چالاککردنی کۆدەکەیە...";
-    activationStatusEl.style.color = "#1B5E63";
+    activationStatusEl.style.color = "#59449F";
 
     try {
       const codeRef = doc(db, "activationCodes", code);
@@ -597,10 +600,22 @@ onAuthStateChanged(auth, (user) => {
     }
     if (userAccountEmail) userAccountEmail.textContent = user.email || "";
 
+    const adminFlag = isAdminUser(user);
+    const adminNavWrap = document.getElementById("admin-nav-wrap");
+    const adminAccLink = document.getElementById("admin-account-link");
+    if (adminNavWrap) adminNavWrap.classList.toggle("hidden", !adminFlag);
+    if (adminAccLink) adminAccLink.classList.toggle("hidden", !adminFlag);
+
+    startMyFeedbackListener(user);
     startSubscriptionGuard(user);
   } else {
     if (unsubSubDoc) { unsubSubDoc(); unsubSubDoc = null; }
     stopUserCloudSync();
+    stopMyFeedbackListener();
+    const adminNavWrap = document.getElementById("admin-nav-wrap");
+    const adminAccLink = document.getElementById("admin-account-link");
+    if (adminNavWrap) adminNavWrap.classList.add("hidden");
+    if (adminAccLink) adminAccLink.classList.add("hidden");
     currentSubscription = null;
     isSubscriptionUnlocked = false;
     if (accountBtnLabel) accountBtnLabel.textContent = "چوونەژوورەوە";
@@ -634,7 +649,7 @@ if (userAuthForm) {
 
     userAuthSubmitBtn.disabled = true;
     userAuthStatus.textContent = authMode === "signup" ? "خەریکی دروستکردنی هەژمارە..." : "خەریکی چوونەژوورەوەیە...";
-    userAuthStatus.style.color = "#1B5E63";
+    userAuthStatus.style.color = "#59449F";
 
     try {
       if (authMode === "signup") {
@@ -702,7 +717,6 @@ if (userLogoutClearBtn) {
 
 const listEl = document.getElementById("live-posts-list");
 const countEl = document.getElementById("posts-total-count");
-const navBadgeEl = document.getElementById("nav-posts-badge");
 const sectionsBarEl = document.getElementById("posts-sections-bar");
 const searchInputEl = document.getElementById("posts-search-input");
 const lightboxModal = document.getElementById("post-lightbox-modal");
@@ -813,14 +827,7 @@ function renderPostsFeed() {
   const queryText = (searchInputEl?.value || "").trim().toLowerCase();
 
   if (countEl) countEl.textContent = `${publishedPosts.length} پۆست`;
-  if (navBadgeEl) {
-    navBadgeEl.textContent = String(publishedPosts.length);
-    navBadgeEl.classList.toggle("hidden", publishedPosts.length === 0);
-  }
-  const menuPostsDot = document.getElementById("menu-posts-dot");
-  if (menuPostsDot) {
-    menuPostsDot.classList.toggle("hidden", publishedPosts.length === 0);
-  }
+
   window.__livePostsCount = publishedPosts.length;
   const homePostsBadge = document.getElementById("home-card-posts-badge");
   if (homePostsBadge) {
@@ -1005,4 +1012,168 @@ if (listEl) {
       `;
     }
   );
+}
+
+/* =========================================================================
+   16. USER FEEDBACK SUBMISSION & LIVE HISTORY (FIRESTORE: feedback)
+========================================================================= */
+const feedbackForm = document.getElementById("feedback-form");
+const feedbackTypeSelect = document.getElementById("feedback-type-select");
+const feedbackSectionSelect = document.getElementById("feedback-section-select");
+const feedbackMessageInput = document.getElementById("feedback-message-input");
+const feedbackSubmitBtn = document.getElementById("feedback-submit-btn");
+const feedbackStatusMsg = document.getElementById("feedback-status-msg");
+const myFeedbackListEl = document.getElementById("my-feedback-list");
+const myFeedbackCountEl = document.getElementById("my-feedback-count");
+
+let unsubMyFeedback = null;
+
+function stopMyFeedbackListener() {
+  if (unsubMyFeedback) {
+    unsubMyFeedback();
+    unsubMyFeedback = null;
+  }
+  if (myFeedbackCountEl) myFeedbackCountEl.textContent = "0";
+  if (myFeedbackListEl) {
+    myFeedbackListEl.innerHTML = `<div class="py-10 text-center text-xs sm:text-sm font-bold text-calm-muted">هێشتا هیچ فیدباکێکت نەناردووە.</div>`;
+  }
+}
+
+function getFeedbackTypeBadge(type) {
+  if (type === "bug") return { label: "ناڕێکی / کێشەی تەکنیکی", cls: "bg-rose-50 text-rose-700 border-rose-200" };
+  if (type === "suggestion") return { label: "پێشنیار بۆ باشترکردن", cls: "bg-calm-tealSoft text-calm-tealDark border-calm-teal/20" };
+  return { label: "تێبینیی گشتی", cls: "bg-slate-100 text-slate-700 border-slate-200" };
+}
+
+function getFeedbackStatusBadge(status) {
+  if (status === "resolved") return { label: "چارەسەرکراو", cls: "bg-emerald-100 text-emerald-800" };
+  if (status === "read") return { label: "خوێندراوەتەوە", cls: "bg-sky-100 text-sky-800" };
+  return { label: "نوێ", cls: "bg-amber-100 text-amber-900" };
+}
+
+function renderMyFeedbackItems(items) {
+  if (myFeedbackCountEl) myFeedbackCountEl.textContent = String(items.length);
+  if (!myFeedbackListEl) return;
+  myFeedbackListEl.innerHTML = "";
+  if (items.length === 0) {
+    myFeedbackListEl.innerHTML = `<div class="py-10 text-center text-xs sm:text-sm font-bold text-calm-muted">هێشتا هیچ فیدباکێکت نەناردووە.</div>`;
+    return;
+  }
+  items.forEach((item) => {
+    const tInfo = getFeedbackTypeBadge(item.type);
+    const sInfo = getFeedbackStatusBadge(item.status);
+    const card = document.createElement("div");
+    card.className = "rounded-2xl border border-[#EAE7F2] bg-[#FAF9FC] p-3.5 space-y-2";
+
+    const top = document.createElement("div");
+    top.className = "flex flex-wrap items-center justify-between gap-1.5";
+
+    const badges = document.createElement("div");
+    badges.className = "flex flex-wrap items-center gap-1.5";
+
+    const tb = document.createElement("span");
+    tb.className = `px-2.5 py-0.5 rounded-lg border text-[11px] font-black ${tInfo.cls}`;
+    tb.textContent = tInfo.label;
+    badges.appendChild(tb);
+
+    const sb = document.createElement("span");
+    sb.className = `px-2.5 py-0.5 rounded-lg text-[11px] font-black ${sInfo.cls}`;
+    sb.textContent = sInfo.label;
+    badges.appendChild(sb);
+    top.appendChild(badges);
+
+    if (item.createdAt && typeof item.createdAt.toDate === "function") {
+      const dt = document.createElement("span");
+      dt.dir = "ltr";
+      dt.setAttribute("data-no-i18n", "1");
+      dt.className = "text-[11px] font-bold text-calm-muted";
+      dt.textContent = item.createdAt.toDate().toLocaleDateString("en-GB");
+      top.appendChild(dt);
+    }
+
+    const msg = document.createElement("p");
+    msg.setAttribute("data-no-i18n", "1");
+    msg.className = "text-xs sm:text-sm font-semibold text-slate-700 leading-relaxed whitespace-pre-line break-words";
+    msg.textContent = item.message || "";
+
+    card.appendChild(top);
+    card.appendChild(msg);
+    myFeedbackListEl.appendChild(card);
+  });
+}
+
+function startMyFeedbackListener(user) {
+  stopMyFeedbackListener();
+  if (!user || !myFeedbackListEl) return;
+  try {
+    const q = query(collection(db, "feedback"), where("uid", "==", user.uid));
+    unsubMyFeedback = onSnapshot(
+      q,
+      (snap) => {
+        const items = snap.docs
+          .map((d) => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => {
+            const ta = a.createdAt?.toMillis ? a.createdAt.toMillis() : Date.now();
+            const tb = b.createdAt?.toMillis ? b.createdAt.toMillis() : Date.now();
+            return tb - ta;
+          });
+        renderMyFeedbackItems(items);
+      },
+      () => {}
+    );
+  } catch (_) {}
+}
+
+if (feedbackForm) {
+  feedbackForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!currentUser) return;
+    const message = (feedbackMessageInput?.value || "").trim();
+    if (message.length < 5) {
+      if (feedbackStatusMsg) {
+        feedbackStatusMsg.textContent = "تکایە لانیکەم ٥ پیت بنووسە.";
+        feedbackStatusMsg.style.color = "#dc2626";
+      }
+      return;
+    }
+
+    if (feedbackSubmitBtn) feedbackSubmitBtn.disabled = true;
+    if (feedbackStatusMsg) {
+      feedbackStatusMsg.textContent = "خەریکی ناردنی فیدباکە...";
+      feedbackStatusMsg.style.color = "#59449F";
+    }
+
+    try {
+      const payload = window.__polBridge ? window.__polBridge.getSyncPayload() : {};
+      const prof = payload.profile || {};
+      await addDoc(collection(db, "feedback"), {
+        uid: currentUser.uid,
+        email: currentUser.email || "",
+        teacherName: prof.name || "",
+        school: prof.school || "",
+        type: feedbackTypeSelect?.value || "suggestion",
+        section: feedbackSectionSelect?.value || "general",
+        message,
+        lang: localStorage.getItem("polakam_lang") || "ckb",
+        status: "new",
+        createdAt: serverTimestamp()
+      });
+
+      if (feedbackMessageInput) feedbackMessageInput.value = "";
+      if (feedbackStatusMsg) {
+        feedbackStatusMsg.textContent = "سوپاس! فیدباکەکەت بە سەرکەوتوویی گەیشتە بەڕێوەبەر ✓";
+        feedbackStatusMsg.style.color = "#16a34a";
+      }
+      if (window.__polBridge) {
+        window.__polBridge.showToast("سوپاس! فیدباکەکەت بە سەرکەوتوویی گەیشتە بەڕێوەبەر ✓");
+      }
+    } catch (err) {
+      if (feedbackStatusMsg) {
+        feedbackStatusMsg.textContent = translateAuthErr(err);
+        feedbackStatusMsg.style.color = "#dc2626";
+      }
+    } finally {
+      if (feedbackSubmitBtn) feedbackSubmitBtn.disabled = false;
+    }
+  });
 }

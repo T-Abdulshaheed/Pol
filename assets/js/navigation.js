@@ -11,7 +11,8 @@ const TAB_TITLES = {
   timer: 'کاتژمێری چالاکی',
   star: 'ئەستێرەی وانە',
   posts: 'پۆستە ڕۆژانەکان',
-  arena: 'مەیدانی پێشبڕکێ'
+  arena: 'مەیدانی پێشبڕکێ',
+  feedback: 'فیدباک'
 };
 
 function openNavDrawer() {
@@ -40,6 +41,7 @@ function closeNavDrawer() {
 
 function switchTab(tabName) {
   if (!TAB_TITLES[tabName]) tabName = 'home';
+  if (tabName === 'posts' && currentAppLang !== 'ckb') tabName = 'home';
   appState.activeTab = tabName;
   saveState();
 

@@ -3,630 +3,412 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>پۆلەکەم — پلاتفۆرمی تەختەی زیرەک و بەڕێوەبردنی پۆل</title>
-  <meta name="description" content="پۆلەکەم — ٩ ئامرازی تەواوی بەڕێوەبردنی پۆل و تەختەی زیرەک بە سێ زمان (کوردی، عەرەبی، ئینگلیزی) و هاوکاتکردنی هەوری." />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="پۆلەکەم | My Class — Smartboard Classroom Suite" />
-  <meta property="og:description" content="All-in-one calm classroom management suite: Spin Wheel, Student Points, Groups, Timer, Noise Meter, Competition Arena & Printable Certificates." />
-  <meta name="theme-color" content="#1B5E63" />
+  <title>پۆلەکەم — پلاتفۆرمی بەڕێوەبردنی پۆل و تەختەی زیرەک</title>
+  <meta name="description" content="پۆلەکەم — پلاتفۆرمی هێمن و مۆدێرنی بەڕێوەبردنی پۆل و تەختەی زیرەک بە سێ زمان و هاوکاتکردنی هەوری." />
+  <meta name="theme-color" content="#59449F" />
   <link id="site-favicon" rel="icon" type="image/svg+xml" />
-  <link id="site-apple-icon" rel="apple-touch-icon" />
 
-  <!-- Kurdish-Friendly Fonts: Vazirmatn & Noto Sans Arabic -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800;900&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Vazirmatn"', '"Noto Sans Arabic"', 'Tahoma', 'Arial', 'sans-serif']
-          },
-          colors: {
-            calm: {
-              bg: '#F3F5F2',
-              surface: '#FFFFFF',
-              ink: '#16252B',
-              muted: '#5B6F76',
-              teal: '#1B5E63',
-              tealDark: '#13464A',
-              tealSoft: '#E4F1F2',
-              sienna: '#7E2E22',
-              siennaDark: '#5C1F16',
-              gold: '#C89236',
-              beige: '#FCF7EC'
-            }
-          }
-        }
-      }
-    };
-  </script>
-
+  <script src="./assets/js/tailwind-config.js"></script>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
       min-height: 100vh;
-      background: radial-gradient(circle at top right, #EEF4F2 0%, #F4F5F2 55%, #ECEFE9 100%);
-      color: #16252B;
+      background: #F8F7FA;
+      color: #1F1D2B;
       font-family: 'Vazirmatn', 'Noto Sans Arabic', Tahoma, Arial, sans-serif;
     }
-    .calm-card {
-      background: rgba(255, 255, 255, 0.96);
-      border: 1px solid rgba(203, 213, 225, 0.72);
-      box-shadow: 0 10px 30px -12px rgba(22, 37, 43, 0.08), 0 2px 6px rgba(22, 37, 43, 0.03);
+    .soft-card {
+      background: #FFFFFF;
+      border: 1px solid #EAE7F2;
+      box-shadow: 0 4px 20px -10px rgba(45, 36, 82, 0.06);
     }
     .smart-btn {
-      transition: transform 0.13s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
+      transition: transform 0.13s ease, background-color 0.16s ease, opacity 0.16s ease, border-color 0.16s ease;
     }
     .smart-btn:active { transform: scale(0.97); }
-    @keyframes popIn {
-      0% { opacity: 0; transform: scale(0.95) translateY(6px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
-    }
-    .animate-pop { animation: popIn 0.25s cubic-bezier(0.2, 0.9, 0.3, 1) forwards; }
     html[dir="rtl"] .lang-menu-pop { left: 0; right: auto; }
     html[dir="ltr"] .lang-menu-pop { right: 0; left: auto; }
-    ::-webkit-scrollbar { width: 7px; height: 7px; }
-    ::-webkit-scrollbar-track { background: rgba(226, 232, 240, 0.45); border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb { background: #A9BBC0; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #1B5E63; }
+    .ftab-active {
+      background: #59449F;
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px -6px rgba(89, 68, 159, 0.45);
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-calm-tealSoft selection:text-calm-tealDark">
 
-  <!-- ==================== STICKY HEADER ==================== -->
-  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
-      <!-- Brand -->
-      <a href="./index.html" class="flex items-center gap-2.5 sm:gap-3 group">
-        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-calm-teal to-calm-tealDark text-white flex items-center justify-center shadow-md shadow-calm-teal/25 group-hover:scale-[1.03] transition">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+  <!-- ==================== MINIMAL AIRY HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#EAE7F2]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+      <a href="./index.html" class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-calm-plum to-calm-teal text-white flex items-center justify-center shadow-sm">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
           </svg>
         </div>
-        <div>
-          <div class="text-lg sm:text-xl font-black text-calm-ink leading-tight" data-i18n="brand_name">پۆلەکەم</div>
-          <div class="text-[11px] font-bold text-calm-muted leading-tight hidden sm:block" data-i18n="brand_sub">پلاتفۆرمی تەختەی زیرەک</div>
-        </div>
+        <span class="text-lg font-black text-calm-ink" data-i18n="brand_name">پۆلەکەم</span>
       </a>
 
-      <!-- Desktop Nav Links -->
-      <nav class="hidden lg:flex items-center gap-1 bg-slate-100/90 p-1 rounded-2xl border border-slate-200/80">
-        <a href="#features" class="px-3.5 py-1.5 rounded-xl text-sm font-extrabold text-slate-700 hover:bg-white hover:text-calm-tealDark transition" data-i18n="nav_features">تایبەتمەندییەکان</a>
-        <a href="#how-it-works" class="px-3.5 py-1.5 rounded-xl text-sm font-extrabold text-slate-700 hover:bg-white hover:text-calm-tealDark transition" data-i18n="nav_how">چۆنیەتی کارکردن</a>
-        <a href="#pricing" class="px-3.5 py-1.5 rounded-xl text-sm font-extrabold text-slate-700 hover:bg-white hover:text-calm-tealDark transition" data-i18n="nav_pricing">پلانەکان</a>
-        <a href="#faq" class="px-3.5 py-1.5 rounded-xl text-sm font-extrabold text-slate-700 hover:bg-white hover:text-calm-tealDark transition" data-i18n="nav_faq">پرسیارە باوەکان</a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-extrabold text-calm-muted">
+        <a href="#features" class="hover:text-calm-teal transition" data-i18n="nav_features">خزمەتگوزارییەکان</a>
+        <a href="#steps" class="hover:text-calm-teal transition" data-i18n="nav_steps">چۆنیەتی کارکردن</a>
+        <a href="#pricing" class="hover:text-calm-teal transition" data-i18n="nav_pricing">پلانەکان</a>
+        <a href="#faq" class="hover:text-calm-teal transition" data-i18n="nav_faq">پرسیارە باوەکان</a>
       </nav>
 
-      <!-- Actions -->
       <div class="flex items-center gap-2">
-        <!-- Compact Language Switcher -->
         <div class="relative">
           <button id="lang-btn" type="button" onclick="toggleLangMenu(event);" aria-label="Language"
-            class="smart-btn flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-calm-ink border border-slate-200 font-black text-xs">
-            <svg class="w-4 h-4 text-calm-teal shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+            class="smart-btn flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-[#F8F7FA] hover:bg-calm-tealSoft text-calm-ink border border-[#EAE7F2] font-black text-xs">
+            <svg class="w-4 h-4 text-calm-teal shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18z" />
               <path stroke-linecap="round" stroke-linejoin="round" d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 010 18M12 3a14.5 14.5 0 000 18" />
             </svg>
-            <span id="lang-code-badge" dir="ltr" class="tracking-wider">KU</span>
+            <span id="lang-code-badge" dir="ltr">KU</span>
           </button>
-          <div id="lang-menu" class="lang-menu-pop hidden absolute top-full mt-1.5 w-36 bg-white rounded-2xl shadow-xl border border-slate-200/90 p-1.5 z-50 animate-pop">
-            <button type="button" data-lang-opt="ckb" onclick="setSiteLang('ckb');" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-extrabold hover:bg-slate-100 text-calm-ink"><span>کوردی</span><span class="lang-check hidden text-calm-teal">✓</span></button>
-            <button type="button" data-lang-opt="ar" onclick="setSiteLang('ar');" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-extrabold hover:bg-slate-100 text-calm-ink"><span>العربية</span><span class="lang-check hidden text-calm-teal">✓</span></button>
-            <button type="button" data-lang-opt="en" onclick="setSiteLang('en');" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-extrabold hover:bg-slate-100 text-calm-ink"><span>English</span><span class="lang-check hidden text-calm-teal">✓</span></button>
+          <div id="lang-menu" class="lang-menu-pop hidden absolute top-full mt-1.5 w-36 bg-white rounded-2xl shadow-xl border border-[#EAE7F2] p-1.5 z-50">
+            <button type="button" data-lang-opt="ckb" onclick="setSiteLang('ckb');" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-extrabold hover:bg-[#F8F7FA] text-calm-ink"><span>کوردی</span><span class="lang-check hidden text-calm-teal">✓</span></button>
+            <button type="button" data-lang-opt="ar" onclick="setSiteLang('ar');" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-extrabold hover:bg-[#F8F7FA] text-calm-ink"><span>العربية</span><span class="lang-check hidden text-calm-teal">✓</span></button>
+            <button type="button" data-lang-opt="en" onclick="setSiteLang('en');" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-extrabold hover:bg-[#F8F7FA] text-calm-ink"><span>English</span><span class="lang-check hidden text-calm-teal">✓</span></button>
           </div>
         </div>
 
-        <a href="./app.html" class="hidden sm:inline-flex smart-btn px-3.5 py-2 rounded-xl bg-calm-tealSoft hover:bg-calm-teal/20 text-calm-tealDark font-extrabold text-xs sm:text-sm" data-i18n="btn_signin">چوونەژوورەوە</a>
-        <a href="./app.html" class="smart-btn px-4 py-2 rounded-xl bg-gradient-to-l from-calm-teal to-calm-tealDark hover:opacity-95 text-white font-black text-xs sm:text-sm shadow-md shadow-calm-teal/20" data-i18n="btn_launch">چوونە ناو بەرنامە</a>
+        <a href="./app.html" class="hidden sm:inline-flex smart-btn px-3.5 py-2 rounded-xl text-calm-tealDark bg-calm-tealSoft hover:opacity-90 font-extrabold text-xs sm:text-sm" data-i18n="btn_login">چوونەژوورەوە</a>
+        <a href="./app.html" class="smart-btn px-4 py-2 rounded-xl bg-calm-teal hover:bg-calm-tealDark text-white font-black text-xs sm:text-sm shadow-sm" data-i18n="btn_open">کردنەوەی بەرنامە</a>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- ==================== HERO SECTION ==================== -->
-    <section class="relative overflow-hidden pt-10 sm:pt-16 pb-14 sm:pb-20">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6">
-        <div class="text-center max-w-4xl mx-auto">
-          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/95 border border-calm-teal/20 text-calm-tealDark text-xs sm:text-sm font-extrabold shadow-xs mb-5">
-            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span data-i18n="hero_badge">٩ ئامرازی پۆل لە یەک شاشەدا • بە ٣ زمان (کوردی، عەرەبی، ئینگلیزی)</span>
-          </div>
-
-          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-calm-ink leading-[1.2] tracking-tight mb-5">
-            <span data-i18n="hero_title_1">پۆلەکەت بە </span><span class="text-transparent bg-clip-text bg-gradient-to-l from-calm-teal via-teal-600 to-calm-sienna" data-i18n="hero_title_accent">هێمنی، خێرایی و کارلێکەوە</span><span data-i18n="hero_title_2"> بەڕێوە ببە</span>
+    <!-- ==================== CLEAN SPLIT HERO (INSPIRED BY MADRASTI + CAPTURE_2) ==================== -->
+    <section class="pt-12 sm:pt-20 pb-16 sm:pb-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Hero Copy -->
+        <div class="lg:col-span-6 space-y-5 text-center lg:text-start">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-calm-tealSoft text-calm-teal font-black text-xs" data-i18n="hero_eyebrow">
+            تایبەت بە مامۆستایان و تەختەی زیرەک
+          </span>
+          <h1 class="text-3xl sm:text-5xl font-black text-calm-ink leading-[1.22] tracking-tight" data-i18n="hero_title">
+            بەڕێوەبردنی پۆل بە شێوازێکی هێمن، مۆدێرن و ڕێکخراو
           </h1>
-
-          <p class="text-base sm:text-lg text-calm-muted font-semibold leading-relaxed max-w-3xl mx-auto mb-8" data-i18n="hero_desc">
-            «پۆلەکەم» ژووری کۆنترۆڵی تایبەت بە مامۆستایانە بۆ تەختەی زیرەک، کۆمپیوتەر و مۆبایل. چەرخی هەڵبژاردن، خاڵی قوتابییان، گرووپ، پێوەری دەنگ، کاتژمێر، مەیدانی پێشبڕکێ و بڕوانامەی ئەستێرەی وانە — هەموویان بە هاوکاتکردنی هەوری لە هەموو ئامێرەکانتدا.
+          <p class="text-sm sm:text-base text-calm-muted font-semibold leading-relaxed max-w-xl mx-auto lg:mx-0" data-i18n="hero_desc">
+            هەموو ئامرازەکانی وانە، چالاکییەکان، پێشبڕکێ و ڕاپۆرتی قوتابییانت لە یەک شاشەی پاکدا — بە سێ زمان و هاوکاتکردنی خۆکار لەسەر هەموو ئامێرەکانت.
           </p>
-
-          <div class="flex flex-wrap items-center justify-center gap-3 mb-9">
-            <a href="./app.html" class="smart-btn px-7 py-3.5 rounded-2xl bg-gradient-to-l from-calm-teal to-calm-tealDark hover:opacity-95 text-white font-black text-base sm:text-lg shadow-xl shadow-calm-teal/25 flex items-center gap-2">
-              <span data-i18n="hero_cta_primary">دەستپێکردن و چوونەژوورەوە</span>
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+            <a href="./app.html" class="smart-btn px-7 py-3.5 rounded-2xl bg-calm-teal hover:bg-calm-tealDark text-white font-black text-sm sm:text-base shadow-lg shadow-calm-teal/25" data-i18n="hero_btn_1">
+              دەستپێکردن ئێستا
             </a>
-            <a href="#features" class="smart-btn px-6 py-3.5 rounded-2xl bg-white hover:bg-slate-50 text-calm-ink border border-slate-200/90 font-extrabold text-base sm:text-lg shadow-xs" data-i18n="hero_cta_secondary">
-              بینینی هەموو ئامرازەکان
+            <a href="#features" class="smart-btn px-6 py-3.5 rounded-2xl bg-white hover:bg-[#F4F1FA] text-calm-ink border border-[#EAE7F2] font-extrabold text-sm sm:text-base" data-i18n="hero_btn_2">
+              بینینی خزمەتگوزارییەکان
             </a>
           </div>
-
-          <!-- Trust Badges Strip -->
-          <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-xs sm:text-sm font-extrabold text-slate-600 mb-12">
-            <span class="inline-flex items-center gap-1.5"><span class="text-emerald-600">✓</span> <span data-i18n="trust_1">٩ ئامرازی تەواوی وانە</span></span>
-            <span class="inline-flex items-center gap-1.5"><span class="text-emerald-600">✓</span> <span data-i18n="trust_2">هاوکاتکردنی هەوری بە ئیمێڵ</span></span>
-            <span class="inline-flex items-center gap-1.5"><span class="text-emerald-600">✓</span> <span data-i18n="trust_3">گونجاو بۆ تەختەی زیرەک و مۆبایل</span></span>
-            <span class="inline-flex items-center gap-1.5"><span class="text-emerald-600">✓</span> <span data-i18n="trust_4">کوردی • عەرەبی • ئینگلیزی</span></span>
-          </div>
         </div>
 
-        <!-- Interactive Smartboard Showcase Mockup -->
-        <div class="max-w-5xl mx-auto calm-card rounded-3xl p-3 sm:p-5 border-2 border-slate-200/80 shadow-2xl shadow-calm-ink/10">
-          <!-- Mockup Top Bar -->
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
-            <div class="flex items-center gap-2">
-              <span class="w-3 h-3 rounded-full bg-rose-400"></span>
-              <span class="w-3 h-3 rounded-full bg-amber-400"></span>
-              <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
-              <span class="text-xs sm:text-sm font-black text-calm-ink mx-2" data-i18n="preview_bar_title">پۆلەکەم — پێشبینینی ڕاستەوخۆ</span>
+        <!-- Clean Minimal Dashboard Preview Card -->
+        <div class="lg:col-span-6">
+          <div class="soft-card rounded-3xl p-4 sm:p-5 space-y-4">
+            <div class="flex items-center justify-between text-xs font-extrabold text-calm-muted pb-3 border-b border-[#F1EFF7]">
+              <span data-i18n="mock_school">قوتابخانەی فام • پۆلی هەشتەم - أ</span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-black">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                <span data-i18n="mock_live">وانەی چالاک</span>
+              </span>
             </div>
-            <!-- Interactive Preview Tabs -->
-            <div class="flex flex-wrap items-center gap-1 bg-slate-100 p-1 rounded-xl">
-              <button type="button" data-pv="wheel" onclick="switchPreview('wheel');" class="pv-tab px-3 py-1.5 rounded-lg text-xs font-black bg-calm-teal text-white shadow-xs transition" data-i18n="preview_tab_wheel">چەرخی هەڵبژاردن</button>
-              <button type="button" data-pv="points" onclick="switchPreview('points');" class="pv-tab px-3 py-1.5 rounded-lg text-xs font-extrabold text-slate-600 hover:bg-white transition" data-i18n="preview_tab_points">خاڵی قوتابییان</button>
-              <button type="button" data-pv="arena" onclick="switchPreview('arena');" class="pv-tab px-3 py-1.5 rounded-lg text-xs font-extrabold text-slate-600 hover:bg-white transition" data-i18n="preview_tab_arena">مەیدانی پێشبڕکێ</button>
-              <button type="button" data-pv="cert" onclick="switchPreview('cert');" class="pv-tab px-3 py-1.5 rounded-lg text-xs font-extrabold text-slate-600 hover:bg-white transition" data-i18n="preview_tab_cert">ئەستێرەی وانە</button>
-            </div>
-          </div>
 
-          <!-- Preview Panel: Wheel -->
-          <div id="pv-panel-wheel" class="pv-panel grid grid-cols-1 md:grid-cols-12 gap-5 items-center p-2 sm:p-4 rounded-2xl bg-slate-50/75">
-            <div class="md:col-span-5 flex justify-center">
-              <div class="relative w-52 h-52 sm:w-60 sm:h-60 rounded-full border-[6px] border-calm-ink shadow-xl flex items-center justify-center"
-                style="background: conic-gradient(#1B5E63 0 60deg, #2A7B76 60deg 120deg, #D9822B 120deg 180deg, #7E2E22 180deg 240deg, #2B6CB0 240deg 300deg, #C89236 300deg 360deg);">
-                <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-0 h-0 border-l-[12px] border-l-transparent border-r-[12px] border-r-transparent border-t-[24px] border-t-calm-sienna drop-shadow"></div>
-                <div class="w-16 h-16 rounded-full bg-white border-4 border-calm-teal flex items-center justify-center shadow-md">
-                  <div class="w-5 h-5 rounded-full bg-calm-teal"></div>
-                </div>
-              </div>
+            <!-- Featured Lavender Banner (Directly Inspired by Capture_2.PNG) -->
+            <div class="rounded-2xl p-5 sm:p-6 bg-gradient-to-l from-[#F0EBF8] via-[#F6F3FC] to-[#FBF9FE] border border-[#E6DDF5] space-y-3">
+              <div class="text-2xl sm:text-3xl font-black text-calm-ink" data-i18n="mock_title">وانەی ئەمڕۆ</div>
+              <p class="text-xs sm:text-sm font-bold text-calm-muted" data-i18n="mock_sub">٢٤ قوتابی • ١٨ بەشداربوو • پێشەنگ: سارا محەمەد</p>
+              <a href="./app.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-calm-teal hover:bg-calm-tealDark text-white font-black text-xs sm:text-sm transition" data-i18n="mock_cta">
+                کردنەوەی پۆل ←
+              </a>
             </div>
-            <div class="md:col-span-7 space-y-3 text-start">
-              <span class="inline-flex px-3 py-1 rounded-full bg-calm-tealSoft text-calm-tealDark text-xs font-black" data-i18n="pv_wheel_pill">ماوە: ١٨ / ٢٤</span>
-              <h3 class="text-xl sm:text-2xl font-black text-calm-ink" data-i18n="pv_wheel_title">هەڵبژاردنی دادپەروەرانە بێ دووبارەبوونەوە</h3>
-              <p class="text-sm text-calm-muted font-semibold leading-relaxed" data-i18n="pv_wheel_desc">هەر قوتابییەک کە هەڵبژێردرا لەو گەڕەدا لادەبرێت تا هەمووان دەرفەتی وەڵامدانەوەیان هەبێت، لەگەڵ دەنگی چەرخ و پێدانی خاڵ بە یەک کلیک.</p>
-              <div class="p-3.5 rounded-2xl bg-white border border-calm-teal/20 flex items-center justify-between gap-2 shadow-xs">
-                <span class="font-black text-sm sm:text-base text-calm-ink" data-i18n="pv_wheel_winner">قوتابیی هەڵبژێردراو: سارا محەمەد</span>
-                <span class="px-3 py-1 rounded-xl bg-emerald-600 text-white text-xs font-black">+1</span>
-              </div>
-            </div>
-          </div>
 
-          <!-- Preview Panel: Points -->
-          <div id="pv-panel-points" class="pv-panel hidden grid-cols-1 md:grid-cols-12 gap-5 items-center p-2 sm:p-4 rounded-2xl bg-slate-50/75">
-            <div class="md:col-span-6 grid grid-cols-2 gap-3">
-              <div class="rounded-2xl border-2 border-amber-400 bg-gradient-to-b from-amber-50 to-white p-3.5 shadow-sm">
-                <div class="flex items-center justify-between mb-2">
-                  <span class="font-black text-sm text-calm-ink" data-i18n="pv_cert_name">ئارام کەریم</span>
-                  <span class="px-2 py-0.5 rounded-full bg-amber-400 text-stone-950 text-[10px] font-black">★ #1</span>
+            <!-- Two Clean Mini Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="rounded-2xl border border-[#EAE7F2] bg-[#FAF9FC] p-3.5 flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-calm-tealSoft text-calm-teal flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18M3 12h18"/></svg>
                 </div>
-                <div class="flex items-center justify-between">
-                  <span class="w-8 h-8 rounded-xl bg-rose-50 text-rose-700 font-black flex items-center justify-center">−</span>
-                  <span class="text-2xl font-black text-calm-teal">14</span>
-                  <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white font-black flex items-center justify-center">+</span>
+                <div class="min-w-0">
+                  <div class="text-sm font-black text-calm-ink truncate" data-i18n="mock_card1_t">چەرخی هەڵبژاردن</div>
+                  <div class="text-xs font-semibold text-calm-muted truncate" data-i18n="mock_card1_s">ماوە: ٦ قوتابی لەم گەڕەدا</div>
                 </div>
               </div>
-              <div class="rounded-2xl border-2 border-slate-200 bg-white p-3.5">
-                <div class="font-black text-sm text-calm-ink mb-2">Sara M.</div>
-                <div class="flex items-center justify-between">
-                  <span class="w-8 h-8 rounded-xl bg-rose-50 text-rose-700 font-black flex items-center justify-center">−</span>
-                  <span class="text-2xl font-black text-calm-teal">12</span>
-                  <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white font-black flex items-center justify-center">+</span>
-                </div>
-              </div>
-              <div class="rounded-2xl border-2 border-slate-200 bg-white p-3.5">
-                <div class="font-black text-sm text-calm-ink mb-2">Dana A.</div>
-                <div class="flex items-center justify-between">
-                  <span class="w-8 h-8 rounded-xl bg-rose-50 text-rose-700 font-black flex items-center justify-center">−</span>
-                  <span class="text-2xl font-black text-calm-teal">10</span>
-                  <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white font-black flex items-center justify-center">+</span>
-                </div>
-              </div>
-              <div class="rounded-2xl border-2 border-slate-200 bg-white p-3.5">
-                <div class="font-black text-sm text-calm-ink mb-2">Lana H.</div>
-                <div class="flex items-center justify-between">
-                  <span class="w-8 h-8 rounded-xl bg-rose-50 text-rose-700 font-black flex items-center justify-center">−</span>
-                  <span class="text-2xl font-black text-calm-teal">11</span>
-                  <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white font-black flex items-center justify-center">+</span>
-                </div>
-              </div>
-            </div>
-            <div class="md:col-span-6 space-y-3 text-start">
-              <h3 class="text-xl sm:text-2xl font-black text-calm-ink" data-i18n="pv_points_title">بەدواداچوونی خاڵ و ڕیزبەندیی پۆل</h3>
-              <p class="text-sm text-calm-muted font-semibold leading-relaxed" data-i18n="pv_points_desc">هاندانی ڕاستەوخۆی قوتابییان بە کارتی خاڵی گەورە و خۆکارانە دیاریکردنی پێشەنگ؛ هەموو خاڵەکان لە وانەیەک بۆ وانەیەکی تر بە هەوری پاشەکەوت دەبن.</p>
-            </div>
-          </div>
 
-          <!-- Preview Panel: Arena -->
-          <div id="pv-panel-arena" class="pv-panel hidden grid-cols-1 md:grid-cols-12 gap-5 items-center p-2 sm:p-4 rounded-2xl bg-slate-50/75">
-            <div class="md:col-span-6 rounded-2xl p-4 text-white space-y-3 border border-calm-gold/40 shadow-lg"
-              style="background: radial-gradient(circle at 50% 0%, #1E6A70 0%, #124044 65%, #0C2B2E 100%);">
-              <div class="flex items-center justify-between text-xs font-black">
-                <span class="px-2.5 py-1 rounded-full bg-white/15 border border-amber-200/30">🦉 Team 1 • 35</span>
-                <span class="px-2.5 py-1 rounded-full bg-amber-300 text-calm-ink">Gameshow</span>
-              </div>
-              <div class="rounded-2xl border-2 border-calm-gold bg-calm-tealDark/90 p-3 text-center text-sm font-black">
-                What is the past tense of "write"?
-              </div>
-              <div class="grid grid-cols-2 gap-2 text-xs font-extrabold">
-                <div class="rounded-xl bg-emerald-600 border border-emerald-200 px-3 py-2 flex items-center gap-2"><span class="w-5 h-5 rounded-md bg-amber-300 text-calm-ink flex items-center justify-center font-black">A</span> wrote</div>
-                <div class="rounded-xl bg-white/10 border border-white/25 px-3 py-2 flex items-center gap-2"><span class="w-5 h-5 rounded-md bg-amber-300 text-calm-ink flex items-center justify-center font-black">B</span> writed</div>
-                <div class="rounded-xl bg-white/10 border border-white/25 px-3 py-2 flex items-center gap-2"><span class="w-5 h-5 rounded-md bg-amber-300 text-calm-ink flex items-center justify-center font-black">C</span> written</div>
-                <div class="rounded-xl bg-white/10 border border-white/25 px-3 py-2 flex items-center gap-2"><span class="w-5 h-5 rounded-md bg-amber-300 text-calm-ink flex items-center justify-center font-black">D</span> writes</div>
-              </div>
-            </div>
-            <div class="md:col-span-6 space-y-3 text-start">
-              <h3 class="text-xl sm:text-2xl font-black text-calm-ink" data-i18n="pv_arena_title">سێ شێوازی پێشبڕکێی پۆل لە یەک گۆڕەپاندا</h3>
-              <p class="text-sm text-calm-muted font-semibold leading-relaxed" data-i18n="pv_arena_desc">چەرخی پرسیار، تابلۆی ژمارەکان، و ستۆدیۆی Gameshow بە بوارە جیاوازەکان و یارمەتیدەرەکان (حەزفی دوو بژاردە، پرسیار لە بینەران، تێپەڕاندن) لەگەڵ هاوردە و هەناردەی JSON.</p>
-            </div>
-          </div>
-
-          <!-- Preview Panel: Certificate -->
-          <div id="pv-panel-cert" class="pv-panel hidden grid-cols-1 md:grid-cols-12 gap-5 items-center p-2 sm:p-4 rounded-2xl bg-slate-50/75">
-            <div class="md:col-span-6">
-              <div class="rounded-2xl p-2 border-2 border-calm-sienna shadow-lg" style="background: linear-gradient(145deg, #FFFDF9 0%, #FCF6E9 55%, #F5E9D2 100%);">
-                <div class="rounded-xl border border-calm-gold/60 p-4 text-center space-y-2">
-                  <div class="w-10 h-10 mx-auto rounded-full bg-gradient-to-br from-amber-200 via-calm-gold to-calm-sienna p-0.5 flex items-center justify-center">
-                    <div class="w-full h-full rounded-full bg-calm-beige flex items-center justify-center text-calm-sienna text-lg">★</div>
-                  </div>
-                  <div class="text-[11px] font-extrabold text-amber-900" data-i18n="pv_cert_badge">بڕوانامەی ڕێزلێنان • پۆلی هەشتەم - أ</div>
-                  <div class="inline-block px-4 py-1 rounded-xl bg-calm-sienna text-calm-beige font-black text-sm" data-i18n="preview_tab_cert">ئەستێرەی وانە</div>
-                  <div class="text-2xl font-black text-[#26110B]" data-i18n="pv_cert_name">ئارام کەریم</div>
-                  <div class="inline-block px-3 py-1 rounded-full bg-white/80 border border-calm-sienna/20 text-xs font-black text-calm-sienna" data-i18n="pv_cert_stats">١٤ خاڵ • پلەی ١</div>
+              <div class="rounded-2xl border border-[#EAE7F2] bg-[#FAF9FC] p-3.5 flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-[#F6ECE3] text-[#B86A35] flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-sm font-black text-calm-ink truncate" data-i18n="mock_card2_t">ڕاپۆرتی پۆل</div>
+                  <div class="text-xs font-semibold text-calm-muted truncate" data-i18n="mock_card2_s">ئامادە بۆ چاپکردن و Excel</div>
                 </div>
               </div>
-            </div>
-            <div class="md:col-span-6 space-y-3 text-start">
-              <h3 class="text-xl sm:text-2xl font-black text-calm-ink" data-i18n="pv_cert_title">بڕوانامەی شاهانەی «ئەستێرەی وانە»</h3>
-              <p class="text-sm text-calm-muted font-semibold leading-relaxed" data-i18n="pv_cert_desc">نمایشی پڕ بە شاشە لەگەڵ ئاهەنگگێڕان و دەنگی سەرکەوتن، ئامادە بۆ چاپکردنی ڕاستەوخۆ لەسەر A4 بە ناو و خاڵ و واژۆی مامۆستا.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 9 FEATURES SECTION ==================== -->
-    <section id="features" class="py-14 sm:py-20">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6">
-        <div class="text-center max-w-3xl mx-auto mb-12">
-          <span class="inline-block px-3.5 py-1 rounded-full bg-calm-tealSoft text-calm-tealDark text-xs font-black mb-3" data-i18n="features_eyebrow">ئامرازە تەواوەکانی ناو پۆل</span>
-          <h2 class="text-2xl sm:text-4xl font-black text-calm-ink mb-3" data-i18n="features_title">هەموو ئەوەی مامۆستا لە ناو وانەدا پێویستی پێیەتی</h2>
-          <p class="text-sm sm:text-base text-calm-muted font-semibold" data-i18n="features_sub">لە بری کردنەوەی چەندین سایت و بەرنامەی جیاواز، ٩ ئامرازی ڕێکخراو لە یەک ڕووکاری هێمندا.</p>
+    <!-- ==================== TABBED SERVICES SHOWCASE (UNCLUTTERED, MADRASTI-STYLE) ==================== -->
+    <section id="features" class="py-16 sm:py-24 bg-white border-y border-[#EAE7F2]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-calm-tealSoft text-calm-teal text-xs font-black mb-3" data-i18n="sec_feat_eyebrow">خزمەتگوزارییەکانی پۆلەکەم</span>
+          <h2 class="text-2xl sm:text-4xl font-black text-calm-ink mb-3" data-i18n="sec_feat_title">هەموو ئەوەی لە ناو پۆلدا پێویستتە، بە ڕێکوپێکی</h2>
+          <p class="text-sm sm:text-base text-calm-muted font-semibold" data-i18n="sec_feat_sub">بەپێی ئەرکی ناو وانە، ئامرازەکان بە سێ کۆمەڵەی سادە ڕێکخراون تا بێ سەرلێشێواوی کاریان پێ بکەیت.</p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-          <!-- Feature 1 -->
-          <div class="calm-card rounded-3xl p-6 hover:-translate-y-0.5 transition">
-            <div class="w-12 h-12 rounded-2xl bg-calm-tealSoft text-calm-teal flex items-center justify-center mb-4">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
-            </div>
-            <h3 class="text-lg font-black text-calm-ink mb-1.5" data-i18n="f1_t">لیستی قوتابییان و چەندین پۆل</h3>
-            <p class="text-sm text-calm-muted font-semibold leading-relaxed" data-i18n="f1_d">بە یەک جار ناوی قوتابییان بلکێنە و چەندین پۆل بە سەربەخۆیی بەڕێوە ببە بێ لەدەستدانی خاڵە کۆنەکان.</p>
-          </div>
-
-          <!-- Feature 2 -->
-          <div class="calm-card rounded-3xl p-6 hover:-translate-y-0.5 transition">
-            <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mb-4">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18M3 12h18M5.64 5.64l12.72 12.72M18.36 5.64L5.64 18.36"/></svg>
-            </div>
-            <h3 class="text-lg font-black text-calm-ink mb-1.5" data-i18n="f2_t">چەرخی هەڵبژاردنی زیرەک</h3>
-            <p class="text-sm text-calm-muted font-semibold leading-relaxed" data-i18n="f2_d">چەرخی ڕەنگاوڕەنگ بە دەنگی سووڕانەوە و سیستەمی بێ دووبارەبوونەوە لە هەمان گەڕدا.</p>
-          </div>
-
-          <!-- Feature 3 -->
-          <div class="calm-card rounded-3xl p-6 hover:-translate-y-0.5 transition">
-            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
-            </div>
-            <h3 class="text-lg font-black text-calm-ink mb-1.5" data-i18n="f3_t">سیستەمی خاڵ و پێشەنگی</h3>
-            <p class="text-sm text-calm-muted font-semibold leading-relaxed" data-i18n="f3_d">زیادکردن و کەمکردنەوەی خاڵ بە یەک کلیک، ڕیزکردن بەپێی خاڵ، و دیاریکردنی خۆکاری پێشەنگی پۆل.</p>
-          </div>
-
-          <!-- Feature 4 -->
-          <div class="calm-card rounded-3xl p-6 hover:-translate-y-0.5 transition">
-            <div class="w-12 h-12 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center mb-4">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-            </div>
-            <h3 class="text-lg font-black text-calm-ink mb-1.5" data-i18n="f4_t">دابەشکردنی گرووپەکان</h3>
-            <p class="text-sm text-calm-muted font-semibold leading-relaxed" data-i18n="f4_d">دابەشکردنی هەڕەمەکی و هاوسەنگی قوتابییان بەسەر ٢ تا ٨ گرووپی ڕەنگاوڕەنگدا و پێدانی خاڵ بە کۆمەڵ.</p>
-          </div>
-
-          <!-- Feature 5 -->
-          <div class="calm-card rounded-3xl p-6 hover:-translate-y-0.5 transition">
-            <div class="w-12 h-12 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center mb-4">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            </div>
-            <h3 class="text-lg font-black text-calm-ink mb-1.5" data-i18n="f5_t">کاتژمێری چالاکی</h3>
-            <p class="text-sm text-calm-muted font-semibold leading-relaxed" data-i18n="f5_d">کاتژمێرێکی گەورەی ڕوون بۆ تەختەی زیرەک بە شریتی پێشکەوتن، زەنگی کۆتایی و نیشانەدەری سەرەوە.</p>
-          </div>
-
-          <!-- Feature 6 -->
-          <div class="calm-card rounded-3xl p-6 hover:-translate-y-0.5 transition">
-            <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mb-4">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg>
-            </div>
-            <h3 class="text-lg font-black text-calm-ink mb-1.5" data-i18n="f6_t">پێوەری دەنگەدەنگی پۆل</h3>
-            <p class="text-sm text-calm-muted font-semibold leading-relaxed" data-i18n="f6_d">بە مایکرۆفۆن ئاستی دەنگی پۆل لە سەوزەوە بۆ زەرد و سوور پیشان دەدات (تەنها لە ناو وێبگەڕدا بێ تۆمارکردن).</p>
-          </div>
-
-          <!-- Feature 7 -->
-          <div class="calm-card rounded-3xl p-6 hover:-translate-y-0.5 transition">
-            <div class="w-12 h-12 rounded-2xl bg-orange-50 text-calm-sienna flex items-center justify-center mb-4">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-4v4m-5-9a5 5 0 0010 0V5H7v7zm10-5h2a2 2 0 012 2v1a4 4 0 01-4 4M7 7H5a2 2 0 00-2 2v1a4 4 0 004 4"/></svg>
-            </div>
-            <h3 class="text-lg font-black text-calm-ink mb-1.5" data-i18n="f7_t">مەیدانی پێشبڕکێ (٣ شێواز)</h3>
-            <p class="text-sm text-calm-muted font-semibold leading-relaxed" data-i18n="f7_d">چەرخی پرسیار، تابلۆی ژمارەکان و Gameshow بە بوارەکان، یارمەتیدەرەکان و بانکی پرسیاری JSON.</p>
-          </div>
-
-          <!-- Feature 8 -->
-          <div class="calm-card rounded-3xl p-6 hover:-translate-y-0.5 transition">
-            <div class="w-12 h-12 rounded-2xl bg-calm-beige text-calm-sienna border border-calm-gold/30 flex items-center justify-center mb-4">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
-            </div>
-            <h3 class="text-lg font-black text-calm-ink mb-1.5" data-i18n="f8_t">بڕوانامەی ئەستێرەی وانە</h3>
-            <p class="text-sm text-calm-muted font-semibold leading-relaxed" data-i18n="f8_d">دیزاینی تایبەت بە نمایشی شاشەی تەواو، ئاهەنگگێڕان و چاپکردنی ڕاستەوخۆی A4 بە شێوازی ئاسۆیی.</p>
-          </div>
-
-          <!-- Feature 9 -->
-          <div class="calm-card rounded-3xl p-6 hover:-translate-y-0.5 transition">
-            <div class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-700 flex items-center justify-center mb-4">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
-            </div>
-            <h3 class="text-lg font-black text-calm-ink mb-1.5" data-i18n="f9_t">پۆست و ئاگادارییە ڕۆژانەکان</h3>
-            <p class="text-sm text-calm-muted font-semibold leading-relaxed" data-i18n="f9_d">بینینی بابەت، وێنە، ڤیدیۆی YouTube و پاشکۆکان بەپێی بەشەکان بە شێوەی ڕاستەوخۆ.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== HOW IT WORKS ==================== -->
-    <section id="how-it-works" class="py-14 sm:py-20 bg-white/60 border-y border-slate-200/75">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6">
-        <div class="text-center max-w-2xl mx-auto mb-12">
-          <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-black mb-3" data-i18n="how_eyebrow">سادە و خێرا لە ٣ هەنگاودا</span>
-          <h2 class="text-2xl sm:text-4xl font-black text-calm-ink" data-i18n="how_title">لە کەمتر لە دوو خولەکدا دەست پێ بکە</h2>
+        <!-- Clean 3-Tab Switcher -->
+        <div class="flex flex-wrap items-center justify-center gap-2 mb-10">
+          <button type="button" data-ftab="manage" onclick="switchFeatureTab('manage');" class="ftab ftab-active smart-btn px-5 py-2.5 rounded-2xl text-sm font-black transition" data-i18n="tab_manage">بەڕێوەبردنی پۆل</button>
+          <button type="button" data-ftab="activity" onclick="switchFeatureTab('activity');" class="ftab smart-btn px-5 py-2.5 rounded-2xl text-sm font-extrabold bg-[#F8F7FA] text-calm-muted hover:text-calm-ink transition" data-i18n="tab_activity">چالاکی و پێشبڕکێ</button>
+          <button type="button" data-ftab="reports" onclick="switchFeatureTab('reports');" class="ftab smart-btn px-5 py-2.5 rounded-2xl text-sm font-extrabold bg-[#F8F7FA] text-calm-muted hover:text-calm-ink transition" data-i18n="tab_reports">ڕاپۆرت و ڕێزلێنان</button>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <div class="calm-card rounded-3xl p-6 text-center">
-            <div class="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-calm-teal to-calm-tealDark text-white font-black text-xl flex items-center justify-center shadow-md shadow-calm-teal/20 mb-4">1</div>
-            <h3 class="text-lg font-black text-calm-ink mb-2" data-i18n="s1_t">١. هەژمارەکەت دروست بکە</h3>
-            <p class="text-sm text-calm-muted font-semibold leading-relaxed" data-i18n="s1_d">بە ئیمێڵ و وشەی نهێنییەکەت لە پەڕەی چوونەژوورەوە هەژماری تایبەتی خۆت دروست بکە.</p>
+        <!-- Tab 1: Classroom Management -->
+        <div id="fpanel-manage" class="fpanel grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="rounded-3xl bg-[#FAF9FC] border border-[#EAE7F2] p-6 space-y-3">
+            <div class="w-11 h-11 rounded-2xl bg-calm-tealSoft text-calm-teal flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+            </div>
+            <h3 class="text-lg font-black text-calm-ink" data-i18n="m1_t">لیستی قوتابییان و چەندین پۆل</h3>
+            <p class="text-sm text-calm-muted font-semibold leading-relaxed" data-i18n="m1_d">ناوی قوتابییان بە یەک جار بلکێنە و چەندین پۆل بە سەربەخۆیی بەڕێوە ببە.</p>
           </div>
 
-          <div class="calm-card rounded-3xl p-6 text-center">
-            <div class="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-amber-500 to-calm-sienna text-white font-black text-xl flex items-center justify-center shadow-md shadow-calm-sienna/20 mb-4">2</div>
-            <h3 class="text-lg font-black text-calm-ink mb-2" data-i18n="s2_t">٢. کۆدی ساڵانە چالاک بکە</h3>
-            <p class="text-sm text-calm-muted font-semibold leading-relaxed" data-i18n="s2_d">کۆدی چالاککردنەکەت بنووسە؛ هەر کۆدێک یەکسەر دەبەسترێتەوە بە هەژمارەکەتەوە بۆ ٣٦٥ ڕۆژ.</p>
+          <div class="rounded-3xl bg-[#FAF9FC] border border-[#EAE7F2] p-6 space-y-3">
+            <div class="w-11 h-11 rounded-2xl bg-calm-tealSoft text-calm-teal flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
+            </div>
+            <h3 class="text-lg font-black text-calm-ink" data-i18n="m2_t">سیستەمی خاڵ و پێشەنگی</h3>
+            <p class="text-sm text-calm-muted font-semibold leading-relaxed" data-i18n="m2_d">هاندانی ڕاستەوخۆ بە زیادکردنی خاڵ بە یەک کلیک و دیاریکردنی خۆکاری پێشەنگ.</p>
           </div>
 
-          <div class="calm-card rounded-3xl p-6 text-center">
-            <div class="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-emerald-500 to-emerald-700 text-white font-black text-xl flex items-center justify-center shadow-md shadow-emerald-600/20 mb-4">3</div>
-            <h3 class="text-lg font-black text-calm-ink mb-2" data-i18n="s3_t">٣. لە هەموو ئامێرێک بەکاری بهێنە</h3>
-            <p class="text-sm text-calm-muted font-semibold leading-relaxed" data-i18n="s3_d">پۆل و خاڵەکانت لە ماڵەوە ئامادە بکە و لە قوتابخانە لەسەر تەختەی زیرەک بە هەمان ئیمێڵ بیکەرەوە.</p>
+          <div class="rounded-3xl bg-[#FAF9FC] border border-[#EAE7F2] p-6 space-y-3">
+            <div class="w-11 h-11 rounded-2xl bg-calm-tealSoft text-calm-teal flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+            <h3 class="text-lg font-black text-calm-ink" data-i18n="m3_t">دابەشکردنی گرووپەکان</h3>
+            <p class="text-sm text-calm-muted font-semibold leading-relaxed" data-i18n="m3_d">دابەشکردنی هەڕەمەکی و هاوسەنگی پۆل بۆ ٢ تا ٨ گرووپی ڕەنگاوڕەنگ.</p>
+          </div>
+        </div>
+
+        <!-- Tab 2: Activities & Competitions -->
+        <div id="fpanel-activity" class="fpanel hidden grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="rounded-3xl bg-[#FAF9FC] border border-[#EAE7F2] p-6 space-y-3">
+            <div class="w-11 h-11 rounded-2xl bg-calm-tealSoft text-calm-teal flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18M3 12h18"/></svg>
+            </div>
+            <h3 class="text-lg font-black text-calm-ink" data-i18n="a1_t">چەرخی هەڵبژاردنی بێ دووبارە</h3>
+            <p class="text-sm text-calm-muted font-semibold leading-relaxed" data-i18n="a1_d">هەڵبژاردنی دادپەروەرانەی قوتابییان تا هەموو پۆل بەشدار دەبن لە گەڕەکەدا.</p>
+          </div>
+
+          <div class="rounded-3xl bg-[#FAF9FC] border border-[#EAE7F2] p-6 space-y-3">
+            <div class="w-11 h-11 rounded-2xl bg-calm-tealSoft text-calm-teal flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-4v4m-5-9a5 5 0 0010 0V5H7v7zm10-5h2a2 2 0 012 2v1a4 4 0 01-4 4M7 7H5a2 2 0 00-2 2v1a4 4 0 004 4"/></svg>
+            </div>
+            <h3 class="text-lg font-black text-calm-ink" data-i18n="a2_t">مەیدانی پێشبڕکێ (٣ شێواز)</h3>
+            <p class="text-sm text-calm-muted font-semibold leading-relaxed" data-i18n="a2_d">چەرخی پرسیار، تابلۆی ژمارەکان و Gameshow بە بوارەکان و بانکی JSON.</p>
+          </div>
+
+          <div class="rounded-3xl bg-[#FAF9FC] border border-[#EAE7F2] p-6 space-y-3">
+            <div class="w-11 h-11 rounded-2xl bg-calm-tealSoft text-calm-teal flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <h3 class="text-lg font-black text-calm-ink" data-i18n="a3_t">کاتژمێر و پێوەری دەنگەدەنگ</h3>
+            <p class="text-sm text-calm-muted font-semibold leading-relaxed" data-i18n="a3_d">کاتژمێری چالاکی بە زەنگ و پێوەری دەنگەدەنگ بە مایکرۆفۆن بێ هیچ تۆمارکردنێک.</p>
+          </div>
+        </div>
+
+        <!-- Tab 3: Reports & Awards -->
+        <div id="fpanel-reports" class="fpanel hidden grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="rounded-3xl bg-[#FAF9FC] border border-[#EAE7F2] p-6 space-y-3">
+            <div class="w-11 h-11 rounded-2xl bg-calm-tealSoft text-calm-teal flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0h6"/></svg>
+            </div>
+            <h3 class="text-lg font-black text-calm-ink" data-i18n="r1_t">پەڕەی سەرەکی و پڕۆفایلی مامۆستا</h3>
+            <p class="text-sm text-calm-muted font-semibold leading-relaxed" data-i18n="r1_d">ئاماری گشتیی پۆلەکان، سێ پێشەنگەکە و بەراوردی نێوان هەموو پۆلەکانت.</p>
+          </div>
+
+          <div class="rounded-3xl bg-[#FAF9FC] border border-[#EAE7F2] p-6 space-y-3">
+            <div class="w-11 h-11 rounded-2xl bg-calm-tealSoft text-calm-teal flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            </div>
+            <h3 class="text-lg font-black text-calm-ink" data-i18n="r2_t">ڕاپۆرتی فەرمی، چاپکردن و Excel</h3>
+            <p class="text-sm text-calm-muted font-semibold leading-relaxed" data-i18n="r2_d">دەرهێنانی خشتەی ڕیزبەندی و هەڵسەنگاندنی قوتابییان بۆ چاپکردن یان CSV.</p>
+          </div>
+
+          <div class="rounded-3xl bg-[#FAF9FC] border border-[#EAE7F2] p-6 space-y-3">
+            <div class="w-11 h-11 rounded-2xl bg-calm-beige text-calm-sienna border border-calm-gold/30 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+            </div>
+            <h3 class="text-lg font-black text-calm-ink" data-i18n="r3_t">بڕوانامەی «ئەستێرەی وانە»</h3>
+            <p class="text-sm text-calm-muted font-semibold leading-relaxed" data-i18n="r3_d">نمایشی پڕ بە شاشە لەگەڵ ئاهەنگگێڕان و چاپکردنی ڕاستەوخۆ لەسەر A4.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== PRICING SECTION ==================== -->
-    <section id="pricing" class="py-14 sm:py-20">
+    <!-- ==================== SIMPLE 3-STEP FLOW ==================== -->
+    <section id="steps" class="py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-xl mx-auto mb-12">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-calm-tealSoft text-calm-teal text-xs font-black mb-3" data-i18n="sec_steps_eyebrow">سادە و خێرا</span>
+          <h2 class="text-2xl sm:text-4xl font-black text-calm-ink" data-i18n="sec_steps_title">لە سێ هەنگاوی سادەدا دەست پێ بکە</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="soft-card rounded-3xl p-6 text-center space-y-2.5">
+            <div class="w-11 h-11 mx-auto rounded-2xl bg-calm-tealSoft text-calm-teal font-black text-lg flex items-center justify-center">1</div>
+            <h3 class="text-lg font-black text-calm-ink" data-i18n="st1_t">هەژمار دروست بکە</h3>
+            <p class="text-sm text-calm-muted font-semibold leading-relaxed" data-i18n="st1_d">بە ئیمێڵی خۆت هەژمارەکەت تۆمار بکە و لە هەموو ئامێرەکانت هاوکاتی بکە.</p>
+          </div>
+
+          <div class="soft-card rounded-3xl p-6 text-center space-y-2.5">
+            <div class="w-11 h-11 mx-auto rounded-2xl bg-calm-tealSoft text-calm-teal font-black text-lg flex items-center justify-center">2</div>
+            <h3 class="text-lg font-black text-calm-ink" data-i18n="st2_t">کۆدی ساڵانە چالاک بکە</h3>
+            <p class="text-sm text-calm-muted font-semibold leading-relaxed" data-i18n="st2_d">کۆدی چالاککردنەکەت دابنێ تا هەژمارەکەت بۆ ٣٦٥ ڕۆژ کارا ببێت.</p>
+          </div>
+
+          <div class="soft-card rounded-3xl p-6 text-center space-y-2.5">
+            <div class="w-11 h-11 mx-auto rounded-2xl bg-calm-tealSoft text-calm-teal font-black text-lg flex items-center justify-center">3</div>
+            <h3 class="text-lg font-black text-calm-ink" data-i18n="st3_t">بیکەرەوە لەسەر تەختەی زیرەک</h3>
+            <p class="text-sm text-calm-muted font-semibold leading-relaxed" data-i18n="st3_d">لە ماڵەوە ئامادەی بکە و لە پۆلدا ڕاستەوخۆ بە هەمان ئیمێڵ بەکاری بهێنە.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CLEAN PRICING ==================== -->
+    <section id="pricing" class="py-16 sm:py-24 bg-white border-y border-[#EAE7F2]">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
-        <div class="text-center max-w-2xl mx-auto mb-12">
-          <span class="inline-block px-3.5 py-1 rounded-full bg-calm-tealSoft text-calm-tealDark text-xs font-black mb-3" data-i18n="pricing_eyebrow">پلانی ڕوون و بێ تێچووی شاراوە</span>
-          <h2 class="text-2xl sm:text-4xl font-black text-calm-ink mb-3" data-i18n="pricing_title">پلانی بەشداریکردنی گونجاو بۆ مامۆستایان و قوتابخانەکان</h2>
-          <p class="text-sm sm:text-base text-calm-muted font-semibold" data-i18n="pricing_sub">پارەدانی ساڵانەی ڕوون بە کۆدی چالاککردنی تایبەت بە یەک هەژمار و نوێکردنەوەی ئاسان.</p>
+        <div class="text-center max-w-xl mx-auto mb-12">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-calm-tealSoft text-calm-teal text-xs font-black mb-3" data-i18n="sec_price_eyebrow">پلانی بەشداریکردن</span>
+          <h2 class="text-2xl sm:text-4xl font-black text-calm-ink" data-i18n="sec_price_title">بەشداریکردنی ساڵانەی سادە و ڕوون</h2>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
-          <!-- Plan 1: Individual Teacher Annual -->
-          <div class="calm-card rounded-3xl p-6 sm:p-8 border-2 border-calm-teal relative flex flex-col justify-between shadow-xl shadow-calm-teal/10">
-            <div>
-              <div class="inline-block px-3.5 py-1 rounded-full bg-calm-teal text-white text-xs font-black mb-4" data-i18n="plan1_badge">باوترین هەڵبژاردە</div>
-              <h3 class="text-2xl font-black text-calm-ink" data-i18n="plan1_name">پلانی مامۆستا (ساڵانە)</h3>
-              <div class="mt-3 flex items-baseline gap-2">
-                <span class="text-3xl sm:text-4xl font-black text-calm-teal" data-i18n="plan1_price">٣٦٥ ڕۆژ</span>
-                <span class="text-xs sm:text-sm font-bold text-calm-muted" data-i18n="plan1_unit">/ ساڵانە بۆ یەک هەژمار</span>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Plan 1 -->
+          <div class="rounded-3xl p-7 border-2 border-calm-teal bg-[#FDFCFE] flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <span class="inline-block px-3 py-1 rounded-full bg-calm-teal text-white text-xs font-black" data-i18n="p1_tag">بۆ مامۆستایان</span>
+              <div>
+                <h3 class="text-xl font-black text-calm-ink" data-i18n="p1_title">پلانی ساڵانەی مامۆستا</h3>
+                <div class="text-3xl font-black text-calm-teal mt-2" data-i18n="p1_price">٣٦٥ ڕۆژ</div>
+                <p class="text-xs sm:text-sm font-semibold text-calm-muted mt-1" data-i18n="p1_sub">یەک کۆدی تایبەت بۆ یەک هەژمار لەسەر هەموو ئامێرەکانت</p>
               </div>
-              <p class="text-sm text-calm-muted font-semibold mt-3 leading-relaxed" data-i18n="plan1_desc">هەموو ٩ ئامرازەکەی پۆلەکەم بەبێ هیچ سنوورێک بۆ یەک مامۆستا لەسەر هەموو ئامێرەکانی.</p>
-
-              <ul class="mt-6 space-y-3 text-sm font-bold text-slate-700">
-                <li class="flex items-start gap-2.5"><span class="text-emerald-600 font-black">✓</span><span data-i18n="plan1_f1">دەستگەیشتن بە هەر ٩ ئامرازەکە (چەرخ، خاڵ، پێشبڕکێ، بڕوانامە...)</span></li>
-                <li class="flex items-start gap-2.5"><span class="text-emerald-600 font-black">✓</span><span data-i18n="plan1_f2">ژمارەی بێ سنوور لە پۆل و لیستی قوتابییان</span></li>
-                <li class="flex items-start gap-2.5"><span class="text-emerald-600 font-black">✓</span><span data-i18n="plan1_f3">هاوکاتکردنی هەوری لەسەر تەختەی زیرەک، کۆمپیوتەر و مۆبایل</span></li>
-                <li class="flex items-start gap-2.5"><span class="text-emerald-600 font-black">✓</span><span data-i18n="plan1_f4">ڕووکاری سێ زمان (کوردی، عەرەبی، ئینگلیزی) + دابەزاندن وەک ئەپ</span></li>
-                <li class="flex items-start gap-2.5"><span class="text-emerald-600 font-black">✓</span><span data-i18n="plan1_f5">نوێکردنەوەی بەردەوامی تایبەتمەندییەکان لە ماوەی ساڵەکەدا</span></li>
+              <ul class="space-y-2.5 text-sm font-bold text-slate-700 pt-2">
+                <li class="flex items-start gap-2"><span class="text-calm-teal font-black">✓</span><span data-i18n="p1_l1">هەموو ئامرازەکان، پەڕەی سەرەکی، ڕاپۆرت و مەیدانی پێشبڕکێ</span></li>
+                <li class="flex items-start gap-2"><span class="text-calm-teal font-black">✓</span><span data-i18n="p1_l2">ژمارەی بێ سنوور لە پۆل و لیستی قوتابییان بە هاوکاتکردنی هەوری</span></li>
+                <li class="flex items-start gap-2"><span class="text-calm-teal font-black">✓</span><span data-i18n="p1_l3">ڕووکاری سێ زمان (کوردی، عەرەبی، ئینگلیزی) + دابەزاندن وەک ئەپ</span></li>
               </ul>
             </div>
-
-            <div class="mt-8 space-y-2.5">
-              <a href="./app.html" class="smart-btn block w-full text-center py-3.5 rounded-2xl bg-gradient-to-l from-calm-teal to-calm-tealDark hover:opacity-95 text-white font-black text-sm sm:text-base shadow-lg shadow-calm-teal/25" data-i18n="plan1_cta">
-                کۆدم هەیە — چالاککردن
-              </a>
-              <a href="mailto:support@polakam.com?subject=Annual%20Activation%20Code" class="smart-btn block w-full text-center py-3 rounded-2xl bg-calm-tealSoft hover:bg-calm-teal/20 text-calm-tealDark font-extrabold text-xs sm:text-sm" data-i18n="plan1_cta2">
-                داواکردنی کۆدی ساڵانە
-              </a>
-            </div>
+            <a href="./app.html" class="smart-btn block w-full text-center py-3.5 rounded-2xl bg-calm-teal hover:bg-calm-tealDark text-white font-black text-sm shadow-md shadow-calm-teal/20" data-i18n="p1_btn">
+              چالاککردن بە کۆد
+            </a>
           </div>
 
-          <!-- Plan 2: Schools & Institutions -->
-          <div class="calm-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between bg-gradient-to-b from-calm-beige/60 to-white border border-calm-gold/40">
-            <div>
-              <div class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-black mb-4" data-i18n="plan2_badge">بۆ قوتابخانە و پەیمانگاکان</div>
-              <h3 class="text-2xl font-black text-calm-ink" data-i18n="plan2_name">پلانی قوتابخانەکان (بەکۆمەڵ)</h3>
-              <div class="mt-3 flex items-baseline gap-2">
-                <span class="text-3xl sm:text-4xl font-black text-calm-sienna" data-i18n="plan2_price">داشکاندنی تایبەت</span>
-                <span class="text-xs sm:text-sm font-bold text-calm-muted" data-i18n="plan2_unit">/ پاکێجی ١٠+ مامۆستا</span>
+          <!-- Plan 2 -->
+          <div class="rounded-3xl p-7 border border-[#EAE7F2] bg-[#FAF9FC] flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <span class="inline-block px-3 py-1 rounded-full bg-calm-tealSoft text-calm-tealDark text-xs font-black" data-i18n="p2_tag">بۆ قوتابخانەکان</span>
+              <div>
+                <h3 class="text-xl font-black text-calm-ink" data-i18n="p2_title">پاکێجی قوتابخانە و پەیمانگا</h3>
+                <div class="text-3xl font-black text-calm-ink mt-2" data-i18n="p2_price">١٠+ مامۆستا</div>
+                <p class="text-xs sm:text-sm font-semibold text-calm-muted mt-1" data-i18n="p2_sub">داشکاندنی تایبەت و کۆدی سەربەخۆ بۆ هەموو ستافی مامۆستایان</p>
               </div>
-              <p class="text-sm text-calm-muted font-semibold mt-3 leading-relaxed" data-i18n="plan2_desc">چارەسەری یەکگرتوو بۆ ستافی مامۆستایانی قوتابخانە، ئەکادیمیا و پەیمانگاکان بە کۆدی جیاواز بۆ هەر مامۆستایەک.</p>
-
-              <ul class="mt-6 space-y-3 text-sm font-bold text-slate-700">
-                <li class="flex items-start gap-2.5"><span class="text-calm-sienna font-black">✓</span><span data-i18n="plan2_f1">کۆدی چالاککردنی تایبەت و سەربەخۆ بۆ هەر مامۆستایەک</span></li>
-                <li class="flex items-start gap-2.5"><span class="text-calm-sienna font-black">✓</span><span data-i18n="plan2_f2">نرخی داشکێنراو بەپێی ژمارەی هەژمارەکان</span></li>
-                <li class="flex items-start gap-2.5"><span class="text-calm-sienna font-black">✓</span><span data-i18n="plan2_f3">ڕاهێنانی خێرا و پشتگیریی تەکنیکیی پێشینە</span></li>
-                <li class="flex items-start gap-2.5"><span class="text-calm-sienna font-black">✓</span><span data-i18n="plan2_f4">بەڕێوەبردن و نوێکردنەوەی ساڵانە بە یەک پسوولە</span></li>
+              <ul class="space-y-2.5 text-sm font-bold text-slate-700 pt-2">
+                <li class="flex items-start gap-2"><span class="text-calm-teal font-black">✓</span><span data-i18n="p2_l1">کۆدی چالاککردنی سەربەخۆ و تایبەت بۆ هەر مامۆستایەک</span></li>
+                <li class="flex items-start gap-2"><span class="text-calm-teal font-black">✓</span><span data-i18n="p2_l2">پشتگیریی تەکنیکیی پێشینە و ڕاهێنانی خێرا</span></li>
+                <li class="flex items-start gap-2"><span class="text-calm-teal font-black">✓</span><span data-i18n="p2_l3">نوێکردنەوەی ساڵانەی ئاسان بە یەک داواکاری</span></li>
               </ul>
             </div>
-
-            <div class="mt-8">
-              <a href="mailto:support@polakam.com?subject=School%20Volume%20Plan" class="smart-btn block w-full text-center py-3.5 rounded-2xl bg-gradient-to-l from-calm-sienna to-calm-siennaDark hover:opacity-95 text-white font-black text-sm sm:text-base shadow-lg shadow-calm-sienna/20" data-i18n="plan2_cta">
-                پەیوەندی بۆ پاکێجی قوتابخانە
-              </a>
-            </div>
+            <a href="mailto:support@polakam.com?subject=School%20Plan" class="smart-btn block w-full text-center py-3.5 rounded-2xl bg-white hover:bg-calm-tealSoft text-calm-tealDark border border-[#E2D9F3] font-black text-sm" data-i18n="p2_btn">
+              پەیوەندی بۆ پاکێجی قوتابخانە
+            </a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== FAQ SECTION ==================== -->
-    <section id="faq" class="py-14 sm:py-20 bg-white/60 border-t border-slate-200/75">
+    <!-- ==================== CLEAN FAQ ==================== -->
+    <section id="faq" class="py-16 sm:py-24">
       <div class="max-w-3xl mx-auto px-4 sm:px-6">
-        <div class="text-center mb-10">
-          <span class="inline-block px-3.5 py-1 rounded-full bg-calm-tealSoft text-calm-tealDark text-xs font-black mb-3" data-i18n="faq_eyebrow">وەڵامی پرسیارە باوەکان</span>
-          <h2 class="text-2xl sm:text-4xl font-black text-calm-ink" data-i18n="faq_title">پرسیارت هەیە؟ لێرە وەڵامەکانی دەبینیتەوە</h2>
-        </div>
+        <h2 class="text-2xl sm:text-4xl font-black text-calm-ink text-center mb-10" data-i18n="sec_faq_title">پرسیارە باوەکان</h2>
 
-        <div class="space-y-3" id="faq-list">
-          <details class="calm-card rounded-2xl p-5 group" open>
-            <summary class="cursor-pointer list-none flex items-center justify-between gap-3 font-black text-base text-calm-ink">
-              <span data-i18n="q1">ئایا پێویستە بەرنامەی قورس لەسەر کۆمپیوتەر یان تەختەی زیرەک دابمەزرێنم؟</span>
-              <span class="w-7 h-7 rounded-xl bg-slate-100 text-calm-teal flex items-center justify-center shrink-0 font-black group-open:rotate-45 transition">+</span>
+        <div class="space-y-3">
+          <details class="soft-card rounded-2xl p-5 group" open>
+            <summary class="cursor-pointer list-none flex items-center justify-between gap-3 font-black text-sm sm:text-base text-calm-ink">
+              <span data-i18n="q1">ئایا پێویست بە دامەزراندنی بەرنامەی قورس هەیە؟</span>
+              <span class="w-7 h-7 rounded-xl bg-calm-tealSoft text-calm-teal flex items-center justify-center shrink-0 font-black group-open:rotate-45 transition">+</span>
             </summary>
-            <p class="mt-3 text-sm text-calm-muted font-semibold leading-relaxed" data-i18n="a1">نەخێر؛ «پۆلەکەم» ڕاستەوخۆ لە ناو وێبگەڕدا (Chrome، Edge، Safari) کار دەکات، هەروەها دەتوانیت وەک ئەپڵیکەیشن (PWA) بە یەک کلیک لەسەر شاشەی سەرەکی دایبمەزرێنیت.</p>
+            <p class="mt-3 text-xs sm:text-sm text-calm-muted font-semibold leading-relaxed" data-i18n="a1">نەخێر، «پۆلەکەم» ڕاستەوخۆ لە ناو وێبگەڕدا کار دەکات و دەتوانیت بە یەک کلیک وەک ئەپ (PWA) دایبمەزرێنیت.</p>
           </details>
 
-          <details class="calm-card rounded-2xl p-5 group">
-            <summary class="cursor-pointer list-none flex items-center justify-between gap-3 font-black text-base text-calm-ink">
-              <span data-i18n="q2">یەک کۆدی چالاککردن بۆ چەند هەژمار و چەند ئامێر کار دەکات؟</span>
-              <span class="w-7 h-7 rounded-xl bg-slate-100 text-calm-teal flex items-center justify-center shrink-0 font-black group-open:rotate-45 transition">+</span>
+          <details class="soft-card rounded-2xl p-5 group">
+            <summary class="cursor-pointer list-none flex items-center justify-between gap-3 font-black text-sm sm:text-base text-calm-ink">
+              <span data-i18n="q2">یەک کۆدی چالاککردن بۆ چەند ئامێر کار دەکات؟</span>
+              <span class="w-7 h-7 rounded-xl bg-calm-tealSoft text-calm-teal flex items-center justify-center shrink-0 font-black group-open:rotate-45 transition">+</span>
             </summary>
-            <p class="mt-3 text-sm text-calm-muted font-semibold leading-relaxed" data-i18n="a2">هەر کۆدێک تەنها بۆ یەک هەژماری ئیمێڵ کار دەکات و دوای چالاککردن دەبەسترێتەوە بەو هەژمارەوە، بەڵام خاوەنی هەژمارەکە دەتوانێت لەسەر هەموو ئامێرەکانی خۆی (مۆبایل، کۆمپیوتەر و تەختەی زیرەک) بە هەمان ئیمێڵ داخڵ ببێت.</p>
+            <p class="mt-3 text-xs sm:text-sm text-calm-muted font-semibold leading-relaxed" data-i18n="a2">هەر کۆدێک بۆ یەک هەژماری ئیمێڵە و بۆ ٣٦٥ ڕۆژ کار دەکات، بەڵام دەتوانیت بە هەمان هەژمار لەسەر مۆبایل، کۆمپیوتەر و تەختەی زیرەک داخڵ ببیت.</p>
           </details>
 
-          <details class="calm-card rounded-2xl p-5 group">
-            <summary class="cursor-pointer list-none flex items-center justify-between gap-3 font-black text-base text-calm-ink">
-              <span data-i18n="q3">دوای تەواوبوونی ساڵەکە (٣٦٥ ڕۆژ)، پۆل و خاڵەکانم دەسڕدرێنەوە؟</span>
-              <span class="w-7 h-7 rounded-xl bg-slate-100 text-calm-teal flex items-center justify-center shrink-0 font-black group-open:rotate-45 transition">+</span>
+          <details class="soft-card rounded-2xl p-5 group">
+            <summary class="cursor-pointer list-none flex items-center justify-between gap-3 font-black text-sm sm:text-base text-calm-ink">
+              <span data-i18n="q3">دوای تەواوبوونی ساڵەکە داتاکانم چی لێ دێت؟</span>
+              <span class="w-7 h-7 rounded-xl bg-calm-tealSoft text-calm-teal flex items-center justify-center shrink-0 font-black group-open:rotate-45 transition">+</span>
             </summary>
-            <p class="mt-3 text-sm text-calm-muted font-semibold leading-relaxed" data-i18n="a3">نەخێر؛ هەموو پۆل، لیستی قوتابییان، خاڵەکان و پرسیارەکانی مەیدانی پێشبڕکێ لە هەژمارەکەتدا بە پارێزراوی دەمێننەوە و هەر کە کۆدێکی نوێت داخڵ کرد ڕاستەوخۆ دەگەڕێنەوە بەردەستت.</p>
+            <p class="mt-3 text-xs sm:text-sm text-calm-muted font-semibold leading-relaxed" data-i18n="a3">هەموو پۆل و خاڵ و پرسیارەکانت بە پارێزراوی دەمێننەوە و هەر کە کۆدی نوێت داخڵ کرد یەکسەر دەگەڕێنەوە بەردەستت.</p>
           </details>
 
-          <details class="calm-card rounded-2xl p-5 group">
-            <summary class="cursor-pointer list-none flex items-center justify-between gap-3 font-black text-base text-calm-ink">
-              <span data-i18n="q4">ئایا پێوەری دەنگەدەنگ دەنگی ناو پۆل تۆمار دەکات؟</span>
-              <span class="w-7 h-7 rounded-xl bg-slate-100 text-calm-teal flex items-center justify-center shrink-0 font-black group-open:rotate-45 transition">+</span>
+          <details class="soft-card rounded-2xl p-5 group">
+            <summary class="cursor-pointer list-none flex items-center justify-between gap-3 font-black text-sm sm:text-base text-calm-ink">
+              <span data-i18n="q4">ئایا پێوەری دەنگەدەنگ دەنگی پۆل تۆمار دەکات؟</span>
+              <span class="w-7 h-7 rounded-xl bg-calm-tealSoft text-calm-teal flex items-center justify-center shrink-0 font-black group-open:rotate-45 transition">+</span>
             </summary>
-            <p class="mt-3 text-sm text-calm-muted font-semibold leading-relaxed" data-i18n="a4">بە هیچ شێوەیەک. پێوەری دەنگەدەنگ تەنها بەرزیی شەپۆلی دەنگ بە شێوەی ڕاستەوخۆ لە ناو وێبگەڕەکەتدا دەپێوێت و هیچ دەنگێک تۆمار ناکرێت و نانێردرێت بۆ هیچ سێرڤەرێک.</p>
+            <p class="mt-3 text-xs sm:text-sm text-calm-muted font-semibold leading-relaxed" data-i18n="a4">نەخێر، تەنها بەرزیی دەنگ لە ناو وێبگەڕدا دەپێوێت و هیچ دەنگێک تۆمار ناکرێت و نانێردرێت بۆ هیچ سێرڤەرێک.</p>
           </details>
-
-          <details class="calm-card rounded-2xl p-5 group">
-            <summary class="cursor-pointer list-none flex items-center justify-between gap-3 font-black text-base text-calm-ink">
-              <span data-i18n="q5">چۆن دڵنیا ببمەوە کە لەسەر تەختەی زیرەکی هاوبەشی قوتابخانە داتاکانم لای مامۆستای تر نامێنێتەوە؟</span>
-              <span class="w-7 h-7 rounded-xl bg-slate-100 text-calm-teal flex items-center justify-center shrink-0 font-black group-open:rotate-45 transition">+</span>
-            </summary>
-            <p class="mt-3 text-sm text-calm-muted font-semibold leading-relaxed" data-i18n="a5">لە ناو پەنجەرەی هەژماردا دوگمەی «دەرچوون + پاککردنەوەی ئامێر» هەیە کە یەکسەر هەم دەرچوون دەکات و هەم هەموو داتای کاتی لەسەر ئەو ئامێرە دەسڕێتەوە لە کاتێکدا لە هەژمارە هەورییەکەتدا پارێزراو دەمێننەوە.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== FINAL CTA BANNER ==================== -->
-    <section class="py-12 sm:py-16">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6">
-        <div class="rounded-3xl p-8 sm:p-12 text-center text-white shadow-2xl shadow-calm-teal/25 relative overflow-hidden"
-          style="background: linear-gradient(135deg, #1B5E63 0%, #13464A 60%, #0E3438 100%);">
-          <h2 class="text-2xl sm:text-4xl font-black mb-3 relative z-10" data-i18n="cta_title">ئامادەیت وانەکانت بکەیتە ئەزموونێکی ڕێکتر و زیندووتر؟</h2>
-          <p class="text-sm sm:text-base text-teal-100 font-semibold max-w-2xl mx-auto mb-7 relative z-10" data-i18n="cta_desc">ئێستا بچۆ ناو «پۆلەکەم»، هەژمارەکەت دروست بکە و هەموو ئامرازەکانی پۆلەکەت لە یەک شوێندا کۆ بکەرەوە.</p>
-          <a href="./app.html" class="smart-btn relative z-10 inline-flex items-center gap-2 px-8 py-3.5 rounded-2xl bg-gradient-to-l from-amber-300 to-amber-400 hover:opacity-95 text-calm-ink font-black text-base sm:text-lg shadow-lg" data-i18n="cta_btn">
-            کردنەوەی «پۆلەکەم» ئێستا
-          </a>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ==================== OFFICIAL FOOTER ==================== -->
-  <footer class="bg-white/95 border-t border-slate-200/90 pt-12 pb-8">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-8 border-b border-slate-100">
-        <!-- Brand Column -->
-        <div class="space-y-3">
-          <div class="flex items-center gap-2.5">
-            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-calm-teal to-calm-tealDark text-white flex items-center justify-center shadow-sm">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
-              </svg>
-            </div>
-            <span class="text-lg font-black text-calm-ink" data-i18n="brand_name">پۆلەکەم</span>
-          </div>
-          <p class="text-xs sm:text-sm text-calm-muted font-semibold leading-relaxed" data-i18n="ft_desc">پلاتفۆرمێکی مۆدێرن و هێمن بۆ مامۆستایان تا بەڕێوەبردنی پۆل، چالاکییەکان و پێشبڕکێکان لەسەر تەختەی زیرەک و مۆبایل ئاسانتر بکەن.</p>
-        </div>
-
-        <!-- Quick Links -->
-        <div>
-          <h4 class="text-sm font-black text-calm-ink mb-3" data-i18n="ft_col_links">بەستەرە خێراکان</h4>
-          <ul class="space-y-2 text-xs sm:text-sm font-bold text-calm-muted">
-            <li><a href="#features" class="hover:text-calm-teal transition" data-i18n="nav_features">تایبەتمەندییەکان</a></li>
-            <li><a href="#how-it-works" class="hover:text-calm-teal transition" data-i18n="nav_how">چۆنیەتی کارکردن</a></li>
-            <li><a href="#pricing" class="hover:text-calm-teal transition" data-i18n="nav_pricing">پلانەکان</a></li>
-            <li><a href="./app.html" class="hover:text-calm-teal transition" data-i18n="btn_launch">چوونە ناو بەرنامە</a></li>
-          </ul>
-        </div>
-
-        <!-- Legal Links -->
-        <div>
-          <h4 class="text-sm font-black text-calm-ink mb-3" data-i18n="ft_col_legal">یاسایی و پاراستن</h4>
-          <ul class="space-y-2 text-xs sm:text-sm font-bold text-calm-muted">
-            <li><a href="./privacy.html" class="hover:text-calm-teal transition" data-i18n="ft_privacy">سیاسەتی پاراستنی نهێنی</a></li>
-            <li><a href="./terms.html" class="hover:text-calm-teal transition" data-i18n="ft_terms">مەرجەکانی بەکارهێنان</a></li>
-            <li><a href="./refund.html" class="hover:text-calm-teal transition" data-i18n="ft_refund">سیاسەتی گەڕاندنەوەی پارە</a></li>
-          </ul>
-        </div>
-
-        <!-- Contact -->
-        <div>
-          <h4 class="text-sm font-black text-calm-ink mb-3" data-i18n="ft_col_contact">پەیوەندی و پشتگیری</h4>
-          <p class="text-xs sm:text-sm text-calm-muted font-semibold mb-2.5 leading-relaxed" data-i18n="ft_contact_note">بۆ کڕینی کۆدی ساڵانە، پاکێجی قوتابخانە یان پشتگیریی تەکنیکی:</p>
-          <a href="mailto:support@polakam.com" dir="ltr" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-calm-tealSoft text-calm-tealDark font-black text-xs sm:text-sm hover:bg-calm-teal/20 transition">
-            support@polakam.com
-          </a>
-        </div>
+  <!-- ==================== MINIMALIST FOOTER ==================== -->
+  <footer class="bg-white border-t border-[#EAE7F2] py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-extrabold text-calm-muted">
+      <div class="flex items-center gap-3">
+        <span class="text-calm-ink font-black" data-i18n="brand_name">پۆلەکەم</span>
+        <span class="opacity-40">•</span>
+        <span data-i18n="ft_copy">© ٢٠٢٦ پۆلەکەم — مامۆستا عبدالشهید</span>
       </div>
-
-      <div class="pt-6 text-center text-xs font-extrabold text-calm-muted" data-i18n="ft_rights">
-        © ٢٠٢٦ پۆلەکەم — دروستکراوە لەلایەن مامۆستا عبدالشهید. هەموو مافەکان پارێزراون.
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="./privacy.html" class="hover:text-calm-teal transition" data-i18n="ft_privacy">پاراستنی نهێنی</a>
+        <a href="./terms.html" class="hover:text-calm-teal transition" data-i18n="ft_terms">مەرجەکانی بەکارهێنان</a>
+        <a href="./refund.html" class="hover:text-calm-teal transition" data-i18n="ft_refund">گەڕاندنەوەی پارە</a>
+        <a href="mailto:support@polakam.com" dir="ltr" class="text-calm-teal hover:underline">support@polakam.com</a>
       </div>
     </div>
   </footer>
 
   <script>
-    (function initSiteFavicon() {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><defs><linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1B5E63"/><stop offset="100%" stop-color="#113B3F"/></linearGradient><linearGradient id="gd" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FDE68A"/><stop offset="55%" stop-color="#C89236"/><stop offset="100%" stop-color="#7E2E22"/></linearGradient></defs><rect x="16" y="16" width="480" height="480" rx="110" fill="url(#bg)"/><rect x="30" y="30" width="452" height="452" rx="96" fill="none" stroke="#FDE68A" stroke-opacity="0.35" stroke-width="5"/><rect x="88" y="120" width="336" height="215" rx="26" fill="#FCF7EC" stroke="#7E2E22" stroke-width="10"/><rect x="110" y="142" width="292" height="171" rx="14" fill="#FFFFFF"/><path d="M206 335 L182 396 M306 335 L330 396 M158 396 H354" stroke="#FDE68A" stroke-width="14" stroke-linecap="round"/><circle cx="182" cy="228" r="52" fill="#FCF7EC" stroke="url(#gd)" stroke-width="7"/><path d="M182 188 L193 211 L218 214.5 L200 232 L204.5 257 L182 245 L159.5 257 L164 232 L146 214.5 L171 211 Z" fill="url(#gd)"/><rect x="256" y="182" width="120" height="18" rx="9" fill="#1B5E63"/><rect x="256" y="218" width="102" height="14" rx="7" fill="#94A3B8"/><rect x="256" y="248" width="114" height="14" rx="7" fill="#CBD5E1"/></svg>`;
-      const href = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    (function () {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect x="16" y="16" width="480" height="480" rx="110" fill="#59449F"/><text x="50%" y="56%" text-anchor="middle" fill="#FFFFFF" font-size="220" font-family="sans-serif" font-weight="900">پ</text></svg>`;
       const fav = document.getElementById('site-favicon');
-      const apple = document.getElementById('site-apple-icon');
-      if (fav) fav.href = href;
-      if (apple) apple.href = href;
+      if (fav) fav.href = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
     })();
+
     const LANG_STORAGE_KEY = 'polakam_lang';
     const LANG_CODES = { ckb: 'KU', ar: 'AR', en: 'EN' };
-    const DICT = {"ckb": {"page_title": "پۆلەکەم — پلاتفۆرمی تەختەی زیرەک و بەڕێوەبردنی پۆل", "brand_name": "پۆلەکەم", "brand_sub": "پلاتفۆرمی تەختەی زیرەک", "nav_features": "تایبەتمەندییەکان", "nav_how": "چۆنیەتی کارکردن", "nav_pricing": "پلانەکان", "nav_faq": "پرسیارە باوەکان", "btn_signin": "چوونەژوورەوە", "btn_launch": "چوونە ناو بەرنامە", "hero_badge": "١٠ بەش و ٩ ئامرازی پۆل لە یەک شاشەدا • بە ٣ زمان (کوردی، عەرەبی، ئینگلیزی)", "hero_title_1": "پۆلەکەت بە ", "hero_title_accent": "هێمنی، خێرایی و کارلێکەوە", "hero_title_2": " بەڕێوە ببە", "hero_desc": "«پۆلەکەم» ژووری کۆنترۆڵی تایبەت بە مامۆستایانە بۆ تەختەی زیرەک، کۆمپیوتەر و مۆبایل. پەڕەی سەرەکی و ڕاپۆرتی پۆلەکان، چەرخی هەڵبژاردن، خاڵی قوتابییان، گرووپ، پێوەری دەنگ، کاتژمێر، مەیدانی پێشبڕکێ و بڕوانامەی ئەستێرەی وانە — هەموویان بە هاوکاتکردنی هەوری لە هەموو ئامێرەکانتدا.", "hero_cta_primary": "دەستپێکردن و چوونەژوورەوە", "hero_cta_secondary": "بینینی هەموو ئامرازەکان", "trust_1": "پەڕەی سەرەکی، ڕاپۆرت و ٩ ئامراز", "trust_2": "هاوکاتکردنی هەوری بە ئیمێڵ", "trust_3": "گونجاو بۆ تەختەی زیرەک و مۆبایل", "trust_4": "کوردی • عەرەبی • ئینگلیزی", "preview_bar_title": "پۆلەکەم — پێشبینینی ڕاستەوخۆ", "preview_tab_wheel": "چەرخی هەڵبژاردن", "preview_tab_points": "خاڵی قوتابییان", "preview_tab_arena": "مەیدانی پێشبڕکێ", "preview_tab_cert": "ئەستێرەی وانە", "pv_wheel_title": "هەڵبژاردنی دادپەروەرانە بێ دووبارەبوونەوە", "pv_wheel_desc": "هەر قوتابییەک کە هەڵبژێردرا لەو گەڕەدا لادەبرێت تا هەمووان دەرفەتی وەڵامدانەوەیان هەبێت، لەگەڵ دەنگی چەرخ و پێدانی خاڵ بە یەک کلیک.", "pv_wheel_winner": "قوتابیی هەڵبژێردراو: سارا محەمەد", "pv_wheel_pill": "ماوە: ١٨ / ٢٤", "pv_points_title": "بەدواداچوونی خاڵ و ڕیزبەندیی پۆل", "pv_points_desc": "هاندانی ڕاستەوخۆی قوتابییان بە کارتی خاڵی گەورە و خۆکارانە دیاریکردنی پێشەنگ؛ هەموو خاڵەکان لە وانەیەک بۆ وانەیەکی تر بە هەوری پاشەکەوت دەبن.", "pv_arena_title": "سێ شێوازی پێشبڕکێی پۆل لە یەک گۆڕەپاندا", "pv_arena_desc": "چەرخی پرسیار، تابلۆی ژمارەکان، و ستۆدیۆی Gameshow بە بوارە جیاوازەکان و یارمەتیدەرەکان (حەزفی دوو بژاردە، پرسیار لە بینەران، تێپەڕاندن) لەگەڵ هاوردە و هەناردەی JSON.", "pv_cert_title": "بڕوانامەی شاهانەی «ئەستێرەی وانە»", "pv_cert_desc": "نمایشی پڕ بە شاشە لەگەڵ ئاهەنگگێڕان و دەنگی سەرکەوتن، ئامادە بۆ چاپکردنی ڕاستەوخۆ لەسەر A4 بە ناو و خاڵ و واژۆی مامۆستا.", "pv_cert_badge": "بڕوانامەی ڕێزلێنان • پۆلی هەشتەم - أ", "pv_cert_name": "ئارام کەریم", "pv_cert_stats": "١٤ خاڵ • پلەی ١", "features_eyebrow": "ئامرازە تەواوەکانی ناو پۆل", "features_title": "هەموو ئەوەی مامۆستا لە ناو وانەدا پێویستی پێیەتی", "features_sub": "لە بری کردنەوەی چەندین سایت و بەرنامەی جیاواز، ٩ ئامرازی ڕێکخراو لە یەک ڕووکاری هێمندا.", "f1_t": "لیستی قوتابییان و چەندین پۆل", "f1_d": "بە یەک جار ناوی قوتابییان بلکێنە و چەندین پۆل بە سەربەخۆیی بەڕێوە ببە، لەگەڵ ڕاپۆرتی چاپکردن و Excel (CSV).", "f2_t": "چەرخی هەڵبژاردنی زیرەک", "f2_d": "چەرخی ڕەنگاوڕەنگ بە دەنگی سووڕانەوە و سیستەمی بێ دووبارەبوونەوە لە هەمان گەڕدا.", "f3_t": "سیستەمی خاڵ و پێشەنگی", "f3_d": "زیادکردن و کەمکردنەوەی خاڵ بە یەک کلیک، ڕیزکردن بەپێی خاڵ، و دیاریکردنی خۆکاری پێشەنگی پۆل.", "f4_t": "دابەشکردنی گرووپەکان", "f4_d": "دابەشکردنی هەڕەمەکی و هاوسەنگی قوتابییان بەسەر ٢ تا ٨ گرووپی ڕەنگاوڕەنگدا و پێدانی خاڵ بە کۆمەڵ.", "f5_t": "کاتژمێری چالاکی", "f5_d": "کاتژمێرێکی گەورەی ڕوون بۆ تەختەی زیرەک بە شریتی پێشکەوتن، زەنگی کۆتایی و نیشانەدەری سەرەوە.", "f6_t": "پێوەری دەنگەدەنگی پۆل", "f6_d": "بە مایکرۆفۆن ئاستی دەنگی پۆل لە سەوزەوە بۆ زەرد و سوور پیشان دەدات (تەنها لە ناو وێبگەڕدا بێ تۆمارکردن).", "f7_t": "مەیدانی پێشبڕکێ (٣ شێواز)", "f7_d": "چەرخی پرسیار، تابلۆی ژمارەکان و Gameshow بە بوارەکان، یارمەتیدەرەکان و بانکی پرسیاری JSON.", "f8_t": "بڕوانامەی ئەستێرەی وانە", "f8_d": "دیزاینی تایبەت بە نمایشی شاشەی تەواو، ئاهەنگگێڕان و چاپکردنی ڕاستەوخۆی A4 بە شێوازی ئاسۆیی.", "f9_t": "پۆست و ئاگادارییە ڕۆژانەکان", "f9_d": "بینینی بابەت، وێنە، ڤیدیۆی YouTube و پاشکۆکان بەپێی بەشەکان بە شێوەی ڕاستەوخۆ.", "how_eyebrow": "سادە و خێرا لە ٣ هەنگاودا", "how_title": "لە کەمتر لە دوو خولەکدا دەست پێ بکە", "s1_t": "١. هەژمارەکەت دروست بکە", "s1_d": "بە ئیمێڵ و وشەی نهێنییەکەت لە پەڕەی چوونەژوورەوە هەژماری تایبەتی خۆت دروست بکە.", "s2_t": "٢. کۆدی ساڵانە چالاک بکە", "s2_d": "کۆدی چالاککردنەکەت بنووسە؛ هەر کۆدێک یەکسەر دەبەسترێتەوە بە هەژمارەکەتەوە بۆ ٣٦٥ ڕۆژ.", "s3_t": "٣. لە هەموو ئامێرێک بەکاری بهێنە", "s3_d": "پۆل و خاڵەکانت لە ماڵەوە ئامادە بکە و لە قوتابخانە لەسەر تەختەی زیرەک بە هەمان ئیمێڵ بیکەرەوە.", "pricing_eyebrow": "پلانی ڕوون و بێ تێچووی شاراوە", "pricing_title": "پلانی بەشداریکردنی گونجاو بۆ مامۆستایان و قوتابخانەکان", "pricing_sub": "پارەدانی ساڵانەی ڕوون بە کۆدی چالاککردنی تایبەت بە یەک هەژمار و نوێکردنەوەی ئاسان.", "plan1_badge": "باوترین هەڵبژاردە", "plan1_name": "پلانی مامۆستا (ساڵانە)", "plan1_price": "٣٦٥ ڕۆژ", "plan1_unit": "/ ساڵانە بۆ یەک هەژمار", "plan1_desc": "هەموو ٩ ئامرازەکەی پۆلەکەم بەبێ هیچ سنوورێک بۆ یەک مامۆستا لەسەر هەموو ئامێرەکانی.", "plan1_f1": "دەستگەیشتن بە هەر ٩ ئامرازەکە (چەرخ، خاڵ، پێشبڕکێ، بڕوانامە...)", "plan1_f2": "ژمارەی بێ سنوور لە پۆل و لیستی قوتابییان", "plan1_f3": "هاوکاتکردنی هەوری لەسەر تەختەی زیرەک، کۆمپیوتەر و مۆبایل", "plan1_f4": "ڕووکاری سێ زمان (کوردی، عەرەبی، ئینگلیزی) + دابەزاندن وەک ئەپ", "plan1_f5": "نوێکردنەوەی بەردەوامی تایبەتمەندییەکان لە ماوەی ساڵەکەدا", "plan1_cta": "کۆدم هەیە — چالاککردن", "plan1_cta2": "داواکردنی کۆدی ساڵانە", "plan2_badge": "بۆ قوتابخانە و پەیمانگاکان", "plan2_name": "پلانی قوتابخانەکان (بەکۆمەڵ)", "plan2_price": "داشکاندنی تایبەت", "plan2_unit": "/ پاکێجی ١٠+ مامۆستا", "plan2_desc": "چارەسەری یەکگرتوو بۆ ستافی مامۆستایانی قوتابخانە، ئەکادیمیا و پەیمانگاکان بە کۆدی جیاواز بۆ هەر مامۆستایەک.", "plan2_f1": "کۆدی چالاککردنی تایبەت و سەربەخۆ بۆ هەر مامۆستایەک", "plan2_f2": "نرخی داشکێنراو بەپێی ژمارەی هەژمارەکان", "plan2_f3": "ڕاهێنانی خێرا و پشتگیریی تەکنیکیی پێشینە", "plan2_f4": "بەڕێوەبردن و نوێکردنەوەی ساڵانە بە یەک پسوولە", "plan2_cta": "پەیوەندی بۆ پاکێجی قوتابخانە", "faq_eyebrow": "وەڵامی پرسیارە باوەکان", "faq_title": "پرسیارت هەیە؟ لێرە وەڵامەکانی دەبینیتەوە", "q1": "ئایا پێویستە بەرنامەی قورس لەسەر کۆمپیوتەر یان تەختەی زیرەک دابمەزرێنم؟", "a1": "نەخێر؛ «پۆلەکەم» ڕاستەوخۆ لە ناو وێبگەڕدا (Chrome، Edge، Safari) کار دەکات، هەروەها دەتوانیت وەک ئەپڵیکەیشن (PWA) بە یەک کلیک لەسەر شاشەی سەرەکی دایبمەزرێنیت.", "q2": "یەک کۆدی چالاککردن بۆ چەند هەژمار و چەند ئامێر کار دەکات؟", "a2": "هەر کۆدێک تەنها بۆ یەک هەژماری ئیمێڵ کار دەکات و دوای چالاککردن دەبەسترێتەوە بەو هەژمارەوە، بەڵام خاوەنی هەژمارەکە دەتوانێت لەسەر هەموو ئامێرەکانی خۆی (مۆبایل، کۆمپیوتەر و تەختەی زیرەک) بە هەمان ئیمێڵ داخڵ ببێت.", "q3": "دوای تەواوبوونی ساڵەکە (٣٦٥ ڕۆژ)، پۆل و خاڵەکانم دەسڕدرێنەوە؟", "a3": "نەخێر؛ هەموو پۆل، لیستی قوتابییان، خاڵەکان و پرسیارەکانی مەیدانی پێشبڕکێ لە هەژمارەکەتدا بە پارێزراوی دەمێننەوە و هەر کە کۆدێکی نوێت داخڵ کرد ڕاستەوخۆ دەگەڕێنەوە بەردەستت.", "q4": "ئایا پێوەری دەنگەدەنگ دەنگی ناو پۆل تۆمار دەکات؟", "a4": "بە هیچ شێوەیەک. پێوەری دەنگەدەنگ تەنها بەرزیی شەپۆلی دەنگ بە شێوەی ڕاستەوخۆ لە ناو وێبگەڕەکەتدا دەپێوێت و هیچ دەنگێک تۆمار ناکرێت و نانێردرێت بۆ هیچ سێرڤەرێک.", "q5": "چۆن دڵنیا ببمەوە کە لەسەر تەختەی زیرەکی هاوبەشی قوتابخانە داتاکانم لای مامۆستای تر نامێنێتەوە؟", "a5": "لە ناو پەنجەرەی هەژماردا دوگمەی «دەرچوون + پاککردنەوەی ئامێر» هەیە کە یەکسەر هەم دەرچوون دەکات و هەم هەموو داتای کاتی لەسەر ئەو ئامێرە دەسڕێتەوە لە کاتێکدا لە هەژمارە هەورییەکەتدا پارێزراو دەمێننەوە.", "cta_title": "ئامادەیت وانەکانت بکەیتە ئەزموونێکی ڕێکتر و زیندووتر؟", "cta_desc": "ئێستا بچۆ ناو «پۆلەکەم»، هەژمارەکەت دروست بکە و هەموو ئامرازەکانی پۆلەکەت لە یەک شوێندا کۆ بکەرەوە.", "cta_btn": "کردنەوەی «پۆلەکەم» ئێستا", "ft_desc": "پلاتفۆرمێکی مۆدێرن و هێمن بۆ مامۆستایان تا بەڕێوەبردنی پۆل، چالاکییەکان و پێشبڕکێکان لەسەر تەختەی زیرەک و مۆبایل ئاسانتر بکەن.", "ft_col_links": "بەستەرە خێراکان", "ft_col_legal": "یاسایی و پاراستن", "ft_col_contact": "پەیوەندی و پشتگیری", "ft_privacy": "سیاسەتی پاراستنی نهێنی", "ft_terms": "مەرجەکانی بەکارهێنان", "ft_refund": "سیاسەتی گەڕاندنەوەی پارە", "ft_contact_note": "بۆ کڕینی کۆدی ساڵانە، پاکێجی قوتابخانە یان پشتگیریی تەکنیکی:", "ft_rights": "© ٢٠٢٦ پۆلەکەم — دروستکراوە لەلایەن مامۆستا عبدالشهید. هەموو مافەکان پارێزراون."}, "ar": {"page_title": "صفي — منصة السبورة الذكية وإدارة الصف", "brand_name": "صفي", "brand_sub": "منصة السبورة الذكية", "nav_features": "المميزات", "nav_how": "كيف يعمل", "nav_pricing": "الخطط", "nav_faq": "الأسئلة الشائعة", "btn_signin": "تسجيل الدخول", "btn_launch": "افتح البرنامج", "hero_badge": "10 أقسام و9 أدوات صفية في شاشة واحدة • بـ 3 لغات (الكردية، العربية، الإنجليزية)", "hero_title_1": "أدِر صفّك ", "hero_title_accent": "بهدوء وسرعة وتفاعل أكبر", "hero_title_2": "", "hero_desc": "«صفي» غرفة التحكم الشاملة للمعلمين على السبورة الذكية والكمبيوتر والهاتف. الصفحة الرئيسية وتقارير الصفوف، عجلة الاختيار، نقاط الطلاب، المجموعات، مقياس الضوضاء، المؤقت، ساحة المسابقات وشهادة نجم الدرس — كلها بمزامنة سحابية عبر جميع أجهزتك.", "hero_cta_primary": "ابدأ وسجّل الدخول", "hero_cta_secondary": "استعرض جميع الأدوات", "trust_1": "الرئيسية، التقارير و9 أدوات", "trust_2": "مزامنة سحابية بالبريد الإلكتروني", "trust_3": "مثالي للسبورة الذكية والهاتف", "trust_4": "الكردية • العربية • الإنجليزية", "preview_bar_title": "صفي — معاينة تفاعلية", "preview_tab_wheel": "عجلة الاختيار", "preview_tab_points": "نقاط الطلاب", "preview_tab_arena": "ساحة المسابقات", "preview_tab_cert": "نجم الدرس", "pv_wheel_title": "اختيار عادل للطلاب دون تكرار", "pv_wheel_desc": "يُستبعد كل طالب يشارك في الجولة الحالية تلقائيًا لضمان مشاركة الجميع، مع مؤثرات صوتية ومنح النقاط بنقرة واحدة.", "pv_wheel_winner": "الطالب المختار: سارة محمد", "pv_wheel_pill": "المتبقي: 18 / 24", "pv_points_title": "تتبّع النقاط والترتيب الفوري", "pv_points_desc": "تحفيز فوري للطلاب ببطاقات واضحة وتمييز تلقائي للمتصدر؛ تبقى جميع النقاط محفوظة سحابيًا من حصة إلى أخرى.", "pv_arena_title": "ثلاثة أنماط للمسابقات الصفية في مكان واحد", "pv_arena_desc": "عجلة الأسئلة، لوحة الأرقام، واستوديو Gameshow بالمجالات ووسائل المساعدة (حذف إجابتين، سؤال الجمهور، تمرير) مع استيراد وتصدير JSON.", "pv_cert_title": "شهادة فاخرة لـ «نجم الدرس»", "pv_cert_desc": "عرض بملء الشاشة مع احتفال ومؤثرات صوتية، وجاهزة للطباعة المباشرة على ورق A4 أفقي باسم الطالب وتوقيع المعلم.", "pv_cert_badge": "شهادة تقدير • الصف الثامن - أ", "pv_cert_name": "آرام كريم", "pv_cert_stats": "14 نقطة • المركز 1", "features_eyebrow": "أدوات متكاملة داخل الحصة", "features_title": "كل ما يحتاجه المعلم داخل الصف في شاشة واحدة", "features_sub": "بدلًا من التنقل بين عدة مواقع وتطبيقات، 9 أدوات منظمة في واجهة هادئة ومريحة للعين.", "f1_t": "قائمة الطلاب وعدة صفوف", "f1_d": "ألصق أسماء طلابك دفعة واحدة وأدِر عدة صفوف باستقلالية مع تقارير قابلة للطباعة وتصدير Excel (CSV).", "f2_t": "عجلة الاختيار الذكية", "f2_d": "عجلة ملونة بمؤثرات صوتية ونظام يمنع تكرار الاسم نفسه حتى يشارك جميع طلاب الصف.", "f3_t": "نظام النقاط والتمييز", "f3_d": "إضافة وإنقاص النقاط بنقرة واحدة، والترتيب التلقائي حسب النقاط مع إبراز المتصدر.", "f4_t": "توزيع المجموعات العشوائي", "f4_d": "تقسيم متوازن وعشوائي للطلاب إلى 2 حتى 8 مجموعات ملونة مع إمكانية منح نقطة للمجموعة كاملة.", "f5_t": "مؤقت الأنشطة الصفية", "f5_d": "مؤقت كبير وواضح للسبورة الذكية مع شريط تقدم وجرس تنبيه ومؤشر مصغّر في الأعلى.", "f6_t": "مقياس ضوضاء الصف", "f6_d": "يراقب مستوى الصوت بالميكروفون من الأخضر إلى الأصفر والأحمر محليًا داخل المتصفح دون أي تسجيل.", "f7_t": "ساحة المسابقات (3 أنماط)", "f7_d": "عجلة الأسئلة، الأرقام، وGameshow بالمجالات ووسائل المساعدة وبنك أسئلة قابل للتصدير والاستيراد.", "f8_t": "شهادة نجم الدرس", "f8_d": "تصميم أنيق قابل للتخصيص مع عرض بملء الشاشة واحتفال وطباعة فورية بمقاس A4.", "f9_t": "المنشورات والإعلانات اليومية", "f9_d": "عرض المواضيع والصور وفيديوهات YouTube والملفات المرفقة مصنّفة حسب الأقسام بشكل مباشر.", "how_eyebrow": "بسيط وسريع في 3 خطوات", "how_title": "ابدأ استخدام المنصة في أقل من دقيقتين", "s1_t": "1. أنشئ حسابك بالبريد", "s1_d": "سجّل حساب المعلم الخاص بك عبر البريد الإلكتروني وكلمة المرور من صفحة الدخول.", "s2_t": "2. فعّل كود الاشتراك السنوي", "s2_d": "أدخل كود التفعيل السنوي؛ يرتبط الكود مباشرة بحسابك ويمنحك صلاحية لمدة 365 يومًا.", "s3_t": "3. استخدمه على جميع أجهزتك", "s3_d": "جهّز صفوفك من البيت وافتحها في المدرسة على السبورة الذكية بنفس البريد وبمزامنة فورية.", "pricing_eyebrow": "خطط واضحة بلا رسوم مخفية", "pricing_title": "خطة اشتراك مرنة للمعلمين والمدارس", "pricing_sub": "اشتراك سنوي واضح عبر كود تفعيل فريد لكل حساب مع تجديد سلس.", "plan1_badge": "الأكثر اختيارًا", "plan1_name": "خطة المعلم (سنوية)", "plan1_price": "365 يومًا", "plan1_unit": "/ سنويًا لحساب واحد", "plan1_desc": "وصول كامل إلى جميع الأدوات الـ 9 بلا قيود لمعلم واحد على كافة أجهزته.", "plan1_f1": "جميع الأدوات التسع (العجلة، النقاط، المسابقات، الشهادة...)", "plan1_f2": "عدد غير محدود من الصفوف وقوائم الطلاب", "plan1_f3": "مزامنة سحابية فورية بين السبورة والكمبيوتر والهاتف", "plan1_f4": "دعم 3 لغات (الكردية، العربية، الإنجليزية) + تثبيت كتطبيق PWA", "plan1_f5": "تحديثات مستمرة للمنصة طوال مدة الاشتراك", "plan1_cta": "لدي كود — تفعيل الآن", "plan1_cta2": "اطلب كود التفعيل السنوي", "plan2_badge": "للمدارس والمعاهد", "plan2_name": "خطة المدارس (جماعية)", "plan2_price": "خصم خاص", "plan2_unit": "/ باقات +10 معلمين", "plan2_desc": "حل متكامل لكوادر المدارس والأكاديميات مع كود تفعيل مستقل لكل معلم.", "plan2_f1": "أكواد تفعيل مستقلة وفريدة لكل معلم في المدرسة", "plan2_f2": "أسعار مخفضة حسب عدد الحسابات المطلوبة", "plan2_f3": "تهيئة سريعة وأولوية في الدعم الفني", "plan2_f4": "إدارة وتجديد سنوي موحّد بفاتورة واحدة", "plan2_cta": "تواصل لباقة المدارس", "faq_eyebrow": "إجابات سريعة", "faq_title": "الأسئلة الأكثر شيوعًا", "q1": "هل أحتاج إلى تثبيت برامج ثقيلة على الكمبيوتر أو السبورة الذكية؟", "a1": "لا؛ يعمل «صفي» مباشرة داخل المتصفح (Chrome أو Edge أو Safari)، ويمكنك تثبيته كتطبيق خفيف (PWA) بنقرة واحدة.", "q2": "كم حسابًا وكم جهازًا يغطي كود التفعيل الواحد؟", "a2": "كل كود تفعيل صالح لحساب بريد إلكتروني واحد فقط، ولكن يمكنك الدخول بنفس الحساب على جميع أجهزتك (هاتفك، كمبيوترك، والسبورة الذكية) مع مزامنة تلقائية.", "q3": "ماذا يحدث لصفوفي ونقاط الطلاب بعد انتهاء السنة (365 يومًا)؟", "a3": "لا يُحذف أي شيء؛ تبقى جميع صفوفك وأسماء طلابك ونقاطهم وأسئلة المسابقات محفوظة بأمان، وتعود للعمل فور إدخال كود تجديد جديد.", "q4": "هل يقوم مقياس الضوضاء بتسجيل الصوت داخل الصف؟", "a4": "أبدًا. تتم معالجة مستوى الصوت لحظيًا داخل متصفحك فقط، ولا يتم تسجيل أو حفظ أو إرسال أي ملف صوتي إلى أي خادم.", "q5": "كيف أحمي بياناتي عند استخدام سبورة ذكية مشتركة في المدرسة؟", "a5": "تتوفر داخل نافذة الحساب ميزة «خروج + مسح بيانات الجهاز» التي تسجل خروجك وتمسح النسخة المحلية من ذلك الجهاز مع بقاء بياناتك محفوظة في حسابك السحابي.", "cta_title": "جاهز لجعل حصصك أكثر تنظيمًا وتفاعلًا؟", "cta_desc": "افتح «صفي» الآن، أنشئ حسابك واجمع كل أدوات إدارة الصف في شاشة واحدة هادئة.", "cta_btn": "افتح «صفي» الآن", "ft_desc": "منصة تعليمية حديثة وهادئة تساعد المعلمين على إدارة الصف والأنشطة والمسابقات بسلاسة على السبورة الذكية والهاتف.", "ft_col_links": "روابط سريعة", "ft_col_legal": "القانونية والخصوصية", "ft_col_contact": "التواصل والدعم", "ft_privacy": "سياسة الخصوصية", "ft_terms": "شروط الاستخدام", "ft_refund": "سياسة الاسترداد", "ft_contact_note": "للحصول على كود سنوي أو باقة مدارس أو دعم فني:", "ft_rights": "© 2026 صفي — تطوير أ. عبدالشهيد. جميع الحقوق محفوظة."}, "en": {"page_title": "My Class — Smartboard Classroom Management Platform", "brand_name": "My Class", "brand_sub": "Smartboard Classroom Suite", "nav_features": "Features", "nav_how": "How It Works", "nav_pricing": "Pricing", "nav_faq": "FAQ", "btn_signin": "Sign In", "btn_launch": "Launch App", "hero_badge": "10 Views & 9 Classroom Tools in One Screen • 3 Languages (KU, AR, EN)", "hero_title_1": "Run your classroom with ", "hero_title_accent": "calm, speed & engagement", "hero_title_2": "", "hero_desc": "My Class is an all-in-one teacher control room designed for smartboards, laptops, and phones. Home dashboard and class reports, spin wheel, student points, random groups, noise meter, activity timer, competition arena, and printable awards — all synced to the cloud across your devices.", "hero_cta_primary": "Get Started & Sign In", "hero_cta_secondary": "Explore All 9 Tools", "trust_1": "Dashboard, Reports & 9 Tools", "trust_2": "Real-Time Cloud Sync", "trust_3": "Smartboard & Mobile PWA", "trust_4": "Kurdish • Arabic • English", "preview_bar_title": "My Class — Interactive Preview", "preview_tab_wheel": "Spin Wheel", "preview_tab_points": "Student Points", "preview_tab_arena": "Competition Arena", "preview_tab_cert": "Star Certificate", "pv_wheel_title": "Fair Student Selection Without Repeats", "pv_wheel_desc": "Every picked student is tracked for the round so everyone gets a turn, complete with wheel sound effects and one-click point awards.", "pv_wheel_winner": "Selected Student: Sara Mohammed", "pv_wheel_pill": "Remaining: 18 / 24", "pv_points_title": "Live Points & Leaderboard Tracking", "pv_points_desc": "Motivate students instantly with clear large point cards and automatic leader badges; all scores sync securely from lesson to lesson.", "pv_arena_title": "Three Classroom Quiz Modes in One Arena", "pv_arena_desc": "Question Wheel, Number Board, and Gameshow Studio with custom subjects, lifelines (50/50, audience poll, pass), and JSON import/export.", "pv_cert_title": "Luxury Printable \"Star of the Lesson\" Certificate", "pv_cert_desc": "Present fullscreen with celebratory confetti and fanfare, then print directly in clean A4 landscape format with student stats and your signature.", "pv_cert_badge": "Certificate of Appreciation • Grade 8 - A", "pv_cert_name": "Aram Karim", "pv_cert_stats": "14 pts • Rank #1", "features_eyebrow": "COMPLETE CLASSROOM TOOLKIT", "features_title": "Everything a teacher needs during a lesson", "features_sub": "Instead of juggling multiple tabs and apps, get 9 distraction-free tools inside one calm workspace.", "f1_t": "Multi-Class Student Roster", "f1_d": "Paste student lists in seconds and manage multiple classes independently, complete with printable reports and Excel (CSV) export.", "f2_t": "Smart Spin Wheel", "f2_d": "Colorful radial wheel with audio ticks and automatic no-repeat rounds for fair participation.", "f3_t": "Student Points & Rankings", "f3_d": "Award or deduct points with one tap, sort by score, and highlight top performers automatically.", "f4_t": "Random Colored Groups", "f4_d": "Divide students evenly into 2 to 8 color-coded teams and award bonus points to an entire group.", "f5_t": "Smartboard Activity Timer", "f5_d": "Giant readable countdown clock with presets, progress bar, end chime, and header mini-indicator.", "f6_t": "Live Classroom Noise Meter", "f6_d": "Visualizes classroom volume from green to amber and red locally in your browser — zero audio recording.", "f7_t": "Competition Arena (3 Modes)", "f7_d": "Question Wheel, Number Grid, and Gameshow with custom domains, lifelines, and JSON question banks.", "f8_t": "Star of the Lesson Certificate", "f8_d": "Customizable award certificate with fullscreen confetti celebration and crisp A4 landscape printing.", "f9_t": "Daily Posts & Announcements", "f9_d": "Live categorized feed with compressed images, YouTube embeds, and resource links for your classes.", "how_eyebrow": "SIMPLE 3-STEP SETUP", "how_title": "Up and running in under two minutes", "s1_t": "1. Create Your Account", "s1_d": "Sign up with your teacher email and password on the app portal.", "s2_t": "2. Redeem Annual Code", "s2_d": "Enter your unique activation code; it binds exclusively to your account for 365 days.", "s3_t": "3. Teach on Any Device", "s3_d": "Prepare classes at home and open them on your classroom smartboard with instant cloud sync.", "pricing_eyebrow": "SIMPLE, TRANSPARENT PLANS", "pricing_title": "Annual plans built for teachers and schools", "pricing_sub": "Clear annual licensing with single-account activation codes and effortless renewal.", "plan1_badge": "Most Popular", "plan1_name": "Teacher Annual Plan", "plan1_price": "365 Days", "plan1_unit": "/ year per account", "plan1_desc": "Full, unrestricted access to all 9 classroom tools for one teacher across all their devices.", "plan1_f1": "All 9 classroom tools (Wheel, Points, Arena, Certificates & more)", "plan1_f2": "Unlimited classes, student rosters, and quiz banks", "plan1_f3": "Automatic cloud sync across smartboards, laptops, and phones", "plan1_f4": "Full 3-language interface (English, Arabic, Kurdish) + PWA install", "plan1_f5": "Continuous updates and improvements throughout the year", "plan1_cta": "I Have a Code — Activate", "plan1_cta2": "Request Annual Code", "plan2_badge": "For Schools & Academies", "plan2_name": "School Volume Plan", "plan2_price": "Custom Quote", "plan2_unit": "/ 10+ teacher licenses", "plan2_desc": "A unified classroom suite for school faculties and training centers with individual teacher codes.", "plan2_f1": "Dedicated single-use annual activation code for each teacher", "plan2_f2": "Volume discounts based on faculty size", "plan2_f3": "Fast onboarding and priority technical support", "plan2_f4": "Single consolidated annual invoice and easy renewal", "plan2_cta": "Contact for School Plan", "faq_eyebrow": "QUICK ANSWERS", "faq_title": "Frequently Asked Questions", "q1": "Do I need to install heavy software on my computer or smartboard?", "a1": "No. My Class runs directly in modern browsers (Chrome, Edge, Safari) and can optionally be installed as a lightweight Progressive Web App (PWA) with one click.", "q2": "How many accounts and devices does one activation code cover?", "a2": "Each activation code unlocks one email account exclusively. Once activated, you can sign in with that same email on all of your own devices (phone, laptop, and smartboard) with automatic cloud sync.", "q3": "What happens to my classes and points when my 365-day plan expires?", "a3": "Nothing is deleted. All of your classes, student rosters, points, and competition banks stay safely preserved in your account and become accessible again as soon as you enter a renewal code.", "q4": "Does the Classroom Noise Meter record audio from my class?", "a4": "Never. Audio volume is analyzed strictly locally inside your browser using the Web Audio API. No audio is ever recorded, stored, or sent to any server.", "q5": "How do I keep my data private on a shared school smartboard?", "a5": "Inside your Account menu, use \"Sign Out + Clear Device\" to sign out and wipe local browser cache on the shared screen while keeping all your data safely stored in the cloud.", "cta_title": "Ready to make every lesson smoother and more engaging?", "cta_desc": "Open My Class now, create your teacher account, and bring all 9 classroom tools into one calm screen.", "cta_btn": "Open My Class Now", "ft_desc": "A calm, modern classroom control platform helping teachers manage rosters, activities, and quizzes effortlessly on smartboards and mobile devices.", "ft_col_links": "Quick Links", "ft_col_legal": "Legal & Compliance", "ft_col_contact": "Contact & Support", "ft_privacy": "Privacy Policy", "ft_terms": "Terms of Service", "ft_refund": "Refund Policy", "ft_contact_note": "For annual activation codes, school packages, or technical support:", "ft_rights": "© 2026 My Class — Created by Mr. Abdulshaheed. All rights reserved."}};
+    const DICT = {"ckb": {"page_title": "پۆلەکەم — پلاتفۆرمی بەڕێوەبردنی پۆل و تەختەی زیرەک", "brand_name": "پۆلەکەم", "nav_features": "خزمەتگوزارییەکان", "nav_steps": "چۆنیەتی کارکردن", "nav_pricing": "پلانەکان", "nav_faq": "پرسیارە باوەکان", "btn_login": "چوونەژوورەوە", "btn_open": "کردنەوەی بەرنامە", "hero_eyebrow": "تایبەت بە مامۆستایان و تەختەی زیرەک", "hero_title": "بەڕێوەبردنی پۆل بە شێوازێکی هێمن، مۆدێرن و ڕێکخراو", "hero_desc": "هەموو ئامرازەکانی وانە، چالاکییەکان، پێشبڕکێ و ڕاپۆرتی قوتابییانت لە یەک شاشەی پاکدا — بە سێ زمان و هاوکاتکردنی خۆکار لەسەر هەموو ئامێرەکانت.", "hero_btn_1": "دەستپێکردن ئێستا", "hero_btn_2": "بینینی خزمەتگوزارییەکان", "mock_school": "قوتابخانەی فام • پۆلی هەشتەم - أ", "mock_live": "وانەی چالاک", "mock_title": "وانەی ئەمڕۆ", "mock_sub": "٢٤ قوتابی • ١٨ بەشداربوو • پێشەنگ: سارا محەمەد", "mock_cta": "کردنەوەی پۆل ←", "mock_card1_t": "چەرخی هەڵبژاردن", "mock_card1_s": "ماوە: ٦ قوتابی لەم گەڕەدا", "mock_card2_t": "ڕاپۆرتی پۆل", "mock_card2_s": "ئامادە بۆ چاپکردن و Excel", "sec_feat_eyebrow": "خزمەتگوزارییەکانی پۆلەکەم", "sec_feat_title": "هەموو ئەوەی لە ناو پۆلدا پێویستتە، بە ڕێکوپێکی", "sec_feat_sub": "بەپێی ئەرکی ناو وانە، ئامرازەکان بە سێ کۆمەڵەی سادە ڕێکخراون تا بێ سەرلێشێواوی کاریان پێ بکەیت.", "tab_manage": "بەڕێوەبردنی پۆل", "tab_activity": "چالاکی و پێشبڕکێ", "tab_reports": "ڕاپۆرت و ڕێزلێنان", "m1_t": "لیستی قوتابییان و چەندین پۆل", "m1_d": "ناوی قوتابییان بە یەک جار بلکێنە و چەندین پۆل بە سەربەخۆیی بەڕێوە ببە.", "m2_t": "سیستەمی خاڵ و پێشەنگی", "m2_d": "هاندانی ڕاستەوخۆ بە زیادکردنی خاڵ بە یەک کلیک و دیاریکردنی خۆکاری پێشەنگ.", "m3_t": "دابەشکردنی گرووپەکان", "m3_d": "دابەشکردنی هەڕەمەکی و هاوسەنگی پۆل بۆ ٢ تا ٨ گرووپی ڕەنگاوڕەنگ.", "a1_t": "چەرخی هەڵبژاردنی بێ دووبارە", "a1_d": "هەڵبژاردنی دادپەروەرانەی قوتابییان تا هەموو پۆل بەشدار دەبن لە گەڕەکەدا.", "a2_t": "مەیدانی پێشبڕکێ (٣ شێواز)", "a2_d": "چەرخی پرسیار، تابلۆی ژمارەکان و Gameshow بە بوارەکان و بانکی JSON.", "a3_t": "کاتژمێر و پێوەری دەنگەدەنگ", "a3_d": "کاتژمێری چالاکی بە زەنگ و پێوەری دەنگەدەنگ بە مایکرۆفۆن بێ هیچ تۆمارکردنێک.", "r1_t": "پەڕەی سەرەکی و پڕۆفایلی مامۆستا", "r1_d": "ئاماری گشتیی پۆلەکان، سێ پێشەنگەکە و بەراوردی نێوان هەموو پۆلەکانت.", "r2_t": "ڕاپۆرتی فەرمی، چاپکردن و Excel", "r2_d": "دەرهێنانی خشتەی ڕیزبەندی و هەڵسەنگاندنی قوتابییان بۆ چاپکردن یان CSV.", "r3_t": "بڕوانامەی «ئەستێرەی وانە»", "r3_d": "نمایشی پڕ بە شاشە لەگەڵ ئاهەنگگێڕان و چاپکردنی ڕاستەوخۆ لەسەر A4.", "sec_steps_eyebrow": "سادە و خێرا", "sec_steps_title": "لە سێ هەنگاوی سادەدا دەست پێ بکە", "st1_t": "هەژمار دروست بکە", "st1_d": "بە ئیمێڵی خۆت هەژمارەکەت تۆمار بکە و لە هەموو ئامێرەکانت هاوکاتی بکە.", "st2_t": "کۆدی ساڵانە چالاک بکە", "st2_d": "کۆدی چالاککردنەکەت دابنێ تا هەژمارەکەت بۆ ٣٦٥ ڕۆژ کارا ببێت.", "st3_t": "بیکەرەوە لەسەر تەختەی زیرەک", "st3_d": "لە ماڵەوە ئامادەی بکە و لە پۆلدا ڕاستەوخۆ بە هەمان ئیمێڵ بەکاری بهێنە.", "sec_price_eyebrow": "پلانی بەشداریکردن", "sec_price_title": "بەشداریکردنی ساڵانەی سادە و ڕوون", "p1_tag": "بۆ مامۆستایان", "p1_title": "پلانی ساڵانەی مامۆستا", "p1_price": "٣٦٥ ڕۆژ", "p1_sub": "یەک کۆدی تایبەت بۆ یەک هەژمار لەسەر هەموو ئامێرەکانت", "p1_l1": "هەموو ئامرازەکان، پەڕەی سەرەکی، ڕاپۆرت و مەیدانی پێشبڕکێ", "p1_l2": "ژمارەی بێ سنوور لە پۆل و لیستی قوتابییان بە هاوکاتکردنی هەوری", "p1_l3": "ڕووکاری سێ زمان (کوردی، عەرەبی، ئینگلیزی) + دابەزاندن وەک ئەپ", "p1_btn": "چالاککردن بە کۆد", "p2_tag": "بۆ قوتابخانەکان", "p2_title": "پاکێجی قوتابخانە و پەیمانگا", "p2_price": "١٠+ مامۆستا", "p2_sub": "داشکاندنی تایبەت و کۆدی سەربەخۆ بۆ هەموو ستافی مامۆستایان", "p2_l1": "کۆدی چالاککردنی سەربەخۆ و تایبەت بۆ هەر مامۆستایەک", "p2_l2": "پشتگیریی تەکنیکیی پێشینە و ڕاهێنانی خێرا", "p2_l3": "نوێکردنەوەی ساڵانەی ئاسان بە یەک داواکاری", "p2_btn": "پەیوەندی بۆ پاکێجی قوتابخانە", "sec_faq_title": "پرسیارە باوەکان", "q1": "ئایا پێویست بە دامەزراندنی بەرنامەی قورس هەیە؟", "a1": "نەخێر، «پۆلەکەم» ڕاستەوخۆ لە ناو وێبگەڕدا کار دەکات و دەتوانیت بە یەک کلیک وەک ئەپ (PWA) دایبمەزرێنیت.", "q2": "یەک کۆدی چالاککردن بۆ چەند ئامێر کار دەکات؟", "a2": "هەر کۆدێک بۆ یەک هەژماری ئیمێڵە و بۆ ٣٦٥ ڕۆژ کار دەکات، بەڵام دەتوانیت بە هەمان هەژمار لەسەر مۆبایل، کۆمپیوتەر و تەختەی زیرەک داخڵ ببیت.", "q3": "دوای تەواوبوونی ساڵەکە داتاکانم چی لێ دێت؟", "a3": "هەموو پۆل و خاڵ و پرسیارەکانت بە پارێزراوی دەمێننەوە و هەر کە کۆدی نوێت داخڵ کرد یەکسەر دەگەڕێنەوە بەردەستت.", "q4": "ئایا پێوەری دەنگەدەنگ دەنگی پۆل تۆمار دەکات؟", "a4": "نەخێر، تەنها بەرزیی دەنگ لە ناو وێبگەڕدا دەپێوێت و هیچ دەنگێک تۆمار ناکرێت و نانێردرێت بۆ هیچ سێرڤەرێک.", "ft_note": "پلاتفۆرمێکی سادە و پیشەیی بۆ مامۆستایان لەسەر تەختەی زیرەک و مۆبایل.", "ft_privacy": "پاراستنی نهێنی", "ft_terms": "مەرجەکانی بەکارهێنان", "ft_refund": "گەڕاندنەوەی پارە", "ft_copy": "© ٢٠٢٦ پۆلەکەم — مامۆستا عبدالشهید"}, "ar": {"page_title": "صفي — منصة إدارة الصف والسبورة الذكية", "brand_name": "صفي", "nav_features": "الخدمات", "nav_steps": "كيف يعمل", "nav_pricing": "الخطط", "nav_faq": "الأسئلة الشائعة", "btn_login": "تسجيل الدخول", "btn_open": "افتح البرنامج", "hero_eyebrow": "مخصص للمعلمين والسبورة الذكية", "hero_title": "أدِر صفّك بهدوء وأناقة وتنظيم أكبر", "hero_desc": "كل أدوات الدرس، الأنشطة، المسابقات وتقارير طلابك في شاشة واحدة هادئة — بثلاث لغات ومزامنة سحابية فورية على جميع أجهزتك.", "hero_btn_1": "ابدأ الآن", "hero_btn_2": "استعرض الخدمات", "mock_school": "مدرسة فام • الصف الثامن - أ", "mock_live": "الدرس النشط", "mock_title": "حصة اليوم", "mock_sub": "24 طالبًا • 18 مشاركة • المتصدر: سارة محمد", "mock_cta": "فتح الصف ←", "mock_card1_t": "عجلة الاختيار", "mock_card1_s": "المتبقي: 6 طلاب في هذه الجولة", "mock_card2_t": "تقرير الصف", "mock_card2_s": "جاهز للطباعة وتصدير Excel", "sec_feat_eyebrow": "خدمات منصة صفي", "sec_feat_title": "كل ما تحتاجه داخل الصف، مرتّب ببساطة", "sec_feat_sub": "رتّبنا الأدوات في ثلاث مجموعات واضحة حسب احتياجك أثناء الحصة دون أي ازدحام.", "tab_manage": "إدارة الصف", "tab_activity": "الأنشطة والمسابقات", "tab_reports": "التقارير والتكريم", "m1_t": "قائمة الطلاب وعدة صفوف", "m1_d": "ألصق أسماء طلابك دفعة واحدة وأدِر جميع صفوفك باستقلالية تامة.", "m2_t": "نظام النقاط والتمييز", "m2_d": "تحفيز فوري بإضافة النقاط بنقرة واحدة مع تمييز تلقائي للمتصدر.", "m3_t": "توزيع المجموعات", "m3_d": "تقسيم عشوائي ومتوازن للطلاب إلى 2 حتى 8 مجموعات ملونة.", "a1_t": "عجلة الاختيار بلا تكرار", "a1_d": "اختيار عادل للطلاب لضمان مشاركة الجميع في كل جولة.", "a2_t": "ساحة المسابقات (3 أنماط)", "a2_d": "عجلة الأسئلة، لوحة الأرقام وGameshow مع مجالات وبنك أسئلة JSON.", "a3_t": "المؤقت ومقياس الضوضاء", "a3_d": "مؤقت واضح للسبورة ومقياس صوت محلي عبر الميكروفون دون أي تسجيل.", "r1_t": "الرئيسية وملف المعلم", "r1_d": "ملخص شامل للصفوف وأوائل الصف النشط ومقارنة بين جميع صفوفك.", "r2_t": "التقارير الرسمية وExcel", "r2_d": "جداول مرتّبة لتقييم الطلاب جاهزة للطباعة أو التصدير بصيغة CSV.", "r3_t": "شهادة «نجم الدرس»", "r3_d": "عرض احتفالي بملء الشاشة وطباعة فورية أنيقة بمقاس A4 أفقي.", "sec_steps_eyebrow": "بسيط وسريع", "sec_steps_title": "ابدأ في ثلاث خطوات بسيطة", "st1_t": "أنشئ حسابك", "st1_d": "سجّل ببريدك الإلكتروني لمزامنة صفوفك وبياناتك تلقائيًا.", "st2_t": "فعّل الكود السنوي", "st2_d": "أدخل كود التفعيل ليصبح حسابك فعالًا لمدة 365 يومًا.", "st3_t": "افتحه على السبورة", "st3_d": "حضّر صفوفك في البيت وافتحها فورًا داخل الصف بنفس البريد.", "sec_price_eyebrow": "خطط الاشتراك", "sec_price_title": "اشتراك سنوي واضح وبسيط", "p1_tag": "للمعلمين", "p1_title": "خطة المعلم السنوية", "p1_price": "365 يومًا", "p1_sub": "كود فريد لحساب واحد يعمل على جميع أجهزتك", "p1_l1": "جميع الأدوات، الرئيسية، التقارير وساحة المسابقات", "p1_l2": "صفوف وطلاب بلا حدود مع مزامنة سحابية تلقائية", "p1_l3": "ثلاث لغات (الكردية، العربية، الإنجليزية) + تثبيت كتطبيق", "p1_btn": "التفعيل بالكود", "p2_tag": "للمدارس", "p2_title": "باقة المدارس والمعاهد", "p2_price": "+10 معلمين", "p2_sub": "خصم خاص وأكواد مستقلة لكامل الكادر التدريسي", "p2_l1": "كود تفعيل مستقل وفريد لكل معلم في المدرسة", "p2_l2": "أولوية في الدعم الفني وتهيئة سريعة", "p2_l3": "تجديد سنوي موحّد وسهل", "p2_btn": "تواصل لباقة المدارس", "sec_faq_title": "الأسئلة الشائعة", "q1": "هل أحتاج إلى تثبيت برامج ثقيلة؟", "a1": "لا، يعمل «صفي» مباشرة داخل المتصفح ويمكن تثبيته كتطبيق خفيف (PWA) بنقرة واحدة.", "q2": "كم جهازًا يغطي كود التفعيل الواحد؟", "a2": "كل كود يفعّل حساب بريد واحد لمدة 365 يومًا، ويمكنك فتحه على هاتفك وكمبيوترك والسبورة الذكية.", "q3": "هل تُحذف بياناتي بعد انتهاء السنة؟", "a3": "لا، تبقى جميع صفوفك ونقاط طلابك محفوظة بأمان وتعود للعمل فور إدخال كود تجديد.", "q4": "هل يسجّل مقياس الضوضاء الصوت داخل الصف؟", "a4": "أبدًا، يُقاس مستوى الصوت محليًا في متصفحك فقط دون تسجيل أو إرسال أي صوت.", "ft_note": "منصة هادئة وحديثة لمساعدة المعلمين على إدارة الصف بسهولة.", "ft_privacy": "الخصوصية", "ft_terms": "الشروط", "ft_refund": "الاسترداد", "ft_copy": "© 2026 صفي — أ. عبدالشهيد"}, "en": {"page_title": "My Class — Modern Classroom & Smartboard Platform", "brand_name": "My Class", "nav_features": "Features", "nav_steps": "How It Works", "nav_pricing": "Plans", "nav_faq": "FAQ", "btn_login": "Sign In", "btn_open": "Open App", "hero_eyebrow": "Built for Teachers & Smartboards", "hero_title": "Manage your classroom with calm, clarity & speed", "hero_desc": "All your lesson tools, student points, quizzes, and printable reports in one clean workspace — in 3 languages with automatic cloud sync across every device.", "hero_btn_1": "Get Started Now", "hero_btn_2": "Explore Features", "mock_school": "Fam School • Grade 8 - A", "mock_live": "Live Lesson", "mock_title": "Today's Class", "mock_sub": "24 students • 18 participations • Leader: Sara M.", "mock_cta": "Open Class →", "mock_card1_t": "Spin Wheel", "mock_card1_s": "6 students remaining this round", "mock_card2_t": "Class Report", "mock_card2_s": "Ready for Print & Excel export", "sec_feat_eyebrow": "EVERYTHING IN ONE PLACE", "sec_feat_title": "All your classroom tools, neatly organized", "sec_feat_sub": "Grouped into three clear categories so you find what you need in a single tap — zero visual clutter.", "tab_manage": "Classroom Management", "tab_activity": "Activities & Quizzes", "tab_reports": "Reports & Awards", "m1_t": "Multi-Class Student Rosters", "m1_d": "Paste student lists in seconds and switch between classes effortlessly.", "m2_t": "Live Points & Rankings", "m2_d": "Motivate students with one-tap scoring and automatic leader highlights.", "m3_t": "Random Colored Groups", "m3_d": "Split students evenly into 2 to 8 color-coded teams in one click.", "a1_t": "Fair No-Repeat Spin Wheel", "a1_d": "Give every student a turn with automatic round tracking and sound cues.", "a2_t": "Competition Arena (3 Modes)", "a2_d": "Question Wheel, Number Grid, and Gameshow Studio with JSON banks.", "a3_t": "Timer & Classroom Noise Meter", "a3_d": "Big smartboard timer plus local microphone volume meter — zero recording.", "r1_t": "Home Dashboard & Teacher Profile", "r1_d": "Instant overview of all classes, top 3 podium, and class comparisons.", "r2_t": "Official Reports, Print & Excel", "r2_d": "Clean ranked student tables ready for printing or Excel (CSV) export.", "r3_t": "Star of the Lesson Certificate", "r3_d": "Fullscreen celebration with confetti and crisp landscape A4 printing.", "sec_steps_eyebrow": "SIMPLE SETUP", "sec_steps_title": "Start teaching in three easy steps", "st1_t": "Create Your Account", "st1_d": "Sign up with your email to sync your classes securely to the cloud.", "st2_t": "Redeem Annual Code", "st2_d": "Enter your unique activation code to unlock 365 days of full access.", "st3_t": "Open on Your Smartboard", "st3_d": "Prep at home and sign in at school with everything ready instantly.", "sec_price_eyebrow": "SIMPLE PLANS", "sec_price_title": "Clear annual licensing, zero surprises", "p1_tag": "For Teachers", "p1_title": "Teacher Annual Plan", "p1_price": "365 Days", "p1_sub": "One single-account code covering all your personal devices", "p1_l1": "All classroom tools, Home Dashboard, Reports & Competition Arena", "p1_l2": "Unlimited classes & student rosters with automatic cloud sync", "p1_l3": "3 languages (English, Arabic, Kurdish) + one-click PWA install", "p1_btn": "Activate with Code", "p2_tag": "For Schools", "p2_title": "School & Academy Bundle", "p2_price": "10+ Teachers", "p2_sub": "Volume pricing with individual activation codes for every teacher", "p2_l1": "Dedicated single-use annual code per faculty member", "p2_l2": "Fast onboarding and priority technical support", "p2_l3": "Easy unified annual renewal", "p2_btn": "Contact for School Plan", "sec_faq_title": "Frequently Asked Questions", "q1": "Do I need to install heavy desktop software?", "a1": "No. My Class runs straight in your browser and can be installed as a lightweight PWA app with one click.", "q2": "How many devices does one activation code cover?", "a2": "Each code unlocks one email account for 365 days, and you can sign in on your laptop, phone, and smartboard.", "q3": "What happens to my classes after 365 days?", "a3": "All your classes, scores, and quiz banks stay safely preserved and unlock again as soon as you renew.", "q4": "Does the Noise Meter record audio in my classroom?", "a4": "Never. Volume is measured strictly locally in your browser with zero recording or server uploads.", "ft_note": "A calm, modern classroom workspace for teachers on smartboards and mobile.", "ft_privacy": "Privacy", "ft_terms": "Terms", "ft_refund": "Refunds", "ft_copy": "© 2026 My Class — Mr. Abdulshaheed"}};
 
     let currentLang = 'ckb';
     try {
@@ -674,15 +456,15 @@
       document.getElementById('lang-menu').classList.add('hidden');
     }
 
-    function switchPreview(name) {
-      document.querySelectorAll('.pv-tab').forEach((btn) => {
-        const act = btn.getAttribute('data-pv') === name;
-        btn.className = act
-          ? 'pv-tab px-3 py-1.5 rounded-lg text-xs font-black bg-calm-teal text-white shadow-xs transition'
-          : 'pv-tab px-3 py-1.5 rounded-lg text-xs font-extrabold text-slate-600 hover:bg-white transition';
+    function switchFeatureTab(tab) {
+      document.querySelectorAll('.ftab').forEach((b) => {
+        const act = b.getAttribute('data-ftab') === tab;
+        b.className = act
+          ? 'ftab ftab-active smart-btn px-5 py-2.5 rounded-2xl text-sm font-black transition'
+          : 'ftab smart-btn px-5 py-2.5 rounded-2xl text-sm font-extrabold bg-[#F8F7FA] text-calm-muted hover:text-calm-ink transition';
       });
-      document.querySelectorAll('.pv-panel').forEach((p) => {
-        const act = p.id === 'pv-panel-' + name;
+      document.querySelectorAll('.fpanel').forEach((p) => {
+        const act = p.id === 'fpanel-' + tab;
         p.classList.toggle('hidden', !act);
         p.classList.toggle('grid', act);
       });

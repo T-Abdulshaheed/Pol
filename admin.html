@@ -3,566 +3,331 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>پانێڵی بەڕێوەبردن - ژووری کۆنترۆڵی پۆل</title>
+  <title>پانێڵی بەڕێوەبردن — پۆلەکەم</title>
+  <meta name="theme-color" content="#59449F" />
+  <link id="admin-favicon" rel="icon" type="image/svg+xml" />
 
-  <!-- Kurdish-Friendly Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800;900&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Vazirmatn"', '"Noto Sans Arabic"', 'Tahoma', 'Arial', 'sans-serif']
-          },
-          colors: {
-            calm: {
-              bg: '#F3F5F2',
-              surface: '#FFFFFF',
-              ink: '#16252B',
-              muted: '#5B6F76',
-              teal: '#1B5E63',
-              tealDark: '#13464A',
-              tealSoft: '#E4F1F2',
-              sienna: '#7E2E22',
-              siennaDark: '#5C1F16',
-              gold: '#C89236',
-              beige: '#FCF7EC'
-            }
-          }
-        }
-      }
-    };
-  </script>
-
+  <script src="./assets/js/tailwind-config.js"></script>
   <style>
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
       min-height: 100vh;
-      background: radial-gradient(circle at top right, #EEF4F2 0%, #F4F5F2 55%, #ECEFE9 100%);
-      color: #16252B;
+      background: #F8F7FA;
+      color: #1F1D2B;
       font-family: 'Vazirmatn', 'Noto Sans Arabic', Tahoma, Arial, sans-serif;
     }
     .calm-card {
-      background: rgba(255, 255, 255, 0.96);
-      border: 1px solid rgba(203, 213, 225, 0.75);
-      box-shadow: 0 10px 30px -12px rgba(22, 37, 43, 0.08), 0 2px 6px rgba(22, 37, 43, 0.03);
+      background: #FFFFFF;
+      border: 1px solid #EAE7F2;
+      box-shadow: 0 4px 20px -8px rgba(45, 36, 82, 0.06), 0 1px 3px rgba(45, 36, 82, 0.03);
     }
     .smart-btn {
-      transition: transform 0.12s ease, opacity 0.15s ease, background-color 0.15s ease;
+      transition: transform 0.13s ease, background-color 0.15s ease, opacity 0.15s ease;
     }
     .smart-btn:active { transform: scale(0.97); }
-    @keyframes popIn {
-      0% { opacity: 0; transform: scale(0.95) translateY(6px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
+    .admin-tab-btn {
+      color: #4E4C60;
+      border: 1px solid transparent;
     }
-    .animate-pop { animation: popIn 0.25s ease forwards; }
-    ::-webkit-scrollbar { width: 7px; height: 7px; }
-    ::-webkit-scrollbar-track { background: rgba(226, 232, 240, 0.45); border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb { background: #A9BBC0; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #1B5E63; }
+    .admin-tab-btn:hover:not(.admin-tab-active) {
+      background: #F4F1FA;
+      color: #1F1D2B;
+    }
+    .admin-tab-active {
+      background: #F0EBF8;
+      color: #59449F !important;
+      border-color: #E2D9F3;
+    }
   </style>
 </head>
-<body class="pb-12">
+<body class="antialiased">
 
-  <!-- ==================== LOGIN SCREEN ==================== -->
-  <div id="login-section" class="min-h-screen flex items-center justify-center p-4">
-    <div class="calm-card rounded-3xl p-6 sm:p-8 max-w-md w-full animate-pop">
-      <div class="flex flex-col items-center text-center mb-6">
-        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-calm-teal to-calm-tealDark text-white flex items-center justify-center shadow-lg shadow-calm-teal/25 mb-3">
-          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-          </svg>
+  <!-- ==================== ADMIN LOGIN GATE ==================== -->
+  <div id="admin-login-gate" class="min-h-screen flex items-center justify-center p-4" style="background: radial-gradient(circle at top right, #F2EDFA 0%, #F8F7FA 60%, #F1EFF7 100%);">
+    <div class="calm-card rounded-3xl p-7 sm:p-8 max-w-md w-full">
+      <div class="text-center mb-6">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-calm-plum to-calm-teal text-white flex items-center justify-center shadow-lg shadow-calm-teal/20 mb-3">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
         </div>
-        <h1 class="text-2xl font-black text-calm-ink">پانێڵی بەڕێوەبردنی پۆل</h1>
-        <p class="text-sm text-calm-muted font-semibold mt-1">چوونەژوورەوە بە هەژماری ئەدمین بۆ بەڕێوەبردنی پۆست و بەشەکان</p>
+        <h1 class="text-2xl font-black text-calm-ink">پانێڵی بەڕێوەبردن</h1>
+        <p class="text-xs sm:text-sm text-calm-muted font-semibold mt-1">تەنها بۆ هەژماری بەڕێوەبەری سەرەکیی «پۆلەکەم»</p>
       </div>
 
-      <form id="login-form" class="space-y-4">
+      <form id="admin-login-form" class="space-y-3.5">
         <div>
-          <label for="admin-email" class="block text-xs font-extrabold text-slate-700 mb-1.5">ئیمێڵی ئەدمین</label>
-          <input type="email" id="admin-email" dir="ltr" placeholder="shahidsenamoky@gmail.com" required
-            class="w-full rounded-2xl border-2 border-slate-200 focus:border-calm-teal outline-none px-4 py-3 text-sm font-bold bg-slate-50/70 text-left" />
+          <label for="admin-email" class="block text-xs font-extrabold text-slate-700 mb-1">ئیمێڵی بەڕێوەبەر</label>
+          <input id="admin-email" type="email" dir="ltr" required placeholder="admin@example.com"
+            class="w-full rounded-xl border-2 border-[#EAE7F2] focus:border-calm-teal outline-none px-3.5 py-2.5 text-sm font-bold bg-[#FAF9FC] text-left" />
         </div>
-
         <div>
-          <label for="admin-password" class="block text-xs font-extrabold text-slate-700 mb-1.5">وشەی نهێنی</label>
-          <div class="relative">
-            <input type="password" id="admin-password" dir="ltr" placeholder="••••••••" required
-              class="w-full rounded-2xl border-2 border-slate-200 focus:border-calm-teal outline-none px-4 py-3 text-sm font-bold bg-slate-50/70 text-left" />
-            <button type="button" id="toggle-pw-btn" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-extrabold text-calm-muted hover:text-calm-teal px-2 py-1">
-              پیشاندان
-            </button>
-          </div>
+          <label for="admin-password" class="block text-xs font-extrabold text-slate-700 mb-1">وشەی نهێنی</label>
+          <input id="admin-password" type="password" dir="ltr" required
+            class="w-full rounded-xl border-2 border-[#EAE7F2] focus:border-calm-teal outline-none px-3.5 py-2.5 text-sm font-bold bg-[#FAF9FC] text-left" />
         </div>
-
-        <button type="submit" id="login-submit-btn"
-          class="smart-btn w-full py-3.5 rounded-2xl bg-gradient-to-l from-calm-teal to-calm-tealDark hover:opacity-95 text-white font-black text-base shadow-lg shadow-calm-teal/25">
+        <button type="submit" id="admin-login-btn" class="smart-btn w-full py-3 rounded-xl bg-gradient-to-l from-calm-teal to-calm-tealDark hover:opacity-95 text-white font-black text-sm sm:text-base shadow-md shadow-calm-teal/20">
           چوونەژوورەوە
         </button>
       </form>
 
-      <p id="login-status" class="mt-4 text-center text-sm font-extrabold min-h-[1.25rem]"></p>
+      <p id="admin-login-status" class="mt-3 text-center text-xs sm:text-sm font-extrabold min-h-[1.25rem]"></p>
 
-      <div class="mt-5 pt-4 border-t border-slate-100 text-center">
-        <a href="./index.html" class="text-xs font-extrabold text-calm-teal hover:underline">
-          ← گەڕانەوە بۆ ژووری کۆنترۆڵی پۆل
-        </a>
+      <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-extrabold text-calm-muted">
+        <a href="./app.html" class="text-calm-teal hover:underline">← گەڕانەوە بۆ بەرنامە</a>
+        <a href="./index.html" class="hover:text-calm-ink">پەڕەی سەرەکی</a>
       </div>
     </div>
   </div>
 
-  <!-- ==================== ADMIN DASHBOARD ==================== -->
-  <div id="admin-section" class="hidden">
-    <!-- Top Header -->
-    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80 px-4 sm:px-6 py-3">
+  <!-- ==================== ADMIN WORKSPACE ==================== -->
+  <div id="admin-shell" class="hidden min-h-screen flex flex-col">
+    <!-- Top Bar -->
+    <header class="sticky top-0 z-30 bg-white border-b border-[#EAE7F2] px-4 sm:px-6 py-3">
       <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-calm-teal to-calm-tealDark text-white flex items-center justify-center shadow-md shadow-calm-teal/25">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-            </svg>
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-calm-plum to-calm-teal text-white flex items-center justify-center shadow-sm">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
           </div>
           <div>
-            <h1 class="text-lg sm:text-xl font-black text-calm-ink leading-tight">پانێڵی بەڕێوەبردنی پۆل</h1>
-            <p id="logged-in-email-label" class="text-xs text-calm-muted font-bold" dir="ltr"></p>
+            <h1 class="text-base sm:text-lg font-black text-calm-ink leading-tight">پانێڵی بەڕێوەبردنی «پۆلەکەم»</h1>
+            <p id="admin-user-email" dir="ltr" class="text-[11px] font-bold text-calm-muted text-left"></p>
           </div>
         </div>
 
+        <!-- Tabs -->
+        <nav class="flex flex-wrap items-center gap-1.5 bg-[#F8F7FA] p-1 rounded-2xl border border-[#EAE7F2]">
+          <button type="button" data-admin-tab="codes" class="admin-tab-btn admin-tab-active smart-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black">
+            کۆدە ساڵانەکان و بەشداربووان
+          </button>
+          <button type="button" data-admin-tab="posts" class="admin-tab-btn smart-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold">
+            پۆست و بەشەکان
+          </button>
+          <button type="button" data-admin-tab="feedback" class="admin-tab-btn smart-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-1.5">
+            <span>فیدباک</span>
+            <span id="admin-feedback-new-badge" class="hidden px-2 py-0.5 rounded-full bg-calm-teal text-white text-[11px] font-black">0</span>
+          </button>
+        </nav>
+
         <div class="flex items-center gap-2">
-          <a href="./index.html" class="smart-btn px-4 py-2 rounded-xl bg-calm-tealSoft hover:bg-calm-teal/20 text-calm-tealDark font-extrabold text-xs sm:text-sm">
-            بینینی سایت
+          <a href="./app.html" class="smart-btn px-3.5 py-2 rounded-xl bg-calm-tealSoft hover:opacity-90 text-calm-tealDark font-extrabold text-xs sm:text-sm">
+            گەڕانەوە بۆ بەرنامە
           </a>
-          <button id="logout-btn" class="smart-btn px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-extrabold text-xs sm:text-sm">
+          <button type="button" id="admin-logout-btn" class="smart-btn px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-extrabold text-xs sm:text-sm">
             چوونەدەرەوە
           </button>
         </div>
       </div>
     </header>
 
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 space-y-5">
-      <!-- Admin Workspace Tabs -->
-      <div class="inline-flex items-center gap-1.5 bg-slate-200/70 p-1.5 rounded-2xl border border-slate-200">
-        <button type="button" id="admin-tab-posts-btn" class="smart-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-black bg-gradient-to-l from-calm-teal to-calm-tealDark text-white shadow-sm">
-          پۆست و بەشەکان
-        </button>
-        <button type="button" id="admin-tab-codes-btn" class="smart-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-white/80">
-          کۆدەکان و بەشداربووان (پلانی ساڵانە)
-          <span id="tab-active-subs-badge" class="mr-1.5 px-2 py-0.5 rounded-full bg-amber-400 text-stone-950 text-[11px] font-black">0</span>
-        </button>
-      </div>
+    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 space-y-6">
 
-      <!-- ==================== VIEW 1: POSTS & SECTIONS ==================== -->
-      <div id="admin-view-posts" class="space-y-5">
-      <!-- Quick Stats Row -->
-      <section class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <div class="calm-card rounded-2xl p-4 flex items-center justify-between">
-          <div>
-            <div class="text-xs font-bold text-calm-muted">کۆی پۆستەکان</div>
-            <div id="stat-total-posts" class="text-2xl sm:text-3xl font-black text-calm-ink mt-0.5 tabular-nums">0</div>
+      <!-- ==================== TAB 1: ANNUAL ACTIVATION CODES & SUBSCRIBERS ==================== -->
+      <section id="admin-panel-codes" class="admin-panel space-y-5">
+        <!-- Stats -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="calm-card rounded-2xl p-4">
+            <div class="text-xs font-bold text-calm-muted">کۆی کۆدەکان</div>
+            <div id="stat-total-codes" class="text-2xl font-black text-calm-ink mt-1">0</div>
           </div>
-          <div class="w-11 h-11 rounded-2xl bg-calm-tealSoft text-calm-teal flex items-center justify-center">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
+          <div class="calm-card rounded-2xl p-4">
+            <div class="text-xs font-bold text-calm-muted">کۆدی بەردەست</div>
+            <div id="stat-avail-codes" class="text-2xl font-black text-emerald-600 mt-1">0</div>
+          </div>
+          <div class="calm-card rounded-2xl p-4">
+            <div class="text-xs font-bold text-calm-muted">کۆدی بەکارهاتوو</div>
+            <div id="stat-used-codes" class="text-2xl font-black text-calm-teal mt-1">0</div>
+          </div>
+          <div class="calm-card rounded-2xl p-4">
+            <div class="text-xs font-bold text-calm-muted">بەشداربووانی چالاک</div>
+            <div id="stat-active-subs" class="text-2xl font-black text-amber-600 mt-1">0</div>
           </div>
         </div>
 
-        <div class="calm-card rounded-2xl p-4 flex items-center justify-between">
-          <div>
-            <div class="text-xs font-bold text-calm-muted">بڵاوکراوەکان</div>
-            <div id="stat-published-posts" class="text-2xl sm:text-3xl font-black text-emerald-700 mt-0.5 tabular-nums">0</div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Generate Codes Card -->
+          <div class="lg:col-span-4 calm-card rounded-3xl p-5 space-y-4 h-fit">
+            <h2 class="text-lg font-black text-calm-ink">دروستکردنی کۆدی ساڵانە (٣٦٥ ڕۆژ)</h2>
+            <div class="space-y-3">
+              <div>
+                <label for="gen-code-count" class="block text-xs font-extrabold text-slate-700 mb-1">ژمارەی کۆدەکان</label>
+                <input id="gen-code-count" type="number" min="1" max="50" value="5" class="w-full rounded-xl border-2 border-[#EAE7F2] focus:border-calm-teal outline-none px-3.5 py-2 text-sm font-black bg-[#FAF9FC]" />
+              </div>
+              <div>
+                <label for="gen-code-note" class="block text-xs font-extrabold text-slate-700 mb-1">تێبینی (بۆ نموونە: ناوی قوتابخانە)</label>
+                <input id="gen-code-note" type="text" placeholder="ئارەزوومەندانە..." class="w-full rounded-xl border-2 border-[#EAE7F2] focus:border-calm-teal outline-none px-3.5 py-2 text-sm font-bold bg-[#FAF9FC]" />
+              </div>
+              <button type="button" id="gen-codes-btn" class="smart-btn w-full py-3 rounded-xl bg-gradient-to-l from-calm-teal to-calm-tealDark hover:opacity-95 text-white font-black text-sm shadow-md shadow-calm-teal/20">
+                + دروستکردنی کۆدی نوێ
+              </button>
+            </div>
+            <div id="gen-codes-output" class="hidden rounded-2xl bg-[#F8F7FA] border border-[#EAE7F2] p-3 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-black text-calm-teal">کۆدە نوێیەکان:</span>
+                <button type="button" id="copy-generated-codes-btn" class="text-xs font-black text-calm-teal hover:underline">کۆپیکردنی هەمووی</button>
+              </div>
+              <pre id="gen-codes-text" dir="ltr" class="text-xs font-mono font-bold text-calm-ink whitespace-pre-wrap"></pre>
+            </div>
           </div>
-          <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+
+          <!-- Codes Table -->
+          <div class="lg:col-span-8 calm-card rounded-3xl p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+              <h2 class="text-lg font-black text-calm-ink">لیستی کۆدەکانی چالاککردن</h2>
+              <div class="flex items-center gap-1.5">
+                <select id="codes-filter-select" class="rounded-xl border border-[#EAE7F2] bg-[#FAF9FC] px-3 py-1.5 text-xs font-extrabold outline-none">
+                  <option value="all">هەمووی</option>
+                  <option value="available">بەردەست</option>
+                  <option value="used">بەکارهاتوو</option>
+                  <option value="revoked">هەڵوەشاوە</option>
+                </select>
+                <input id="codes-search-input" type="search" placeholder="گەڕان بە کۆد یان ئیمێڵ..." class="rounded-xl border border-[#EAE7F2] bg-[#FAF9FC] px-3 py-1.5 text-xs font-bold outline-none w-44" />
+              </div>
+            </div>
+            <div id="codes-list" class="space-y-2 max-h-[420px] overflow-y-auto pr-0.5"></div>
           </div>
         </div>
 
-        <div class="calm-card rounded-2xl p-4 flex items-center justify-between">
-          <div>
-            <div class="text-xs font-bold text-calm-muted">ڕەشنووس و شاراوە</div>
-            <div id="stat-draft-posts" class="text-2xl sm:text-3xl font-black text-amber-700 mt-0.5 tabular-nums">0</div>
-          </div>
-          <div class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/></svg>
-          </div>
+        <!-- Subscribers List -->
+        <div class="calm-card rounded-3xl p-5 space-y-3">
+          <h2 class="text-lg font-black text-calm-ink pb-3 border-b border-slate-100">هەژمارە چالاککراوەکان (بەشداربووان)</h2>
+          <div id="subs-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
         </div>
+      </section>
 
-        <div class="calm-card rounded-2xl p-4 flex items-center justify-between">
-          <div>
-            <div class="text-xs font-bold text-calm-muted">بەشەکان</div>
-            <div id="stat-sections-count" class="text-2xl sm:text-3xl font-black text-calm-sienna mt-0.5 tabular-nums">0</div>
+      <!-- ==================== TAB 2: POSTS & SECTIONS ==================== -->
+      <section id="admin-panel-posts" class="admin-panel hidden space-y-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- New Post & Sections Form -->
+          <div class="lg:col-span-5 space-y-5">
+            <!-- Sections Manager -->
+            <div class="calm-card rounded-3xl p-5 space-y-3">
+              <h2 class="text-lg font-black text-calm-ink">بەشەکانی پۆست</h2>
+              <form id="section-form" class="flex items-center gap-2">
+                <input id="section-name-input" type="text" required placeholder="ناوی بەشی نوێ..." class="flex-1 rounded-xl border-2 border-[#EAE7F2] focus:border-calm-teal outline-none px-3 py-2 text-sm font-bold bg-[#FAF9FC]" />
+                <select id="section-color-select" class="rounded-xl border-2 border-[#EAE7F2] px-2.5 py-2 text-xs font-extrabold bg-[#FAF9FC]">
+                  <option value="teal">مۆر</option>
+                  <option value="emerald">سەوز</option>
+                  <option value="amber">زەرد</option>
+                  <option value="sky">شین</option>
+                  <option value="sienna">سوور</option>
+                </select>
+                <button type="submit" class="smart-btn px-4 py-2 rounded-xl bg-calm-teal text-white font-black text-sm">+</button>
+              </form>
+              <div id="admin-sections-list" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <!-- Post Composer -->
+            <div class="calm-card rounded-3xl p-5 space-y-3.5">
+              <h2 class="text-lg font-black text-calm-ink">بڵاوکردنەوەی پۆستی نوێ (کوردی)</h2>
+              <form id="post-form" class="space-y-3">
+                <input id="post-title-input" type="text" required placeholder="ناونیشانی پۆست" class="w-full rounded-xl border-2 border-[#EAE7F2] focus:border-calm-teal outline-none px-3.5 py-2.5 text-sm font-extrabold bg-[#FAF9FC]" />
+                <select id="post-section-select" class="w-full rounded-xl border-2 border-[#EAE7F2] focus:border-calm-teal outline-none px-3.5 py-2.5 text-sm font-bold bg-[#FAF9FC]">
+                  <option value="">بێ بەش</option>
+                </select>
+                <textarea id="post-content-input" rows="4" required placeholder="ناوەڕۆکی پۆستەکە لێرە بنووسە..." class="w-full rounded-xl border-2 border-[#EAE7F2] focus:border-calm-teal outline-none p-3.5 text-sm font-bold bg-[#FAF9FC] resize-none"></textarea>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <input id="post-link-url" type="url" dir="ltr" placeholder="https://youtube.com/..." class="w-full rounded-xl border-2 border-[#EAE7F2] focus:border-calm-teal outline-none px-3 py-2 text-xs font-bold bg-[#FAF9FC]" />
+                  <input id="post-link-label" type="text" placeholder="ناوی دوگمەی بەستەر" class="w-full rounded-xl border-2 border-[#EAE7F2] focus:border-calm-teal outline-none px-3 py-2 text-xs font-bold bg-[#FAF9FC]" />
+                </div>
+                <div>
+                  <label class="block text-xs font-extrabold text-slate-600 mb-1">وێنە (خۆکارانە قەبارەکەی کەم دەکرێتەوە)</label>
+                  <input id="post-image-file" type="file" accept="image/*" class="text-xs font-bold text-slate-600" />
+                </div>
+                <label class="inline-flex items-center gap-2 text-xs font-extrabold text-slate-700 cursor-pointer">
+                  <input id="post-pinned-check" type="checkbox" class="w-4 h-4 accent-calm-teal" />
+                  <span>★ جێگیرکردن لە سەرەوەی پۆستەکان</span>
+                </label>
+                <button type="submit" id="post-publish-btn" class="smart-btn w-full py-3 rounded-xl bg-gradient-to-l from-calm-teal to-calm-tealDark text-white font-black text-sm shadow-md shadow-calm-teal/20">
+                  بڵاوکردنەوەی پۆست
+                </button>
+              </form>
+            </div>
           </div>
-          <div class="w-11 h-11 rounded-2xl bg-orange-50 text-calm-sienna flex items-center justify-center">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
+
+          <!-- Published Posts List -->
+          <div class="lg:col-span-7 calm-card rounded-3xl p-5 space-y-3">
+            <h2 class="text-lg font-black text-calm-ink pb-3 border-b border-slate-100">پۆستە بڵاوکراوەکان</h2>
+            <div id="admin-posts-list" class="space-y-3 max-h-[680px] overflow-y-auto pr-0.5"></div>
           </div>
         </div>
       </section>
 
-      <!-- Main Two-Column Grid -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-
-        <!-- RIGHT COLUMN: Post Composer + Sections Manager -->
-        <div class="lg:col-span-5 space-y-5">
-
-          <!-- Post Composer Card -->
-          <section class="calm-card rounded-3xl p-5 sm:p-6">
-            <div class="flex items-center justify-between gap-2 pb-3.5 mb-4 border-b border-slate-100">
-              <div>
-                <h2 id="composer-heading" class="text-lg sm:text-xl font-black text-calm-ink">بڵاوکردنەوەی پۆستی نوێ</h2>
-                <p class="text-xs text-calm-muted font-semibold mt-0.5">دەق، بەش، وێنەی پەستێنراو، و بەستەر زیاد بکە</p>
-              </div>
-              <button type="button" id="cancel-edit-btn" class="hidden smart-btn px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-extrabold text-xs">
-                ✕ پاشگەزبوونەوە لە دەستکاری
-              </button>
-            </div>
-
-            <form id="post-form" class="space-y-4">
-              <div>
-                <label for="post-title" class="block text-xs font-extrabold text-slate-700 mb-1.5">ناونیشانی بابەت</label>
-                <input type="text" id="post-title" placeholder="بۆ نموونە: خشتەی تاقیکردنەوەی هەفتەی داهاتوو" required
-                  class="w-full rounded-2xl border-2 border-slate-200 focus:border-calm-teal outline-none px-4 py-2.5 text-sm font-extrabold bg-slate-50/70" />
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label for="post-section" class="block text-xs font-extrabold text-slate-700 mb-1.5">بەش</label>
-                  <select id="post-section" class="w-full rounded-2xl border-2 border-slate-200 focus:border-calm-teal outline-none px-3.5 py-2.5 text-sm font-bold bg-white cursor-pointer">
-                    <option value="">گشتی (بێ بەش)</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label for="post-status-select" class="block text-xs font-extrabold text-slate-700 mb-1.5">دۆخی بڵاوکردنەوە</label>
-                  <select id="post-status-select" class="w-full rounded-2xl border-2 border-slate-200 focus:border-calm-teal outline-none px-3.5 py-2.5 text-sm font-bold bg-white cursor-pointer">
-                    <option value="published">بڵاوکراوە (دەردەکەوێت)</option>
-                    <option value="draft">ڕەشنووس (شاراوە)</option>
-                  </select>
-                </div>
-              </div>
-
-              <div>
-                <label for="post-content" class="block text-xs font-extrabold text-slate-700 mb-1.5">ناوەڕۆک و وردەکاری</label>
-                <textarea id="post-content" rows="5" placeholder="دەقی پۆست یان ئاگادارییەکە لێرە بنووسە..." required
-                  class="w-full rounded-2xl border-2 border-slate-200 focus:border-calm-teal outline-none p-3.5 text-sm font-semibold leading-relaxed bg-slate-50/70 resize-y"></textarea>
-              </div>
-
-              <!-- Auto-Compressed Images Uploader -->
-              <div class="rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50/70 p-4">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                  <div>
-                    <div class="text-xs font-black text-calm-ink">وێنە لەگەڵ پۆست (تا ٣ وێنە)</div>
-                    <div class="text-[11px] font-semibold text-calm-muted">وێنەکان خۆکارانە دەپەستێنرێن و ڕاستەوخۆ لە Firestore هەڵدەگیرێن</div>
-                  </div>
-                  <label for="post-image-input" class="smart-btn cursor-pointer px-3.5 py-1.5 rounded-xl bg-calm-teal hover:bg-calm-tealDark text-white font-extrabold text-xs shadow-xs">
-                    + هەڵبژاردنی وێنە
-                  </label>
-                  <input type="file" id="post-image-input" accept="image/*" multiple class="hidden" />
-                </div>
-
-                <div id="image-compress-info" class="text-[11px] font-bold text-emerald-700 mb-2 hidden"></div>
-                <div id="image-preview-grid" class="grid grid-cols-3 gap-2"></div>
-              </div>
-
-              <!-- External Link / Attachment (YouTube / Google Drive / Web) -->
-              <div class="rounded-2xl bg-slate-50/90 border border-slate-200/80 p-3.5 space-y-2.5">
-                <div class="text-xs font-black text-slate-700">بەستەری پاشکۆ (ئارەزوومەندانە: YouTube، Google Drive PDF، یان سایت)</div>
-                <input type="url" id="post-link-url" dir="ltr" placeholder="https://youtu.be/... یان https://drive.google.com/..."
-                  class="w-full rounded-xl border border-slate-300 focus:border-calm-teal outline-none px-3 py-2 text-xs font-bold bg-white text-left" />
-                <input type="text" id="post-link-label" placeholder="ناونیشانی دوگمەی بەستەر (بۆ نموونە: داگرتنی فایلی PDF)"
-                  class="w-full rounded-xl border border-slate-300 focus:border-calm-teal outline-none px-3 py-2 text-xs font-bold bg-white" />
-              </div>
-
-              <!-- Pin Toggle -->
-              <label class="flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-amber-50/75 border border-amber-200/80 cursor-pointer">
-                <div>
-                  <div class="text-xs sm:text-sm font-black text-amber-950">جێگیرکردن لە سەرەوە (Pin)</div>
-                  <div class="text-[11px] font-semibold text-amber-800">ئەم پۆستە هەمیشە لە سەرەوەی لیستی پۆستەکان دەمێنێتەوە</div>
-                </div>
-                <input type="checkbox" id="post-pin-checkbox" class="w-5 h-5 accent-amber-600 cursor-pointer" />
-              </label>
-
-              <button type="submit" id="publish-btn"
-                class="smart-btn w-full py-3.5 rounded-2xl bg-gradient-to-l from-calm-teal to-calm-tealDark hover:opacity-95 disabled:opacity-60 text-white font-black text-base shadow-lg shadow-calm-teal/25">
-                بڵاوکردنەوەی پۆست
-              </button>
-              <p id="post-status" class="text-center text-xs sm:text-sm font-extrabold min-h-[1.25rem]"></p>
-            </form>
-          </section>
-
-          <!-- Sections Manager Card -->
-          <section class="calm-card rounded-3xl p-5 sm:p-6">
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-4 border-b border-slate-100">
-              <div>
-                <h2 class="text-lg font-black text-calm-ink">بەڕێوەبردنی بەشەکان</h2>
-                <p class="text-xs text-calm-muted font-semibold mt-0.5">بەش زیاد بکە تا پۆستەکان بە ڕێکی پۆلێن بکرێن</p>
-              </div>
-              <button type="button" id="seed-sections-btn" class="smart-btn px-3 py-1.5 rounded-xl bg-calm-tealSoft hover:bg-calm-teal/20 text-calm-tealDark font-extrabold text-xs">
-                + بەشە ئامادەکان
-              </button>
-            </div>
-
-            <form id="section-form" class="space-y-3 mb-4">
-              <div class="flex gap-2">
-                <input type="text" id="new-section-name" placeholder="ناوی بەشی نوێ (وەک: ئەرکی ماڵەوە)" required
-                  class="flex-1 rounded-xl border-2 border-slate-200 focus:border-calm-teal outline-none px-3.5 py-2 text-sm font-bold bg-slate-50/70" />
-                <button type="submit" id="add-section-btn"
-                  class="smart-btn px-4 py-2 rounded-xl bg-calm-teal hover:bg-calm-tealDark text-white font-black text-sm shrink-0">
-                  زیادکردن
-                </button>
-              </div>
-
-              <!-- Color Swatches -->
-              <div class="flex items-center gap-2 flex-wrap">
-                <span class="text-xs font-bold text-slate-600">ڕەنگی بەش:</span>
-                <div id="section-color-picker" class="flex items-center gap-1.5 flex-wrap"></div>
-              </div>
-            </form>
-
-            <div id="sections-list" class="space-y-2 max-h-64 overflow-y-auto pr-0.5">
-              <p class="text-xs text-calm-muted font-semibold">بارکردنی بەشەکان...</p>
-            </div>
-          </section>
-        </div>
-
-        <!-- LEFT COLUMN: Posts Management List -->
-        <div class="lg:col-span-7">
-          <section class="calm-card rounded-3xl p-5 sm:p-6">
-            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-slate-100">
-              <div>
-                <h2 class="text-lg sm:text-xl font-black text-calm-ink">پۆستە تۆمارکراوەکان</h2>
-                <p class="text-xs text-calm-muted font-semibold mt-0.5">دەستکاری، جێگیرکردن، شاردنەوە، یان سڕینەوەی پۆستەکان</p>
-              </div>
-              <span id="filtered-posts-badge" class="px-3.5 py-1 rounded-xl bg-slate-100 text-slate-700 font-black text-xs">0 پۆست</span>
-            </div>
-
-            <!-- Search & Filters -->
-            <div class="space-y-3 mb-4">
-              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-                <div class="sm:col-span-7 relative">
-                  <input type="search" id="admin-search-input" placeholder="گەڕان لە ناونیشان یان ناوەڕۆک..."
-                    class="w-full rounded-xl border-2 border-slate-200 focus:border-calm-teal outline-none px-4 py-2 text-sm font-bold bg-slate-50/70" />
-                </div>
-                <div class="sm:col-span-5">
-                  <select id="admin-filter-section" class="w-full rounded-xl border-2 border-slate-200 focus:border-calm-teal outline-none px-3 py-2 text-sm font-bold bg-white cursor-pointer">
-                    <option value="all">هەموو بەشەکان</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="flex items-center gap-1.5 flex-wrap" id="admin-status-filters">
-                <button type="button" data-filter="all" class="status-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-calm-teal text-white">هەمووی</button>
-                <button type="button" data-filter="published" class="status-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200">بڵاوکراوە</button>
-                <button type="button" data-filter="draft" class="status-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200">ڕەشنووس</button>
-                <button type="button" data-filter="pinned" class="status-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200">جێگیرکراوەکان</button>
-              </div>
-            </div>
-
-            <!-- Posts Feed -->
-            <div id="admin-posts-list" class="space-y-3.5">
-              <div class="py-12 text-center text-calm-muted font-bold text-sm">خەریکی بارکردنی پۆستەکانە...</div>
-            </div>
-          </section>
-        </div>
-
-      </div>
-      </div>
-
-      <!-- ==================== VIEW 2: ACTIVATION CODES & ANNUAL SUBSCRIBERS ==================== -->
-      <div id="admin-view-codes" class="hidden space-y-5">
-        <!-- Subscription Stats Row -->
-        <section class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-          <div class="calm-card rounded-2xl p-4 flex items-center justify-between">
-            <div>
-              <div class="text-xs font-bold text-calm-muted">کۆی کۆدەکان</div>
-              <div id="stat-total-codes" class="text-2xl sm:text-3xl font-black text-calm-ink mt-0.5 tabular-nums">0</div>
-            </div>
-            <div class="w-11 h-11 rounded-2xl bg-calm-tealSoft text-calm-teal flex items-center justify-center">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
-            </div>
+      <!-- ==================== TAB 3: DEDICATED FEEDBACK SECTION ==================== -->
+      <section id="admin-panel-feedback" class="admin-panel hidden space-y-5">
+        <!-- Feedback KPI Strip -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="calm-card rounded-2xl p-4">
+            <div class="text-xs font-bold text-calm-muted">کۆی فیدباکەکان</div>
+            <div id="fb-stat-total" class="text-2xl font-black text-calm-ink mt-1">0</div>
           </div>
-
-          <div class="calm-card rounded-2xl p-4 flex items-center justify-between">
-            <div>
-              <div class="text-xs font-bold text-calm-muted">کۆدی بەردەست</div>
-              <div id="stat-available-codes" class="text-2xl sm:text-3xl font-black text-emerald-700 mt-0.5 tabular-nums">0</div>
-            </div>
-            <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            </div>
+          <div class="calm-card rounded-2xl p-4">
+            <div class="text-xs font-bold text-calm-muted">نوێ (نەخوێندراوە)</div>
+            <div id="fb-stat-new" class="text-2xl font-black text-amber-600 mt-1">0</div>
           </div>
-
-          <div class="calm-card rounded-2xl p-4 flex items-center justify-between">
-            <div>
-              <div class="text-xs font-bold text-calm-muted">کۆدی بەکارهاتوو</div>
-              <div id="stat-used-codes" class="text-2xl sm:text-3xl font-black text-amber-700 mt-0.5 tabular-nums">0</div>
-            </div>
-            <div class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-            </div>
+          <div class="calm-card rounded-2xl p-4">
+            <div class="text-xs font-bold text-calm-muted">ناڕێکی / کێشە</div>
+            <div id="fb-stat-bugs" class="text-2xl font-black text-rose-600 mt-1">0</div>
           </div>
-
-          <div class="calm-card rounded-2xl p-4 flex items-center justify-between">
-            <div>
-              <div class="text-xs font-bold text-calm-muted">بەشداربووی چالاک</div>
-              <div id="stat-active-subs" class="text-2xl sm:text-3xl font-black text-calm-sienna mt-0.5 tabular-nums">0</div>
-            </div>
-            <div class="w-11 h-11 rounded-2xl bg-orange-50 text-calm-sienna flex items-center justify-center">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-            </div>
-          </div>
-        </section>
-
-        <!-- Two-Column Grid: Code Generator + Codes List & Subscribers -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-          <!-- RIGHT COLUMN: Generate Codes + Subscribers List -->
-          <div class="lg:col-span-5 space-y-5">
-            <!-- Code Generator Card -->
-            <section class="calm-card rounded-3xl p-5 sm:p-6">
-              <div class="pb-3.5 mb-4 border-b border-slate-100">
-                <h2 class="text-lg sm:text-xl font-black text-calm-ink">دروستکردنی کۆدی چالاککردنی ساڵانە</h2>
-                <p class="text-xs text-calm-muted font-semibold mt-0.5">هەر کۆدێک بۆ یەک هەژمار و بۆ ماوەی ٣٦٥ ڕۆژ کار دەکات</p>
-              </div>
-
-              <form id="generate-codes-form" class="space-y-3.5">
-                <div class="grid grid-cols-2 gap-3">
-                  <div>
-                    <label for="gen-code-count" class="block text-xs font-extrabold text-slate-700 mb-1.5">ژمارەی کۆد</label>
-                    <select id="gen-code-count" class="w-full rounded-2xl border-2 border-slate-200 focus:border-calm-teal outline-none px-3.5 py-2.5 text-sm font-black bg-white cursor-pointer">
-                      <option value="1" selected>١ کۆد</option>
-                      <option value="5">٥ کۆد</option>
-                      <option value="10">١٠ کۆد</option>
-                      <option value="20">٢٠ کۆد</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label class="block text-xs font-extrabold text-slate-700 mb-1.5">ماوەی پلان</label>
-                    <div class="w-full rounded-2xl border-2 border-amber-200 bg-amber-50/70 px-3.5 py-2.5 text-sm font-black text-amber-900 text-center">
-                      ساڵانە (٣٦٥ ڕۆژ)
-                    </div>
-                  </div>
-                </div>
-
-                <div>
-                  <label for="gen-code-note" class="block text-xs font-extrabold text-slate-700 mb-1.5">تێبینی (ئارەزوومەندانە: ناوی مامۆستا یان قوتابخانە)</label>
-                  <input type="text" id="gen-code-note" placeholder="بۆ نموونە: مامۆستا ئارام - فام"
-                    class="w-full rounded-2xl border-2 border-slate-200 focus:border-calm-teal outline-none px-4 py-2.5 text-sm font-bold bg-slate-50/70" />
-                </div>
-
-                <button type="submit" id="gen-code-submit-btn"
-                  class="smart-btn w-full py-3.5 rounded-2xl bg-gradient-to-l from-calm-teal to-calm-tealDark hover:opacity-95 disabled:opacity-60 text-white font-black text-sm sm:text-base shadow-lg shadow-calm-teal/25">
-                  + دروستکردنی کۆدی ساڵانە
-                </button>
-              </form>
-
-              <!-- Recently Generated Codes Box -->
-              <div id="newly-generated-box" class="hidden mt-4 p-4 rounded-2xl bg-emerald-50/80 border border-emerald-200 space-y-2.5">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-xs font-black text-emerald-900">کۆدە تازە دروستکراوەکان:</span>
-                  <button type="button" id="copy-all-new-codes-btn" class="smart-btn px-3 py-1 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs">
-                    کۆپیکردنی هەمووی
-                  </button>
-                </div>
-                <textarea id="newly-generated-textarea" dir="ltr" readonly rows="3"
-                  class="w-full rounded-xl border border-emerald-200 bg-white p-2.5 text-xs sm:text-sm font-mono font-black text-calm-ink text-left resize-none"></textarea>
-              </div>
-            </section>
-
-            <!-- Active Subscribers List Card -->
-            <section class="calm-card rounded-3xl p-5 sm:p-6">
-              <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-3.5 border-b border-slate-100">
-                <div>
-                  <h2 class="text-lg font-black text-calm-ink">بەشداربووانی تۆمارکراو</h2>
-                  <p class="text-xs text-calm-muted font-semibold mt-0.5">نوێکردنەوە، ڕاگرتن، یان بینینی ڕێکەوتی بەسەرچوون</p>
-                </div>
-                <span id="subs-list-badge" class="px-3 py-1 rounded-xl bg-calm-tealSoft text-calm-tealDark font-black text-xs">0 هەژمار</span>
-              </div>
-
-              <input type="search" id="subs-search-input" placeholder="گەڕان بە ئیمێڵ یان کۆد..."
-                class="w-full rounded-xl border-2 border-slate-200 focus:border-calm-teal outline-none px-3.5 py-2 text-xs sm:text-sm font-bold bg-slate-50/70 mb-3" />
-
-              <div id="admin-subs-list" class="space-y-2.5 max-h-[460px] overflow-y-auto pr-0.5">
-                <div class="py-8 text-center text-calm-muted font-bold text-xs sm:text-sm">خەریکی بارکردنی بەشداربووانە...</div>
-              </div>
-            </section>
-          </div>
-
-          <!-- LEFT COLUMN: Activation Codes Registry -->
-          <div class="lg:col-span-7">
-            <section class="calm-card rounded-3xl p-5 sm:p-6">
-              <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-slate-100">
-                <div>
-                  <h2 class="text-lg sm:text-xl font-black text-calm-ink">لیستی کۆدەکانی چالاککردن</h2>
-                  <p class="text-xs text-calm-muted font-semibold mt-0.5">هەر کۆدێک کە بەکارهات یەکسەر دەبەسترێتەوە بە ئیمێڵی ئەو مامۆستایەوە</p>
-                </div>
-                <span id="filtered-codes-badge" class="px-3.5 py-1 rounded-xl bg-slate-100 text-slate-700 font-black text-xs">0 کۆد</span>
-              </div>
-
-              <div class="space-y-3 mb-4">
-                <input type="search" id="codes-search-input" placeholder="گەڕان لە کۆد، تێبینی، یان ئیمێڵی بەکارهێنەر..."
-                  class="w-full rounded-xl border-2 border-slate-200 focus:border-calm-teal outline-none px-4 py-2 text-sm font-bold bg-slate-50/70" />
-
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <button type="button" data-cfilter="all" class="code-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-calm-teal text-white">هەمووی</button>
-                  <button type="button" data-cfilter="available" class="code-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200">بەردەست</button>
-                  <button type="button" data-cfilter="used" class="code-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200">بەکارهاتوو</button>
-                  <button type="button" data-cfilter="revoked" class="code-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200">هەڵوەشاوە</button>
-                </div>
-              </div>
-
-              <div id="admin-codes-list" class="space-y-2.5 max-h-[680px] overflow-y-auto pr-0.5">
-                <div class="py-12 text-center text-calm-muted font-bold text-sm">خەریکی بارکردنی کۆدەکانە...</div>
-              </div>
-            </section>
+          <div class="calm-card rounded-2xl p-4">
+            <div class="text-xs font-bold text-calm-muted">چارەسەرکراو</div>
+            <div id="fb-stat-resolved" class="text-2xl font-black text-emerald-600 mt-1">0</div>
           </div>
         </div>
-      </div>
+
+        <!-- Feedback Messages List -->
+        <div class="calm-card rounded-3xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+            <div>
+              <h2 class="text-lg sm:text-xl font-black text-calm-ink">پەیام و پێشنیارەکانی بەشداربووان (فیدباک)</h2>
+              <p class="text-xs font-semibold text-calm-muted mt-0.5">هەموو ناڕێکی و پێشنیارەکان کە لە بەشی «فیدباک»ی بەرنامەکەوە دەنێردرێن</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="fb-filter-status" class="rounded-xl border border-[#EAE7F2] bg-[#FAF9FC] px-3 py-1.5 text-xs font-extrabold outline-none">
+                <option value="all">هەموو دۆخەکان</option>
+                <option value="new">نوێ</option>
+                <option value="read">خوێندراوەتەوە</option>
+                <option value="resolved">چارەسەرکراو</option>
+              </select>
+              <select id="fb-filter-type" class="rounded-xl border border-[#EAE7F2] bg-[#FAF9FC] px-3 py-1.5 text-xs font-extrabold outline-none">
+                <option value="all">هەموو جۆرەکان</option>
+                <option value="bug">ناڕێکی / کێشە</option>
+                <option value="suggestion">پێشنیار</option>
+                <option value="general">گشتی</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="admin-feedback-list" class="space-y-3">
+            <div class="py-12 text-center text-sm font-bold text-calm-muted">خەریکی بارکردنی فیدباکەکانە...</div>
+          </div>
+        </div>
+      </section>
+
     </main>
   </div>
 
-  <!-- Custom Confirm Modal -->
-  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full p-6 border border-slate-200 animate-pop">
-      <h3 id="confirm-modal-title" class="text-lg font-black text-calm-ink mb-2">دڵنیابوونەوە</h3>
-      <p id="confirm-modal-msg" class="text-sm font-semibold text-slate-600 mb-5 leading-relaxed"></p>
-      <div class="flex items-center justify-end gap-2">
-        <button id="confirm-cancel-btn" class="smart-btn px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">
-          پاشگەزبوونەوە
-        </button>
-        <button id="confirm-yes-btn" class="smart-btn px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-black text-sm">
-          بەڵێ، بسڕەوە
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast Container -->
-  <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <!-- Toast -->
+  <div id="admin-toast" class="fixed bottom-5 left-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
     import {
-      getAuth,
-      signInWithEmailAndPassword,
-      onAuthStateChanged,
-      signOut
-    } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-    import {
-      getFirestore,
-      collection,
-      addDoc,
-      setDoc,
-      updateDoc,
-      deleteDoc,
-      doc,
-      onSnapshot,
-      serverTimestamp
+      getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc, onSnapshot, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
-    // ==================== FIREBASE CONFIG ====================
+    // Favicon
+    (function () {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect x="16" y="16" width="480" height="480" rx="110" fill="#59449F"/><text x="50%" y="56%" text-anchor="middle" fill="#FFFFFF" font-size="220" font-family="sans-serif" font-weight="900">پ</text></svg>`;
+      const fav = document.getElementById('admin-favicon');
+      if (fav) fav.href = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    })();
+
     const firebaseConfig = {
       apiKey: "AIzaSyARX-VBOow64TBmcPwZoy48_UzAYtdp9Yc",
       authDomain: "pol-site.firebaseapp.com",
@@ -574,1305 +339,520 @@
     };
 
     const ADMIN_EMAIL = "shahidsenamoky@gmail.com";
-
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    // ==================== SECTION COLOR PRESETS ====================
-    const SECTION_COLORS = [
-      { id: "teal", label: "تیل", bg: "#E4F1F2", text: "#13464A", dot: "#1B5E63" },
-      { id: "emerald", label: "سەوز", bg: "#ECFDF5", text: "#065F46", dot: "#10B981" },
-      { id: "amber", label: "ئاڵتوونی", bg: "#FFFBEB", text: "#92400E", dot: "#D97706" },
-      { id: "sienna", label: "سوورمەیی", bg: "#FEF2F2", text: "#7E2E22", dot: "#991B1B" },
-      { id: "sky", label: "شین", bg: "#F0F9FF", text: "#075985", dot: "#0284C7" },
-      { id: "purple", label: "مۆر", bg: "#FAF5FF", text: "#6B21A8", dot: "#9333EA" },
-      { id: "slate", label: "خۆڵەمێشی", bg: "#F1F5F9", text: "#334155", dot: "#64748B" }
-    ];
+    const loginGate = document.getElementById("admin-login-gate");
+    const adminShell = document.getElementById("admin-shell");
+    const loginForm = document.getElementById("admin-login-form");
+    const loginStatus = document.getElementById("admin-login-status");
+    const adminEmailDisplay = document.getElementById("admin-user-email");
 
-    const DEFAULT_SECTIONS = [
-      { name: "ئاگادارییەکان", color: "sienna" },
-      { name: "وانەکان", color: "teal" },
-      { name: "ئەرکی ماڵەوە", color: "amber" },
-      { name: "تاقیکردنەوەکان", color: "purple" },
-      { name: "چالاکییەکان", color: "emerald" }
-    ];
-
-    // ==================== LOCAL STATE ====================
-    let allPosts = [];
-    let allSections = [];
-    let selectedSectionColor = "teal";
-    let editingPostId = null;
-    let draftImages = []; // Array of compressed base64 data URLs (max 3)
-    let activeStatusFilter = "all";
     let allCodes = [];
-    let allSubscriptions = [];
-    let activeCodeFilter = "all";
-    let unsubPosts = null;
-    let unsubSections = null;
-    let unsubCodes = null;
-    let unsubSubs = null;
+    let allSubs = [];
+    let allSections = [];
+    let allPosts = [];
+    let allFeedback = [];
+    let unsubs = [];
 
-    // ==================== DOM ELEMENTS ====================
-    const loginSection = document.getElementById("login-section");
-    const adminSection = document.getElementById("admin-section");
-    const loginStatus = document.getElementById("login-status");
-    const postStatus = document.getElementById("post-status");
-    const loggedInEmailLabel = document.getElementById("logged-in-email-label");
-
-    const composerHeading = document.getElementById("composer-heading");
-    const cancelEditBtn = document.getElementById("cancel-edit-btn");
-    const publishBtn = document.getElementById("publish-btn");
-    const postTitleInput = document.getElementById("post-title");
-    const postSectionSelect = document.getElementById("post-section");
-    const postStatusSelect = document.getElementById("post-status-select");
-    const postContentInput = document.getElementById("post-content");
-    const postImageInput = document.getElementById("post-image-input");
-    const imagePreviewGrid = document.getElementById("image-preview-grid");
-    const imageCompressInfo = document.getElementById("image-compress-info");
-    const postLinkUrlInput = document.getElementById("post-link-url");
-    const postLinkLabelInput = document.getElementById("post-link-label");
-    const postPinCheckbox = document.getElementById("post-pin-checkbox");
-
-    // ==================== UTILITIES ====================
-    function showToast(msg, isError = false) {
-      const container = document.getElementById("toast-container");
+    function showToast(msg) {
+      const wrap = document.getElementById("admin-toast");
       const el = document.createElement("div");
-      el.className = `px-4 py-2.5 rounded-2xl shadow-xl text-sm font-extrabold animate-pop text-white ${
-        isError ? "bg-rose-600" : "bg-calm-ink"
-      }`;
+      el.className = "bg-calm-ink text-white px-4 py-2.5 rounded-2xl shadow-xl text-xs sm:text-sm font-extrabold";
       el.textContent = msg;
-      container.appendChild(el);
-      setTimeout(() => {
-        el.style.opacity = "0";
-        el.style.transition = "opacity 0.25s ease";
-        setTimeout(() => el.remove(), 260);
-      }, 2800);
+      wrap.appendChild(el);
+      setTimeout(() => el.remove(), 2500);
     }
 
-    let confirmAction = null;
-    const confirmModal = document.getElementById("confirm-modal");
-    function openConfirm(title, msg, onConfirm) {
-      document.getElementById("confirm-modal-title").textContent = title;
-      document.getElementById("confirm-modal-msg").textContent = msg;
-      confirmAction = onConfirm;
-      confirmModal.classList.remove("hidden");
-    }
-    document.getElementById("confirm-cancel-btn").addEventListener("click", () => {
-      confirmModal.classList.add("hidden");
-      confirmAction = null;
-    });
-    document.getElementById("confirm-yes-btn").addEventListener("click", async () => {
-      const fn = confirmAction;
-      confirmModal.classList.add("hidden");
-      confirmAction = null;
-      if (typeof fn === "function") await fn();
-    });
-
-    function getColorSpec(colorId) {
-      return SECTION_COLORS.find((c) => c.id === colorId) || SECTION_COLORS[0];
+    function esc(s) {
+      return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
     }
 
-    function getSectionById(sectionId) {
-      return allSections.find((s) => s.id === sectionId) || null;
-    }
-
-    function formatBytes(bytes) {
-      if (bytes < 1024) return `${bytes} B`;
-      if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
-      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
-    }
-
-    function getPostTimestampMs(post) {
-      if (post.createdAt && typeof post.createdAt.toMillis === "function") {
-        return post.createdAt.toMillis();
-      }
-      return Date.now();
-    }
-
-    function translateFirebaseError(err) {
-      const code = err?.code || "";
-      if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found") {
-        return "ئیمێڵ یان وشەی نهێنی هەڵەیە.";
-      }
-      if (code === "auth/too-many-requests") {
-        return "هەوڵی زۆر دراوە؛ تکایە چەند خولەکێک بوەستە و دووبارە تاقی بکەرەوە.";
-      }
-      if (code === "auth/network-request-failed") {
-        return "کێشە لە پەیوەندی ئینتەرنێت هەیە.";
-      }
-      if (code === "permission-denied") {
-        return "مۆڵەتی دەستکاری لە Firestore Rules نییە! یاساکانی Firestore بپشکنە.";
-      }
-      return err?.message || "هەڵەیەکی نەزانراو ڕوویدا.";
-    }
-
-    // ==================== PASSWORD VISIBILITY ====================
-    document.getElementById("toggle-pw-btn").addEventListener("click", () => {
-      const pw = document.getElementById("admin-password");
-      const btn = document.getElementById("toggle-pw-btn");
-      if (pw.type === "password") {
-        pw.type = "text";
-        btn.textContent = "شاردنەوە";
-      } else {
-        pw.type = "password";
-        btn.textContent = "پیشاندان";
-      }
-    });
-
-    // ==================== IMAGE AUTO-COMPRESSION (NO STORAGE NEEDED) ====================
-    function compressImageFile(file, maxDimension = 960, maxByteBudget = 240000) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onerror = () => reject(new Error("خوێندنەوەی وێنە سەرکەوتوو نەبوو."));
-        reader.onload = () => {
-          const img = new Image();
-          img.onerror = () => reject(new Error("فۆرماتی وێنەکە پشتگیری ناکرێت."));
-          img.onload = () => {
-            let width = img.naturalWidth || img.width;
-            let height = img.naturalHeight || img.height;
-
-            if (width > maxDimension || height > maxDimension) {
-              const ratio = Math.min(maxDimension / width, maxDimension / height);
-              width = Math.max(1, Math.round(width * ratio));
-              height = Math.max(1, Math.round(height * ratio));
-            }
-
-            const canvas = document.createElement("canvas");
-            const ctx = canvas.getContext("2d");
-
-            // Try WebP first, fallback to JPEG if browser lacks WebP encoding
-            const testWebp = canvas.toDataURL("image/webp").startsWith("data:image/webp");
-            const mimeType = testWebp ? "image/webp" : "image/jpeg";
-
-            let currentW = width;
-            let currentH = height;
-            let resultUrl = "";
-
-            for (let attempt = 0; attempt < 3; attempt++) {
-              canvas.width = currentW;
-              canvas.height = currentH;
-              ctx.fillStyle = "#FFFFFF";
-              ctx.fillRect(0, 0, currentW, currentH);
-              ctx.drawImage(img, 0, 0, currentW, currentH);
-
-              const qualities = [0.78, 0.65, 0.52, 0.4];
-              for (const q of qualities) {
-                resultUrl = canvas.toDataURL(mimeType, q);
-                if (resultUrl.length <= maxByteBudget) {
-                  resolve({
-                    dataUrl: resultUrl,
-                    originalSize: file.size,
-                    compressedSize: Math.round((resultUrl.length * 3) / 4)
-                  });
-                  return;
-                }
-              }
-              currentW = Math.round(currentW * 0.78);
-              currentH = Math.round(currentH * 0.78);
-            }
-
-            resolve({
-              dataUrl: resultUrl,
-              originalSize: file.size,
-              compressedSize: Math.round((resultUrl.length * 3) / 4)
-            });
-          };
-          img.src = reader.result;
-        };
-        reader.readAsDataURL(file);
+    // Tab switching
+    document.querySelectorAll("[data-admin-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-admin-tab");
+        document.querySelectorAll("[data-admin-tab]").forEach((b) => {
+          b.classList.toggle("admin-tab-active", b === btn);
+        });
+        document.querySelectorAll(".admin-panel").forEach((p) => {
+          p.classList.toggle("hidden", p.id !== "admin-panel-" + target);
+        });
       });
-    }
-
-    function renderDraftImages() {
-      imagePreviewGrid.innerHTML = "";
-      draftImages.forEach((src, idx) => {
-        const wrap = document.createElement("div");
-        wrap.className = "relative group rounded-xl overflow-hidden border border-slate-200 bg-white aspect-square";
-
-        const img = document.createElement("img");
-        img.src = src;
-        img.alt = "پێشبینینی وێنە";
-        img.className = "w-full h-full object-cover";
-
-        const removeBtn = document.createElement("button");
-        removeBtn.type = "button";
-        removeBtn.textContent = "✕";
-        removeBtn.title = "لابردنی وێنە";
-        removeBtn.className = "absolute top-1 left-1 w-6 h-6 rounded-full bg-rose-600 text-white text-xs font-black flex items-center justify-center shadow";
-        removeBtn.onclick = () => {
-          draftImages.splice(idx, 1);
-          renderDraftImages();
-          if (draftImages.length === 0) {
-            imageCompressInfo.classList.add("hidden");
-          }
-        };
-
-        wrap.appendChild(img);
-        wrap.appendChild(removeBtn);
-        imagePreviewGrid.appendChild(wrap);
-      });
-    }
-
-    postImageInput.addEventListener("change", async (e) => {
-      const files = Array.from(e.target.files || []);
-      if (!files.length) return;
-
-      const remainingSlots = 3 - draftImages.length;
-      if (remainingSlots <= 0) {
-        showToast("لە یەک پۆستدا تا ٣ وێنە دەتوانیت زیاد بکەیت.", true);
-        postImageInput.value = "";
-        return;
-      }
-
-      const toProcess = files.slice(0, remainingSlots);
-      imageCompressInfo.classList.remove("hidden");
-      imageCompressInfo.textContent = "خەریکی پەستاندنی خۆکاری وێنەکانە...";
-
-      let totalOrig = 0;
-      let totalComp = 0;
-
-      for (const file of toProcess) {
-        try {
-          const res = await compressImageFile(file);
-          // Check combined payload stays safely under Firestore 1MB limit
-          const currentTotalLen = draftImages.reduce((acc, s) => acc + s.length, 0);
-          if (currentTotalLen + res.dataUrl.length > 720000) {
-            showToast("قەبارەی گشتیی وێنەکان گەیشتە سنووری گونجاوی Firestore.", true);
-            break;
-          }
-          draftImages.push(res.dataUrl);
-          totalOrig += res.originalSize;
-          totalComp += res.compressedSize;
-        } catch (err) {
-          showToast(err.message, true);
-        }
-      }
-
-      renderDraftImages();
-      if (totalComp > 0) {
-        imageCompressInfo.textContent = `پەستێنرا: ${formatBytes(totalOrig)} ← ${formatBytes(totalComp)} (ئامادەیە بۆ Firestore)`;
-      } else if (draftImages.length === 0) {
-        imageCompressInfo.classList.add("hidden");
-      }
-      postImageInput.value = "";
     });
 
-    // ==================== SECTION COLOR PICKER ====================
-    function renderColorPicker() {
-      const picker = document.getElementById("section-color-picker");
-      picker.innerHTML = "";
-      SECTION_COLORS.forEach((c) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.title = c.label;
-        btn.className = `w-7 h-7 rounded-full border-2 transition flex items-center justify-center ${
-          selectedSectionColor === c.id ? "border-calm-ink scale-110 shadow" : "border-white shadow-xs opacity-80 hover:opacity-100"
-        }`;
-        btn.style.backgroundColor = c.dot;
-        btn.onclick = () => {
-          selectedSectionColor = c.id;
-          renderColorPicker();
-        };
-        picker.appendChild(btn);
-      });
+    function clearListeners() {
+      unsubs.forEach((u) => { try { u(); } catch (_) {} });
+      unsubs = [];
     }
-    renderColorPicker();
 
-    // ==================== AUTHENTICATION ====================
-    onAuthStateChanged(auth, (user) => {
-      if (user && user.email === ADMIN_EMAIL) {
-        loggedInEmailLabel.textContent = user.email;
-        loginSection.classList.add("hidden");
-        adminSection.classList.remove("hidden");
-        startRealtimeListeners();
-      } else {
-        stopRealtimeListeners();
-        if (user) {
-          signOut(auth);
-          loginStatus.textContent = "ئەم ئیمێڵە دەسەڵاتی بەڕێوەبردنی نییە.";
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("admin-email").value.trim();
+      const pw = document.getElementById("admin-password").value;
+      loginStatus.textContent = "خەریکی چوونەژوورەوەیە...";
+      loginStatus.style.color = "#59449F";
+      try {
+        const cred = await signInWithEmailAndPassword(auth, email, pw);
+        if ((cred.user.email || "").toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
+          await signOut(auth);
+          loginStatus.textContent = "ئەم هەژمارە مۆڵەتی بەڕێوەبەری نییە.";
           loginStatus.style.color = "#dc2626";
         }
-        loginSection.classList.remove("hidden");
-        adminSection.classList.add("hidden");
-      }
-    });
-
-    document.getElementById("login-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const email = document.getElementById("admin-email").value.trim().toLowerCase();
-      const password = document.getElementById("admin-password").value;
-      const submitBtn = document.getElementById("login-submit-btn");
-
-      if (email !== ADMIN_EMAIL.toLowerCase()) {
-        loginStatus.textContent = "تەنها ئیمێڵی ئەدمین ڕێگەپێدراوە.";
-        loginStatus.style.color = "#dc2626";
-        return;
-      }
-
-      submitBtn.disabled = true;
-      loginStatus.textContent = "خەریکی چوونەژوورەوەیە...";
-      loginStatus.style.color = "#1B5E63";
-
-      try {
-        await signInWithEmailAndPassword(auth, email, password);
-        loginStatus.textContent = "";
-      } catch (error) {
-        loginStatus.textContent = translateFirebaseError(error);
-        loginStatus.style.color = "#dc2626";
-      } finally {
-        submitBtn.disabled = false;
-      }
-    });
-
-    document.getElementById("logout-btn").addEventListener("click", () => {
-      signOut(auth);
-      showToast("دەرچوویت لە پانێڵی بەڕێوەبردن");
-    });
-
-    // ==================== REALTIME FIRESTORE SYNC ====================
-    function stopRealtimeListeners() {
-      if (unsubPosts) { unsubPosts(); unsubPosts = null; }
-      if (unsubSections) { unsubSections(); unsubSections = null; }
-      if (unsubCodes) { unsubCodes(); unsubCodes = null; }
-      if (unsubSubs) { unsubSubs(); unsubSubs = null; }
-    }
-
-    function startRealtimeListeners() {
-      stopRealtimeListeners();
-
-      unsubSections = onSnapshot(
-        collection(db, "sections"),
-        (snap) => {
-          allSections = snap.docs
-            .map((d) => ({ id: d.id, ...d.data() }))
-            .sort((a, b) => {
-              const ta = a.createdAt?.toMillis ? a.createdAt.toMillis() : 0;
-              const tb = b.createdAt?.toMillis ? b.createdAt.toMillis() : 0;
-              return ta - tb;
-            });
-          renderSectionsUI();
-          renderPostsList();
-          updateStats();
-        },
-        (err) => {
-          showToast(translateFirebaseError(err), true);
-        }
-      );
-
-      unsubPosts = onSnapshot(
-        collection(db, "posts"),
-        (snap) => {
-          allPosts = snap.docs
-            .map((d) => ({ id: d.id, ...d.data() }))
-            .sort((a, b) => {
-              const pinDiff = (b.isPinned ? 1 : 0) - (a.isPinned ? 1 : 0);
-              if (pinDiff !== 0) return pinDiff;
-              return getPostTimestampMs(b) - getPostTimestampMs(a);
-            });
-          renderSectionsUI();
-          renderPostsList();
-          updateStats();
-        },
-        (err) => {
-          document.getElementById("admin-posts-list").innerHTML = `
-            <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 font-bold text-sm">
-              ${translateFirebaseError(err)}
-            </div>
-          `;
-        }
-      );
-
-      unsubCodes = onSnapshot(
-        collection(db, "activationCodes"),
-        (snap) => {
-          allCodes = snap.docs
-            .map((d) => ({ id: d.id, ...d.data() }))
-            .sort((a, b) => {
-              const ta = a.createdAt?.toMillis ? a.createdAt.toMillis() : 0;
-              const tb = b.createdAt?.toMillis ? b.createdAt.toMillis() : 0;
-              return tb - ta;
-            });
-          renderCodesList();
-          updateCodeStats();
-        },
-        (err) => {
-          document.getElementById("admin-codes-list").innerHTML = `
-            <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 font-bold text-sm">
-              ${translateFirebaseError(err)}
-            </div>
-          `;
-        }
-      );
-
-      unsubSubs = onSnapshot(
-        collection(db, "subscriptions"),
-        (snap) => {
-          allSubscriptions = snap.docs
-            .map((d) => ({ id: d.id, ...d.data() }))
-            .sort((a, b) => {
-              const ta = a.activatedAt?.toMillis ? a.activatedAt.toMillis() : 0;
-              const tb = b.activatedAt?.toMillis ? b.activatedAt.toMillis() : 0;
-              return tb - ta;
-            });
-          renderSubscriptionsList();
-          updateCodeStats();
-        },
-        (err) => {
-          document.getElementById("admin-subs-list").innerHTML = `
-            <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 font-bold text-sm">
-              ${translateFirebaseError(err)}
-            </div>
-          `;
-        }
-      );
-    }
-
-    function updateStats() {
-      const total = allPosts.length;
-      const drafts = allPosts.filter((p) => p.status === "draft").length;
-      const published = total - drafts;
-      document.getElementById("stat-total-posts").textContent = String(total);
-      document.getElementById("stat-published-posts").textContent = String(published);
-      document.getElementById("stat-draft-posts").textContent = String(drafts);
-      document.getElementById("stat-sections-count").textContent = String(allSections.length);
-    }
-
-    // ==================== SECTIONS CRUD ====================
-    function renderSectionsUI() {
-      const prevFormVal = postSectionSelect.value;
-      const filterSelect = document.getElementById("admin-filter-section");
-      const prevFilterVal = filterSelect.value;
-
-      postSectionSelect.innerHTML = `<option value="">گشتی (بێ بەش)</option>`;
-      filterSelect.innerHTML = `<option value="all">هەموو بەشەکان</option><option value="none">گشتی (بێ بەش)</option>`;
-
-      allSections.forEach((sec) => {
-        const opt1 = document.createElement("option");
-        opt1.value = sec.id;
-        opt1.textContent = sec.name;
-        postSectionSelect.appendChild(opt1);
-
-        const opt2 = document.createElement("option");
-        opt2.value = sec.id;
-        opt2.textContent = sec.name;
-        filterSelect.appendChild(opt2);
-      });
-
-      if (Array.from(postSectionSelect.options).some((o) => o.value === prevFormVal)) {
-        postSectionSelect.value = prevFormVal;
-      }
-      if (Array.from(filterSelect.options).some((o) => o.value === prevFilterVal)) {
-        filterSelect.value = prevFilterVal;
-      }
-
-      const listEl = document.getElementById("sections-list");
-      listEl.innerHTML = "";
-      if (allSections.length === 0) {
-        listEl.innerHTML = `<p class="text-xs text-calm-muted font-semibold py-2">هیچ بەشێک زیاد نەکراوە؛ دەتوانیت بەشێک بنووسیت یان «+ بەشە ئامادەکان» دابگریت.</p>`;
-        return;
-      }
-
-      allSections.forEach((sec) => {
-        const color = getColorSpec(sec.color);
-        const count = allPosts.filter((p) => p.sectionId === sec.id).length;
-
-        const row = document.createElement("div");
-        row.className = "flex items-center justify-between gap-2 px-3 py-2 rounded-xl border border-slate-200/80 bg-slate-50/70";
-
-        const left = document.createElement("div");
-        left.className = "flex items-center gap-2 min-w-0";
-
-        const badge = document.createElement("span");
-        badge.className = "px-2.5 py-0.5 rounded-lg text-xs font-black truncate";
-        badge.style.backgroundColor = color.bg;
-        badge.style.color = color.text;
-        badge.textContent = sec.name;
-
-        const cnt = document.createElement("span");
-        cnt.className = "text-[11px] font-bold text-slate-500 shrink-0";
-        cnt.textContent = `(${count} پۆست)`;
-
-        left.appendChild(badge);
-        left.appendChild(cnt);
-
-        const delBtn = document.createElement("button");
-        delBtn.type = "button";
-        delBtn.textContent = "سڕینەوە";
-        delBtn.className = "smart-btn px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-extrabold text-xs shrink-0";
-        delBtn.onclick = () => {
-          openConfirm(
-            "سڕینەوەی بەش",
-            `دڵنیایت لە سڕینەوەی بەشی «${sec.name}»؟ (پۆستەکان ناسڕدرێنەوە و دەچنە سەر دۆخی گشتی).`,
-            async () => {
-              try {
-                await deleteDoc(doc(db, "sections", sec.id));
-                showToast("بەشەکە سڕایەوە");
-              } catch (err) {
-                showToast(translateFirebaseError(err), true);
-              }
-            }
-          );
-        };
-
-        row.appendChild(left);
-        row.appendChild(delBtn);
-        listEl.appendChild(row);
-      });
-    }
-
-    document.getElementById("section-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const input = document.getElementById("new-section-name");
-      const name = input.value.trim();
-      if (!name) return;
-
-      const btn = document.getElementById("add-section-btn");
-      btn.disabled = true;
-      try {
-        await addDoc(collection(db, "sections"), {
-          name,
-          color: selectedSectionColor,
-          createdAt: serverTimestamp()
-        });
-        input.value = "";
-        showToast(`بەشی «${name}» زیاد کرا`);
       } catch (err) {
-        showToast(translateFirebaseError(err), true);
+        loginStatus.textContent = "ئیمێڵ یان وشەی نهێنی هەڵەیە.";
+        loginStatus.style.color = "#dc2626";
+      }
+    });
+
+    document.getElementById("admin-logout-btn").addEventListener("click", () => signOut(auth));
+
+    onAuthStateChanged(auth, (user) => {
+      clearListeners();
+      if (user && (user.email || "").toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
+        loginGate.classList.add("hidden");
+        adminShell.classList.remove("hidden");
+        adminEmailDisplay.textContent = user.email;
+        startAdminListeners();
+      } else {
+        adminShell.classList.add("hidden");
+        loginGate.classList.remove("hidden");
+      }
+    });
+
+    function randomCode() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      const seg = (n) => Array.from({ length: n }, () => chars[Math.floor(Math.random() * chars.length)]).join("");
+      return `POL-${seg(4)}-${seg(4)}`;
+    }
+
+    document.getElementById("gen-codes-btn").addEventListener("click", async () => {
+      const count = Math.max(1, Math.min(50, Number(document.getElementById("gen-code-count").value) || 1));
+      const note = document.getElementById("gen-code-note").value.trim();
+      const btn = document.getElementById("gen-codes-btn");
+      btn.disabled = true;
+      const generated = [];
+      try {
+        for (let i = 0; i < count; i++) {
+          const code = randomCode();
+          await setDoc(doc(db, "activationCodes", code), {
+            code,
+            note,
+            used: false,
+            revoked: false,
+            plan: "annual",
+            durationDays: 365,
+            createdAt: serverTimestamp()
+          });
+          generated.push(code);
+        }
+        document.getElementById("gen-codes-text").textContent = generated.join("\n");
+        document.getElementById("gen-codes-output").classList.remove("hidden");
+        showToast(`${generated.length} کۆدی ساڵانە دروست کران ✓`);
+      } catch (err) {
+        showToast("هەڵە: " + err.message);
       } finally {
         btn.disabled = false;
       }
     });
 
-    document.getElementById("seed-sections-btn").addEventListener("click", async () => {
-      const existingNames = new Set(allSections.map((s) => s.name.trim()));
-      const toAdd = DEFAULT_SECTIONS.filter((s) => !existingNames.has(s.name));
-      if (toAdd.length === 0) {
-        showToast("هەموو بەشە ئامادەکان پێشتر زیاد کراون.");
-        return;
-      }
+    document.getElementById("copy-generated-codes-btn").addEventListener("click", async () => {
+      const txt = document.getElementById("gen-codes-text").textContent;
       try {
-        for (const item of toAdd) {
-          await addDoc(collection(db, "sections"), {
-            name: item.name,
-            color: item.color,
-            createdAt: serverTimestamp()
-          });
-        }
-        showToast(`${toAdd.length} بەشی ئامادە زیاد کران`);
-      } catch (err) {
-        showToast(translateFirebaseError(err), true);
-      }
-    });
-
-    // ==================== POST CREATE / EDIT ====================
-    function resetComposer() {
-      editingPostId = null;
-      document.getElementById("post-form").reset();
-      draftImages = [];
-      renderDraftImages();
-      imageCompressInfo.classList.add("hidden");
-      composerHeading.textContent = "بڵاوکردنەوەی پۆستی نوێ";
-      publishBtn.textContent = "بڵاوکردنەوەی پۆست";
-      cancelEditBtn.classList.add("hidden");
-      postStatus.textContent = "";
-    }
-
-    cancelEditBtn.addEventListener("click", () => {
-      resetComposer();
-      showToast("دەستکاریکردن هەڵوەشایەوە");
-    });
-
-    function startEditPost(post) {
-      editingPostId = post.id;
-      postTitleInput.value = post.title || "";
-      postContentInput.value = post.content || "";
-      postSectionSelect.value = post.sectionId || "";
-      postStatusSelect.value = post.status === "draft" ? "draft" : "published";
-      postLinkUrlInput.value = post.linkUrl || "";
-      postLinkLabelInput.value = post.linkLabel || "";
-      postPinCheckbox.checked = Boolean(post.isPinned);
-
-      if (Array.isArray(post.images) && post.images.length > 0) {
-        draftImages = [...post.images];
-      } else if (post.image) {
-        draftImages = [post.image];
-      } else {
-        draftImages = [];
-      }
-      renderDraftImages();
-      imageCompressInfo.classList.add("hidden");
-
-      composerHeading.textContent = "دەستکاریکردنی پۆست";
-      publishBtn.textContent = "پاشەکەوتکردنی گۆڕانکارییەکان";
-      cancelEditBtn.classList.remove("hidden");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      postTitleInput.focus();
-    }
-
-    document.getElementById("post-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const title = postTitleInput.value.trim();
-      const content = postContentInput.value.trim();
-      const sectionId = postSectionSelect.value;
-      const status = postStatusSelect.value;
-      const linkUrl = postLinkUrlInput.value.trim();
-      const linkLabel = postLinkLabelInput.value.trim();
-      const isPinned = postPinCheckbox.checked;
-
-      if (linkUrl && !/^https?:\/\//i.test(linkUrl)) {
-        postStatus.textContent = "بەستەر دەبێت بە https:// یان http:// دەست پێ بکات.";
-        postStatus.style.color = "#dc2626";
-        return;
-      }
-
-      publishBtn.disabled = true;
-      postStatus.textContent = editingPostId ? "خەریکی پاشەکەوتکردنی گۆڕانکارییەکانە..." : "خەریکی بڵاوکردنەوەیە...";
-      postStatus.style.color = "#1B5E63";
-
-      const payload = {
-        title,
-        content,
-        sectionId: sectionId || "",
-        status,
-        isPinned,
-        images: draftImages,
-        linkUrl: linkUrl || "",
-        linkLabel: linkLabel || "",
-        updatedAt: serverTimestamp()
-      };
-
-      try {
-        if (editingPostId) {
-          await updateDoc(doc(db, "posts", editingPostId), payload);
-          showToast("پۆستەکە بە سەرکەوتوویی نوێ کرایەوە");
-          resetComposer();
-        } else {
-          await addDoc(collection(db, "posts"), {
-            ...payload,
-            createdAt: serverTimestamp()
-          });
-          showToast(status === "draft" ? "پۆستەکە وەک ڕەشنووس پاشەکەوت کرا" : "پۆستەکە بە سەرکەوتوویی بڵاوکرایەوە!");
-          resetComposer();
-        }
-      } catch (err) {
-        postStatus.textContent = translateFirebaseError(err);
-        postStatus.style.color = "#dc2626";
-      } finally {
-        publishBtn.disabled = false;
-      }
-    });
-
-    // ==================== FILTERS & POSTS LIST ====================
-    document.getElementById("admin-search-input").addEventListener("input", renderPostsList);
-    document.getElementById("admin-filter-section").addEventListener("change", renderPostsList);
-
-    document.querySelectorAll(".status-filter-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        activeStatusFilter = btn.dataset.filter;
-        document.querySelectorAll(".status-filter-btn").forEach((b) => {
-          const active = b.dataset.filter === activeStatusFilter;
-          b.className = active
-            ? "status-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-calm-teal text-white"
-            : "status-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200";
-        });
-        renderPostsList();
-      });
-    });
-
-    function renderPostsList() {
-      const list = document.getElementById("admin-posts-list");
-      const queryText = (document.getElementById("admin-search-input").value || "").trim().toLowerCase();
-      const secFilter = document.getElementById("admin-filter-section").value;
-
-      const filtered = allPosts.filter((post) => {
-        const isDraft = post.status === "draft";
-        if (activeStatusFilter === "published" && isDraft) return false;
-        if (activeStatusFilter === "draft" && !isDraft) return false;
-        if (activeStatusFilter === "pinned" && !post.isPinned) return false;
-
-        if (secFilter === "none" && post.sectionId) return false;
-        if (secFilter !== "all" && secFilter !== "none" && post.sectionId !== secFilter) return false;
-
-        if (queryText) {
-          const haystack = `${post.title || ""} ${post.content || ""}`.toLowerCase();
-          if (!haystack.includes(queryText)) return false;
-        }
-        return true;
-      });
-
-      document.getElementById("filtered-posts-badge").textContent = `${filtered.length} پۆست`;
-      list.innerHTML = "";
-
-      if (filtered.length === 0) {
-        list.innerHTML = `<div class="py-12 text-center text-calm-muted font-bold text-sm">هیچ پۆستێک بەم مەرجانە نەدۆزرایەوە.</div>`;
-        return;
-      }
-
-      filtered.forEach((post) => {
-        const isDraft = post.status === "draft";
-        const sec = post.sectionId ? getSectionById(post.sectionId) : null;
-        const secColor = sec ? getColorSpec(sec.color) : null;
-        const imgs = Array.isArray(post.images) && post.images.length ? post.images : (post.image ? [post.image] : []);
-
-        const card = document.createElement("article");
-        card.className = `rounded-2xl border-2 p-4 transition ${
-          post.isPinned
-            ? "border-amber-300 bg-amber-50/35"
-            : isDraft
-              ? "border-dashed border-slate-300 bg-slate-50/80"
-              : "border-slate-200/85 bg-white"
-        }`;
-
-        // Top badges row
-        const metaRow = document.createElement("div");
-        metaRow.className = "flex flex-wrap items-center justify-between gap-2 mb-2";
-
-        const badgesWrap = document.createElement("div");
-        badgesWrap.className = "flex flex-wrap items-center gap-1.5";
-
-        if (post.isPinned) {
-          const pinTag = document.createElement("span");
-          pinTag.className = "px-2.5 py-0.5 rounded-lg bg-amber-400 text-stone-950 text-[11px] font-black";
-          pinTag.textContent = "★ جێگیرکراو";
-          badgesWrap.appendChild(pinTag);
-        }
-
-        if (isDraft) {
-          const draftTag = document.createElement("span");
-          draftTag.className = "px-2.5 py-0.5 rounded-lg bg-slate-200 text-slate-700 text-[11px] font-black";
-          draftTag.textContent = "ڕەشنووس (شاراوە)";
-          badgesWrap.appendChild(draftTag);
-        }
-
-        if (sec) {
-          const secTag = document.createElement("span");
-          secTag.className = "px-2.5 py-0.5 rounded-lg text-[11px] font-black";
-          secTag.style.backgroundColor = secColor.bg;
-          secTag.style.color = secColor.text;
-          secTag.textContent = sec.name;
-          badgesWrap.appendChild(secTag);
-        }
-
-        metaRow.appendChild(badgesWrap);
-
-        if (post.createdAt && typeof post.createdAt.toDate === "function") {
-          const dateEl = document.createElement("span");
-          dateEl.dir = "ltr";
-          dateEl.className = "text-[11px] font-bold text-slate-500";
-          dateEl.textContent = post.createdAt.toDate().toLocaleString("ar-IQ", {
-            dateStyle: "medium",
-            timeStyle: "short"
-          });
-          metaRow.appendChild(dateEl);
-        }
-
-        const titleEl = document.createElement("h3");
-        titleEl.className = "text-base sm:text-lg font-black text-calm-ink mb-1";
-        titleEl.textContent = post.title || "بێ ناونیشان";
-
-        const contentEl = document.createElement("p");
-        contentEl.className = "text-xs sm:text-sm font-semibold text-slate-700 whitespace-pre-line leading-relaxed mb-3";
-        contentEl.textContent = post.content || "";
-
-        card.appendChild(metaRow);
-        card.appendChild(titleEl);
-        card.appendChild(contentEl);
-
-        if (imgs.length > 0) {
-          const imgRow = document.createElement("div");
-          imgRow.className = "flex items-center gap-2 mb-3 overflow-x-auto";
-          imgs.forEach((src) => {
-            const thumb = document.createElement("img");
-            thumb.src = src;
-            thumb.alt = "وێنەی پۆست";
-            thumb.className = "w-20 h-20 object-cover rounded-xl border border-slate-200 shrink-0";
-            imgRow.appendChild(thumb);
-          });
-          card.appendChild(imgRow);
-        }
-
-        if (post.linkUrl) {
-          const linkBadge = document.createElement("a");
-          linkBadge.href = post.linkUrl;
-          linkBadge.target = "_blank";
-          linkBadge.rel = "noopener noreferrer";
-          linkBadge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-sky-50 text-sky-800 border border-sky-200 text-xs font-extrabold mb-3 hover:bg-sky-100";
-          linkBadge.textContent = `🔗 ${post.linkLabel || "کردنەوەی بەستەری پاشکۆ"}`;
-          card.appendChild(linkBadge);
-        }
-
-        // Action Buttons Row
-        const actions = document.createElement("div");
-        actions.className = "flex flex-wrap items-center gap-2 pt-3 border-t border-slate-100";
-
-        const editBtn = document.createElement("button");
-        editBtn.type = "button";
-        editBtn.className = "smart-btn px-3 py-1.5 rounded-xl bg-calm-tealSoft hover:bg-calm-teal/20 text-calm-tealDark font-extrabold text-xs";
-        editBtn.textContent = "دەستکاری";
-        editBtn.onclick = () => startEditPost(post);
-
-        const pinBtn = document.createElement("button");
-        pinBtn.type = "button";
-        pinBtn.className = "smart-btn px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 font-extrabold text-xs";
-        pinBtn.textContent = post.isPinned ? "لابردنی جێگیری" : "جێگیرکردن";
-        pinBtn.onclick = async () => {
-          try {
-            await updateDoc(doc(db, "posts", post.id), { isPinned: !post.isPinned });
-            showToast(post.isPinned ? "جێگیری لابرا" : "پۆستەکە لە سەرەوە جێگیر کرا");
-          } catch (err) {
-            showToast(translateFirebaseError(err), true);
-          }
-        };
-
-        const toggleStatusBtn = document.createElement("button");
-        toggleStatusBtn.type = "button";
-        toggleStatusBtn.className = isDraft
-          ? "smart-btn px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-extrabold text-xs"
-          : "smart-btn px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs";
-        toggleStatusBtn.textContent = isDraft ? "بڵاوکردنەوە" : "شاردنەوە";
-        toggleStatusBtn.onclick = async () => {
-          try {
-            const nextStatus = isDraft ? "published" : "draft";
-            await updateDoc(doc(db, "posts", post.id), { status: nextStatus });
-            showToast(nextStatus === "published" ? "پۆستەکە بڵاوکرایەوە" : "پۆستەکە شاردرایەوە");
-          } catch (err) {
-            showToast(translateFirebaseError(err), true);
-          }
-        };
-
-        const delBtn = document.createElement("button");
-        delBtn.type = "button";
-        delBtn.className = "smart-btn px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-extrabold text-xs mr-auto";
-        delBtn.textContent = "سڕینەوە";
-        delBtn.onclick = () => {
-          openConfirm(
-            "سڕینەوەی پۆست",
-            `دڵنیایت لە سڕینەوەی یەکجاری پۆستی «${post.title || "بێ ناونیشان"}»؟`,
-            async () => {
-              try {
-                await deleteDoc(doc(db, "posts", post.id));
-                if (editingPostId === post.id) resetComposer();
-                showToast("پۆستەکە سڕایەوە");
-              } catch (err) {
-                showToast(translateFirebaseError(err), true);
-              }
-            }
-          );
-        };
-
-        actions.appendChild(editBtn);
-        actions.appendChild(pinBtn);
-        actions.appendChild(toggleStatusBtn);
-        actions.appendChild(delBtn);
-        card.appendChild(actions);
-
-        list.appendChild(card);
-      });
-    }
-
-    // ==================== ADMIN TOP TABS ====================
-    const adminTabPostsBtn = document.getElementById("admin-tab-posts-btn");
-    const adminTabCodesBtn = document.getElementById("admin-tab-codes-btn");
-    const adminViewPosts = document.getElementById("admin-view-posts");
-    const adminViewCodes = document.getElementById("admin-view-codes");
-
-    function switchAdminTab(tab) {
-      const isCodes = tab === "codes";
-      adminViewPosts.classList.toggle("hidden", isCodes);
-      adminViewCodes.classList.toggle("hidden", !isCodes);
-      if (isCodes) {
-        adminTabCodesBtn.className = "smart-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-black bg-gradient-to-l from-calm-teal to-calm-tealDark text-white shadow-sm";
-        adminTabPostsBtn.className = "smart-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-white/80";
-      } else {
-        adminTabPostsBtn.className = "smart-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-black bg-gradient-to-l from-calm-teal to-calm-tealDark text-white shadow-sm";
-        adminTabCodesBtn.className = "smart-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-white/80";
-      }
-    }
-
-    if (adminTabPostsBtn) adminTabPostsBtn.addEventListener("click", () => switchAdminTab("posts"));
-    if (adminTabCodesBtn) adminTabCodesBtn.addEventListener("click", () => switchAdminTab("codes"));
-
-    // ==================== ACTIVATION CODES & ANNUAL SUBSCRIPTIONS ====================
-    const ANNUAL_DAYS = 365;
-    const CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-
-    function generateReadableCode() {
-      const randBytes = new Uint8Array(8);
-      if (window.crypto && window.crypto.getRandomValues) {
-        window.crypto.getRandomValues(randBytes);
-      } else {
-        for (let i = 0; i < 8; i++) randBytes[i] = Math.floor(Math.random() * 256);
-      }
-      let p1 = "";
-      let p2 = "";
-      for (let i = 0; i < 4; i++) p1 += CODE_ALPHABET[randBytes[i] % CODE_ALPHABET.length];
-      for (let i = 4; i < 8; i++) p2 += CODE_ALPHABET[randBytes[i] % CODE_ALPHABET.length];
-      return `POL-${p1}-${p2}`;
-    }
-
-    function getSubExpiryMs(sub) {
-      const actMs = sub.activatedAt && typeof sub.activatedAt.toMillis === "function"
-        ? sub.activatedAt.toMillis()
-        : 0;
-      const days = Number(sub.durationDays) || ANNUAL_DAYS;
-      return actMs ? actMs + days * 24 * 60 * 60 * 1000 : 0;
-    }
-
-    function isSubCurrentlyActive(sub) {
-      return sub.status === "active" && getSubExpiryMs(sub) > Date.now();
-    }
-
-    function updateCodeStats() {
-      const total = allCodes.length;
-      const used = allCodes.filter((c) => c.used === true).length;
-      const available = allCodes.filter((c) => c.used !== true && c.revoked !== true).length;
-      const activeSubs = allSubscriptions.filter((s) => isSubCurrentlyActive(s)).length;
-
-      document.getElementById("stat-total-codes").textContent = String(total);
-      document.getElementById("stat-available-codes").textContent = String(available);
-      document.getElementById("stat-used-codes").textContent = String(used);
-      document.getElementById("stat-active-subs").textContent = String(activeSubs);
-      document.getElementById("tab-active-subs-badge").textContent = String(activeSubs);
-    }
-
-    document.getElementById("generate-codes-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const count = Math.max(1, Math.min(20, Number(document.getElementById("gen-code-count").value) || 1));
-      const note = document.getElementById("gen-code-note").value.trim();
-      const submitBtn = document.getElementById("gen-code-submit-btn");
-
-      submitBtn.disabled = true;
-      const createdList = [];
-      const existingSet = new Set(allCodes.map((c) => c.id));
-
-      try {
-        for (let i = 0; i < count; i++) {
-          let code = generateReadableCode();
-          while (existingSet.has(code)) code = generateReadableCode();
-          existingSet.add(code);
-
-          await setDoc(doc(db, "activationCodes", code), {
-            code,
-            plan: "annual",
-            durationDays: ANNUAL_DAYS,
-            used: false,
-            usedByUid: "",
-            usedByEmail: "",
-            usedAt: null,
-            revoked: false,
-            note: note || "",
-            createdAt: serverTimestamp()
-          });
-          createdList.push(code);
-        }
-
-        document.getElementById("gen-code-note").value = "";
-        const box = document.getElementById("newly-generated-box");
-        const ta = document.getElementById("newly-generated-textarea");
-        ta.value = createdList.join("\n");
-        ta.rows = Math.min(8, Math.max(2, createdList.length));
-        box.classList.remove("hidden");
-        showToast(`${createdList.length} کۆدی ساڵانە دروست کرا ✓`);
-      } catch (err) {
-        showToast(translateFirebaseError(err), true);
-      } finally {
-        submitBtn.disabled = false;
-      }
-    });
-
-    document.getElementById("copy-all-new-codes-btn").addEventListener("click", async () => {
-      const val = document.getElementById("newly-generated-textarea").value;
-      if (!val) return;
-      try {
-        await navigator.clipboard.writeText(val);
+        await navigator.clipboard.writeText(txt);
         showToast("هەموو کۆدەکان کۆپی کران ✓");
-      } catch (_) {
-        showToast("کۆپیکردن سەرکەوتوو نەبوو", true);
-      }
+      } catch (_) {}
     });
 
-    document.getElementById("codes-search-input").addEventListener("input", renderCodesList);
-    document.querySelectorAll(".code-filter-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        activeCodeFilter = btn.dataset.cfilter;
-        document.querySelectorAll(".code-filter-btn").forEach((b) => {
-          const active = b.dataset.cfilter === activeCodeFilter;
-          b.className = active
-            ? "code-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-calm-teal text-white"
-            : "code-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200";
-        });
-        renderCodesList();
-      });
-    });
+    function renderCodes() {
+      const filter = document.getElementById("codes-filter-select").value;
+      const q = document.getElementById("codes-search-input").value.trim().toLowerCase();
 
-    function renderCodesList() {
-      const list = document.getElementById("admin-codes-list");
-      const q = (document.getElementById("codes-search-input").value || "").trim().toLowerCase();
+      const avail = allCodes.filter((c) => !c.used && !c.revoked).length;
+      const used = allCodes.filter((c) => c.used).length;
+      document.getElementById("stat-total-codes").textContent = String(allCodes.length);
+      document.getElementById("stat-avail-codes").textContent = String(avail);
+      document.getElementById("stat-used-codes").textContent = String(used);
 
-      const filtered = allCodes.filter((c) => {
-        const isUsed = c.used === true;
-        const isRevoked = c.revoked === true && !isUsed;
-        const isAvailable = !isUsed && !isRevoked;
-
-        if (activeCodeFilter === "available" && !isAvailable) return false;
-        if (activeCodeFilter === "used" && !isUsed) return false;
-        if (activeCodeFilter === "revoked" && !isRevoked) return false;
-
+      const list = allCodes.filter((c) => {
+        if (filter === "available" && (c.used || c.revoked)) return false;
+        if (filter === "used" && !c.used) return false;
+        if (filter === "revoked" && !c.revoked) return false;
         if (q) {
-          const hay = `${c.code || c.id} ${c.note || ""} ${c.usedByEmail || ""}`.toLowerCase();
+          const hay = `${c.code || c.id} ${c.usedByEmail || ""} ${c.note || ""}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
       });
 
-      document.getElementById("filtered-codes-badge").textContent = `${filtered.length} کۆد`;
-      list.innerHTML = "";
-
-      if (filtered.length === 0) {
-        list.innerHTML = `<div class="py-12 text-center text-calm-muted font-bold text-sm">هیچ کۆدێک نەدۆزرایەوە.</div>`;
+      const el = document.getElementById("codes-list");
+      el.innerHTML = "";
+      if (list.length === 0) {
+        el.innerHTML = `<div class="py-8 text-center text-xs font-bold text-calm-muted">هیچ کۆدێک نەدۆزرایەوە.</div>`;
         return;
       }
 
-      filtered.forEach((c) => {
-        const isUsed = c.used === true;
-        const isRevoked = c.revoked === true && !isUsed;
-        const codeStr = c.code || c.id;
-
+      list.forEach((c) => {
         const row = document.createElement("div");
-        row.className = `rounded-2xl border-2 p-3.5 transition ${
-          isUsed
-            ? "border-amber-200 bg-amber-50/35"
-            : isRevoked
-              ? "border-dashed border-rose-200 bg-rose-50/35"
-              : "border-slate-200/85 bg-white"
-        }`;
+        row.className = "rounded-2xl border border-[#EAE7F2] bg-[#FAF9FC] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2";
 
-        const top = document.createElement("div");
-        top.className = "flex flex-wrap items-center justify-between gap-2 mb-2";
+        const badge = c.revoked
+          ? `<span class="px-2 py-0.5 rounded-lg bg-rose-100 text-rose-800 text-[11px] font-black">هەڵوەشاوە</span>`
+          : c.used
+            ? `<span class="px-2 py-0.5 rounded-lg bg-calm-tealSoft text-calm-tealDark text-[11px] font-black">بەکارهاتوو</span>`
+            : `<span class="px-2 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 text-[11px] font-black">بەردەست</span>`;
 
-        const codeWrap = document.createElement("div");
-        codeWrap.className = "flex items-center gap-2";
+        row.innerHTML = `
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span dir="ltr" class="font-mono font-black text-sm text-calm-ink">${esc(c.code || c.id)}</span>
+              ${badge}
+              ${c.note ? `<span class="text-[11px] font-bold text-calm-muted">${esc(c.note)}</span>` : ""}
+            </div>
+            ${c.usedByEmail ? `<div dir="ltr" class="text-[11px] font-bold text-calm-teal mt-0.5 text-left">${esc(c.usedByEmail)}</div>` : ""}
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" data-copy="${esc(c.code || c.id)}" class="smart-btn px-2.5 py-1 rounded-lg bg-white border border-[#EAE7F2] text-xs font-extrabold text-slate-700 hover:bg-slate-50">کۆپی</button>
+            ${!c.used ? `<button type="button" data-toggle-revoke="${esc(c.id)}" class="smart-btn px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 text-xs font-extrabold">${c.revoked ? "گەڕاندنەوە" : "هەڵوەشاندنەوە"}</button>` : ""}
+            <button type="button" data-del-code="${esc(c.id)}" class="smart-btn px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 text-xs font-extrabold">سڕینەوە</button>
+          </div>
+        `;
+        el.appendChild(row);
+      });
 
-        const codeBadge = document.createElement("code");
-        codeBadge.dir = "ltr";
-        codeBadge.className = "px-3 py-1 rounded-xl bg-slate-100 border border-slate-200 font-mono font-black text-sm text-calm-ink tracking-wider";
-        codeBadge.textContent = codeStr;
-
-        const copyBtn = document.createElement("button");
-        copyBtn.type = "button";
-        copyBtn.textContent = "کۆپی";
-        copyBtn.className = "smart-btn px-2.5 py-1 rounded-xl bg-calm-tealSoft hover:bg-calm-teal/20 text-calm-tealDark font-extrabold text-xs";
-        copyBtn.onclick = async () => {
-          try {
-            await navigator.clipboard.writeText(codeStr);
-            showToast(`کۆدی ${codeStr} کۆپی کرا ✓`);
-          } catch (_) {}
+      el.querySelectorAll("[data-copy]").forEach((b) => {
+        b.onclick = async () => {
+          try { await navigator.clipboard.writeText(b.dataset.copy); showToast("کۆپی کرا ✓"); } catch (_) {}
         };
-
-        codeWrap.appendChild(codeBadge);
-        codeWrap.appendChild(copyBtn);
-
-        const statusBadge = document.createElement("span");
-        if (isUsed) {
-          statusBadge.className = "px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-900 text-[11px] font-black";
-          statusBadge.textContent = "بەکارهاتوو ✓";
-        } else if (isRevoked) {
-          statusBadge.className = "px-2.5 py-0.5 rounded-lg bg-rose-100 text-rose-800 text-[11px] font-black";
-          statusBadge.textContent = "هەڵوەشاوە";
-        } else {
-          statusBadge.className = "px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 text-[11px] font-black";
-          statusBadge.textContent = "بەردەست (ساڵانە)";
-        }
-
-        top.appendChild(codeWrap);
-        top.appendChild(statusBadge);
-        row.appendChild(top);
-
-        const meta = document.createElement("div");
-        meta.className = "text-xs font-semibold text-slate-600 space-y-0.5";
-        if (c.note) {
-          const nDiv = document.createElement("div");
-          nDiv.textContent = `تێبینی: ${c.note}`;
-          meta.appendChild(nDiv);
-        }
-        if (isUsed) {
-          const uDiv = document.createElement("div");
-          const usedDateStr = c.usedAt && typeof c.usedAt.toDate === "function"
-            ? c.usedAt.toDate().toLocaleDateString("en-GB")
-            : "";
-          uDiv.innerHTML = `بەکارهاتوو لەلایەن: <span dir="ltr" class="font-black text-calm-tealDark">${c.usedByEmail || c.usedByUid || "—"}</span>${usedDateStr ? ` (<span dir="ltr">${usedDateStr}</span>)` : ""}`;
-          meta.appendChild(uDiv);
-        }
-        if (meta.childNodes.length > 0) row.appendChild(meta);
-
-        const actions = document.createElement("div");
-        actions.className = "flex flex-wrap items-center gap-2 pt-2.5 mt-2.5 border-t border-slate-100";
-
-        if (!isUsed) {
-          const revBtn = document.createElement("button");
-          revBtn.type = "button";
-          revBtn.className = isRevoked
-            ? "smart-btn px-3 py-1 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-extrabold text-xs"
-            : "smart-btn px-3 py-1 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 font-extrabold text-xs";
-          revBtn.textContent = isRevoked ? "گەڕاندنەوە بۆ بەردەست" : "هەڵوەشاندنەوە";
-          revBtn.onclick = async () => {
-            try {
-              await updateDoc(doc(db, "activationCodes", c.id), { revoked: !isRevoked });
-              showToast(isRevoked ? "کۆدەکە چالاک کرایەوە" : "کۆدەکە هەڵوەشایەوە");
-            } catch (err) {
-              showToast(translateFirebaseError(err), true);
-            }
-          };
-          actions.appendChild(revBtn);
-        }
-
-        const delBtn = document.createElement("button");
-        delBtn.type = "button";
-        delBtn.className = "smart-btn px-3 py-1 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-extrabold text-xs mr-auto";
-        delBtn.textContent = "سڕینەوە";
-        delBtn.onclick = () => {
-          openConfirm(
-            "سڕینەوەی کۆد",
-            `دڵنیایت لە سڕینەوەی کۆدی ${codeStr}؟`,
-            async () => {
-              try {
-                await deleteDoc(doc(db, "activationCodes", c.id));
-                showToast("کۆدەکە سڕایەوە");
-              } catch (err) {
-                showToast(translateFirebaseError(err), true);
-              }
-            }
-          );
+      });
+      el.querySelectorAll("[data-toggle-revoke]").forEach((b) => {
+        b.onclick = async () => {
+          const item = allCodes.find((x) => x.id === b.dataset.toggleRevoke);
+          if (!item) return;
+          await updateDoc(doc(db, "activationCodes", item.id), { revoked: !item.revoked });
         };
-        actions.appendChild(delBtn);
-        row.appendChild(actions);
-
-        list.appendChild(row);
+      });
+      el.querySelectorAll("[data-del-code]").forEach((b) => {
+        b.onclick = async () => {
+          if (confirm("دڵنیایت لە سڕینەوەی ئەم کۆدە؟")) {
+            await deleteDoc(doc(db, "activationCodes", b.dataset.delCode));
+          }
+        };
       });
     }
 
-    document.getElementById("subs-search-input").addEventListener("input", renderSubscriptionsList);
+    function renderSubs() {
+      const activeCount = allSubs.filter((s) => s.status === "active").length;
+      document.getElementById("stat-active-subs").textContent = String(activeCount);
+      const el = document.getElementById("subs-list");
+      el.innerHTML = "";
+      if (allSubs.length === 0) {
+        el.innerHTML = `<div class="col-span-full py-6 text-center text-xs font-bold text-calm-muted">هیچ بەشداربوویەک تۆمار نەکراوە.</div>`;
+        return;
+      }
+      allSubs.forEach((s) => {
+        const isSusp = s.status === "suspended";
+        const card = document.createElement("div");
+        card.className = "rounded-2xl border border-[#EAE7F2] bg-[#FAF9FC] p-3.5 space-y-2";
+        const expMs = s.activatedAt?.toMillis ? s.activatedAt.toMillis() + (Number(s.durationDays) || 365) * 86400000 : 0;
+        const expStr = expMs ? new Date(expMs).toLocaleDateString("en-GB") : "—";
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span dir="ltr" class="text-xs font-black text-calm-ink truncate">${esc(s.email || s.id)}</span>
+            <span class="px-2 py-0.5 rounded-lg text-[10px] font-black ${isSusp ? "bg-rose-100 text-rose-800" : "bg-emerald-100 text-emerald-800"}">${isSusp ? "ڕاگیراوە" : "چالاک"}</span>
+          </div>
+          <div class="flex items-center justify-between text-[11px] font-bold text-calm-muted">
+            <span dir="ltr" class="font-mono">${esc(s.code || "—")}</span>
+            <span dir="ltr">${esc(expStr)}</span>
+          </div>
+          <button type="button" data-toggle-sub="${esc(s.id)}" class="smart-btn w-full py-1.5 rounded-xl text-xs font-extrabold ${isSusp ? "bg-emerald-50 text-emerald-800" : "bg-rose-50 text-rose-700"}">
+            ${isSusp ? "چالاککردنەوە" : "ڕاگرتنی هەژمار"}
+          </button>
+        `;
+        el.appendChild(card);
+      });
+      el.querySelectorAll("[data-toggle-sub]").forEach((b) => {
+        b.onclick = async () => {
+          const item = allSubs.find((x) => x.id === b.dataset.toggleSub);
+          if (!item) return;
+          await updateDoc(doc(db, "subscriptions", item.id), {
+            status: item.status === "suspended" ? "active" : "suspended"
+          });
+        };
+      });
+    }
 
-    function renderSubscriptionsList() {
-      const list = document.getElementById("admin-subs-list");
-      const q = (document.getElementById("subs-search-input").value || "").trim().toLowerCase();
+    document.getElementById("codes-filter-select").addEventListener("change", renderCodes);
+    document.getElementById("codes-search-input").addEventListener("input", renderCodes);
 
-      const filtered = allSubscriptions.filter((sub) => {
-        if (!q) return true;
-        const hay = `${sub.email || ""} ${sub.code || ""} ${sub.uid || ""}`.toLowerCase();
-        return hay.includes(q);
+    // Sections & Posts
+    document.getElementById("section-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("section-name-input").value.trim();
+      const color = document.getElementById("section-color-select").value;
+      if (!name) return;
+      await addDoc(collection(db, "sections"), { name, color, createdAt: serverTimestamp() });
+      document.getElementById("section-name-input").value = "";
+      showToast("بەش زیاد کرا ✓");
+    });
+
+    function compressImage(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 1000;
+            const scale = Math.min(1, maxW / img.width);
+            const c = document.createElement("canvas");
+            c.width = Math.round(img.width * scale);
+            c.height = Math.round(img.height * scale);
+            c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+            resolve(c.toDataURL("image/jpeg", 0.78));
+          };
+          img.onerror = () => resolve("");
+          img.src = reader.result;
+        };
+        reader.onerror = () => resolve("");
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById("post-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("post-publish-btn");
+      btn.disabled = true;
+      try {
+        const title = document.getElementById("post-title-input").value.trim();
+        const sectionId = document.getElementById("post-section-select").value;
+        const content = document.getElementById("post-content-input").value.trim();
+        const linkUrl = document.getElementById("post-link-url").value.trim();
+        const linkLabel = document.getElementById("post-link-label").value.trim();
+        const isPinned = document.getElementById("post-pinned-check").checked;
+        const file = document.getElementById("post-image-file").files[0];
+        const images = file ? [await compressImage(file)].filter(Boolean) : [];
+
+        await addDoc(collection(db, "posts"), {
+          title, sectionId, content, linkUrl, linkLabel, isPinned, images,
+          status: "published",
+          createdAt: serverTimestamp()
+        });
+        document.getElementById("post-form").reset();
+        showToast("پۆست بڵاوکرایەوە ✓");
+      } catch (err) {
+        showToast("هەڵە: " + err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    function renderSections() {
+      const list = document.getElementById("admin-sections-list");
+      const sel = document.getElementById("post-section-select");
+      const prev = sel.value;
+      sel.innerHTML = `<option value="">بێ بەش</option>` + allSections.map((s) => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join("");
+      sel.value = prev;
+      list.innerHTML = allSections.map((s) => `
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-calm-tealSoft text-calm-tealDark text-xs font-black">
+          <span>${esc(s.name)}</span>
+          <button type="button" data-del-sec="${esc(s.id)}" class="text-rose-600 hover:underline">✕</button>
+        </span>
+      `).join("");
+      list.querySelectorAll("[data-del-sec]").forEach((b) => {
+        b.onclick = () => deleteDoc(doc(db, "sections", b.dataset.delSec));
+      });
+    }
+
+    function renderPosts() {
+      const el = document.getElementById("admin-posts-list");
+      if (allPosts.length === 0) {
+        el.innerHTML = `<div class="py-10 text-center text-xs font-bold text-calm-muted">هیچ پۆستێک نییە.</div>`;
+        return;
+      }
+      el.innerHTML = allPosts.map((p) => `
+        <div class="rounded-2xl border border-[#EAE7F2] bg-[#FAF9FC] p-4 space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="font-black text-base text-calm-ink">${p.isPinned ? "★ " : ""}${esc(p.title)}</div>
+              <p class="text-xs sm:text-sm font-semibold text-slate-600 mt-1 whitespace-pre-line">${esc(p.content)}</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" data-pin-post="${esc(p.id)}" class="smart-btn px-2.5 py-1 rounded-lg bg-amber-50 text-amber-900 text-xs font-extrabold">${p.isPinned ? "لابردنی ★" : "★ جێگیر"}</button>
+              <button type="button" data-del-post="${esc(p.id)}" class="smart-btn px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 text-xs font-extrabold">سڕینەوە</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+      el.querySelectorAll("[data-pin-post]").forEach((b) => {
+        b.onclick = async () => {
+          const item = allPosts.find((x) => x.id === b.dataset.pinPost);
+          if (item) await updateDoc(doc(db, "posts", item.id), { isPinned: !item.isPinned });
+        };
+      });
+      el.querySelectorAll("[data-del-post]").forEach((b) => {
+        b.onclick = async () => {
+          if (confirm("پۆستەکە بسڕدرێتەوە؟")) await deleteDoc(doc(db, "posts", b.dataset.delPost));
+        };
+      });
+    }
+
+    // ==================== DEDICATED FEEDBACK RENDERER ====================
+    const SECTION_LABELS = {
+      general: "گشتی",
+      home: "پەڕەی سەرەکی",
+      roster: "لیستی قوتابییان",
+      wheel: "چەرخی هەڵبژاردن",
+      points: "خاڵی قوتابییان",
+      groups: "گرووپەکان",
+      timer: "کاتژمێری چالاکی",
+      noise: "پێوەری دەنگەدەنگ",
+      arena: "مەیدانی پێشبڕکێ",
+      star: "ئەستێرەی وانە"
+    };
+
+    function renderFeedback() {
+      const statusFilter = document.getElementById("fb-filter-status").value;
+      const typeFilter = document.getElementById("fb-filter-type").value;
+
+      const newCnt = allFeedback.filter((f) => (f.status || "new") === "new").length;
+      const bugCnt = allFeedback.filter((f) => f.type === "bug").length;
+      const resCnt = allFeedback.filter((f) => f.status === "resolved").length;
+
+      document.getElementById("fb-stat-total").textContent = String(allFeedback.length);
+      document.getElementById("fb-stat-new").textContent = String(newCnt);
+      document.getElementById("fb-stat-bugs").textContent = String(bugCnt);
+      document.getElementById("fb-stat-resolved").textContent = String(resCnt);
+
+      const tabBadge = document.getElementById("admin-feedback-new-badge");
+      tabBadge.textContent = String(newCnt);
+      tabBadge.classList.toggle("hidden", newCnt === 0);
+
+      const filtered = allFeedback.filter((f) => {
+        const st = f.status || "new";
+        if (statusFilter !== "all" && st !== statusFilter) return false;
+        if (typeFilter !== "all" && f.type !== typeFilter) return false;
+        return true;
       });
 
-      document.getElementById("subs-list-badge").textContent = `${filtered.length} هەژمار`;
-      list.innerHTML = "";
-
+      const el = document.getElementById("admin-feedback-list");
+      el.innerHTML = "";
       if (filtered.length === 0) {
-        list.innerHTML = `<div class="py-8 text-center text-calm-muted font-bold text-xs sm:text-sm">هیچ بەشداربوویەک تۆمار نەکراوە.</div>`;
+        el.innerHTML = `<div class="py-12 text-center text-sm font-bold text-calm-muted">هیچ پەیامێکی فیدباک لەم فلتەرەدا نییە.</div>`;
         return;
       }
 
-      filtered.forEach((sub) => {
-        const expMs = getSubExpiryMs(sub);
-        const isSuspended = sub.status === "suspended";
-        const isExpired = !isSuspended && expMs <= Date.now();
-        const remainingDays = expMs ? Math.max(0, Math.ceil((expMs - Date.now()) / (24 * 60 * 60 * 1000))) : 0;
-        const expStr = expMs ? new Date(expMs).toLocaleDateString("en-GB") : "—";
+      filtered.forEach((f) => {
+        const st = f.status || "new";
+        const typeBadge = f.type === "bug"
+          ? `<span class="px-2.5 py-0.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs font-black">ناڕێکی / کێشە</span>`
+          : f.type === "suggestion"
+            ? `<span class="px-2.5 py-0.5 rounded-lg bg-calm-tealSoft text-calm-tealDark text-xs font-black">پێشنیار</span>`
+            : `<span class="px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-black">گشتی</span>`;
 
-        const card = document.createElement("div");
-        card.className = "rounded-2xl border border-slate-200/90 bg-slate-50/75 p-3.5 space-y-2";
+        const statusBadge = st === "resolved"
+          ? `<span class="px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-black">چارەسەرکراو ✓</span>`
+          : st === "read"
+            ? `<span class="px-2.5 py-0.5 rounded-lg bg-sky-100 text-sky-800 text-xs font-black">خوێندراوەتەوە</span>`
+            : `<span class="px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-900 text-xs font-black">نوێ</span>`;
 
-        const head = document.createElement("div");
-        head.className = "flex items-center justify-between gap-2";
+        const dateStr = f.createdAt?.toDate
+          ? f.createdAt.toDate().toLocaleString("ar-IQ", { dateStyle: "medium", timeStyle: "short" })
+          : "";
 
-        const emailEl = document.createElement("div");
-        emailEl.dir = "ltr";
-        emailEl.className = "text-xs sm:text-sm font-black text-calm-ink truncate";
-        emailEl.textContent = sub.email || sub.id;
+        const secLabel = SECTION_LABELS[f.section] || f.section || "گشتی";
 
-        const badge = document.createElement("span");
-        if (isSuspended) {
-          badge.className = "px-2 py-0.5 rounded-lg bg-rose-100 text-rose-800 text-[11px] font-black shrink-0";
-          badge.textContent = "ڕاگیراو";
-        } else if (isExpired) {
-          badge.className = "px-2 py-0.5 rounded-lg bg-slate-200 text-slate-700 text-[11px] font-black shrink-0";
-          badge.textContent = "بەسەرچوو";
-        } else {
-          badge.className = "px-2 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 text-[11px] font-black shrink-0";
-          badge.textContent = `چالاک (${remainingDays} ڕۆژ)`;
-        }
+        const card = document.createElement("article");
+        card.className = st === "new"
+          ? "rounded-2xl border-2 border-calm-teal/35 bg-white p-4 sm:p-5 space-y-3 shadow-xs"
+          : "rounded-2xl border border-[#EAE7F2] bg-[#FAF9FC] p-4 sm:p-5 space-y-3";
 
-        head.appendChild(emailEl);
-        head.appendChild(badge);
-        card.appendChild(head);
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${typeBadge}
+              ${statusBadge}
+              <span class="px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">بەش: ${esc(secLabel)}</span>
+              ${f.lang ? `<span dir="ltr" class="px-2 py-0.5 rounded-lg bg-slate-100 text-slate-500 text-[11px] font-black uppercase">${esc(f.lang)}</span>` : ""}
+            </div>
+            <span dir="ltr" class="text-xs font-bold text-calm-muted">${esc(dateStr)}</span>
+          </div>
 
-        const info = document.createElement("div");
-        info.className = "text-[11px] font-bold text-slate-600 flex flex-wrap items-center justify-between gap-2";
-        info.innerHTML = `<span>کۆد: <code dir="ltr" class="font-mono font-black text-calm-tealDark">${sub.code || "—"}</code></span><span>بەسەرچوون: <span dir="ltr">${expStr}</span></span>`;
-        card.appendChild(info);
+          <p class="text-sm sm:text-base font-bold text-calm-ink leading-relaxed whitespace-pre-line break-words">${esc(f.message)}</p>
 
-        const btns = document.createElement("div");
-        btns.className = "flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-200/70";
-
-        const renewBtn = document.createElement("button");
-        renewBtn.type = "button";
-        renewBtn.className = "smart-btn px-2.5 py-1 rounded-lg bg-calm-tealSoft hover:bg-calm-teal/20 text-calm-tealDark font-extrabold text-[11px]";
-        renewBtn.textContent = "نوێکردنەوە (+١ ساڵ)";
-        renewBtn.onclick = async () => {
-          try {
-            await updateDoc(doc(db, "subscriptions", sub.id), {
-              status: "active",
-              durationDays: ANNUAL_DAYS,
-              activatedAt: serverTimestamp()
-            });
-            showToast("بەشداریکردن بۆ یەک ساڵی نوێ نوێکرایەوە ✓");
-          } catch (err) {
-            showToast(translateFirebaseError(err), true);
-          }
-        };
-
-        const toggleBtn = document.createElement("button");
-        toggleBtn.type = "button";
-        toggleBtn.className = isSuspended
-          ? "smart-btn px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-extrabold text-[11px]"
-          : "smart-btn px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 font-extrabold text-[11px]";
-        toggleBtn.textContent = isSuspended ? "چالاککردنەوە" : "ڕاگرتن";
-        toggleBtn.onclick = async () => {
-          try {
-            const nextStatus = isSuspended ? "active" : "suspended";
-            await updateDoc(doc(db, "subscriptions", sub.id), { status: nextStatus });
-            showToast(nextStatus === "active" ? "هەژمارەکە چالاک کرایەوە" : "هەژمارەکە ڕاگیرا");
-          } catch (err) {
-            showToast(translateFirebaseError(err), true);
-          }
-        };
-
-        const delBtn = document.createElement("button");
-        delBtn.type = "button";
-        delBtn.className = "smart-btn px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-extrabold text-[11px] mr-auto";
-        delBtn.textContent = "سڕینەوە";
-        delBtn.onclick = () => {
-          openConfirm(
-            "سڕینەوەی بەشداریکردن",
-            `دڵنیایت لە سڕینەوەی بەشداریکردنی ${sub.email || sub.id}؟ (بەکارهێنەر داوای کۆدی نوێی لێ دەکرێت).`,
-            async () => {
-              try {
-                await deleteDoc(doc(db, "subscriptions", sub.id));
-                showToast("بەشداریکردنەکە سڕایەوە");
-              } catch (err) {
-                showToast(translateFirebaseError(err), true);
-              }
-            }
-          );
-        };
-
-        btns.appendChild(renewBtn);
-        btns.appendChild(toggleBtn);
-        btns.appendChild(delBtn);
-        card.appendChild(btns);
-
-        list.appendChild(card);
+          <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs font-bold text-calm-muted flex flex-wrap items-center gap-2">
+              <strong class="text-calm-ink">${esc(f.teacherName || "مامۆستا")}</strong>
+              ${f.school ? `<span>• ${esc(f.school)}</span>` : ""}
+              <span dir="ltr" class="text-calm-teal">(${esc(f.email || "—")})</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${st !== "read" ? `<button type="button" data-fb-status="${esc(f.id)}" data-val="read" class="smart-btn px-3 py-1 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs font-extrabold">خوێندراوەتەوە</button>` : ""}
+              ${st !== "resolved" ? `<button type="button" data-fb-status="${esc(f.id)}" data-val="resolved" class="smart-btn px-3 py-1 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-extrabold">چارەسەرکرا ✓</button>` : ""}
+              <button type="button" data-del-fb="${esc(f.id)}" class="smart-btn px-3 py-1 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-extrabold">سڕینەوە</button>
+            </div>
+          </div>
+        `;
+        el.appendChild(card);
       });
+
+      el.querySelectorAll("[data-fb-status]").forEach((b) => {
+        b.onclick = async () => {
+          await updateDoc(doc(db, "feedback", b.dataset.fbStatus), { status: b.dataset.val });
+          showToast("دۆخی فیدباک نوێ کرایەوە ✓");
+        };
+      });
+      el.querySelectorAll("[data-del-fb]").forEach((b) => {
+        b.onclick = async () => {
+          if (confirm("دڵنیایت لە سڕینەوەی ئەم فیدباکە؟")) {
+            await deleteDoc(doc(db, "feedback", b.dataset.delFb));
+            showToast("فیدباک سڕایەوە");
+          }
+        };
+      });
+    }
+
+    document.getElementById("fb-filter-status").addEventListener("change", renderFeedback);
+    document.getElementById("fb-filter-type").addEventListener("change", renderFeedback);
+
+    function startAdminListeners() {
+      unsubs.push(
+        onSnapshot(collection(db, "activationCodes"), (snap) => {
+          allCodes = snap.docs.map((d) => ({ id: d.id, ...d.data() }))
+            .sort((a, b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
+          renderCodes();
+        })
+      );
+      unsubs.push(
+        onSnapshot(collection(db, "subscriptions"), (snap) => {
+          allSubs = snap.docs.map((d) => ({ id: d.id, ...d.data() }))
+            .sort((a, b) => (b.activatedAt?.toMillis?.() || 0) - (a.activatedAt?.toMillis?.() || 0));
+          renderSubs();
+        })
+      );
+      unsubs.push(
+        onSnapshot(collection(db, "sections"), (snap) => {
+          allSections = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          renderSections();
+        })
+      );
+      unsubs.push(
+        onSnapshot(collection(db, "posts"), (snap) => {
+          allPosts = snap.docs.map((d) => ({ id: d.id, ...d.data() }))
+            .sort((a, b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
+          renderPosts();
+        })
+      );
+      unsubs.push(
+        onSnapshot(collection(db, "feedback"), (snap) => {
+          allFeedback = snap.docs.map((d) => ({ id: d.id, ...d.data() }))
+            .sort((a, b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
+          renderFeedback();
+        }, (err) => {
+          document.getElementById("admin-feedback-list").innerHTML =
+            `<div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold">هەڵە لە خوێندنەوەی فیدباک: ${esc(err.message)}</div>`;
+        })
+      );
     }
   </script>
 </body>

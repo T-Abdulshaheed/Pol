@@ -232,6 +232,7 @@
       #confirm-modal,
       #class-modal,
       #pwa-modal,
+      #post-lightbox-modal,
       #toast-container,
       #cert-confetti-canvas,
       #cert-fullscreen-actions {
@@ -799,26 +800,38 @@
       <!-- ==================== 8. DAILY POSTS & ANNOUNCEMENTS PANEL (FIREBASE) ==================== -->
       <section id="panel-posts" class="tab-panel">
         <div class="calm-card rounded-3xl p-5 h-full min-h-0 flex flex-col">
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-slate-100 shrink-0">
+          <!-- Header & Quick Controls -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-slate-100 shrink-0">
             <div>
-              <div class="flex items-center gap-2.5">
+              <div class="flex items-center gap-2.5 flex-wrap">
                 <h2 class="text-xl sm:text-2xl font-black text-calm-ink">پۆست و ئاگادارییە ڕۆژانەکان</h2>
                 <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-extrabold">
                   <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                   ڕاستەوخۆ
                 </span>
               </div>
-              <p class="text-xs sm:text-sm text-calm-muted font-semibold mt-0.5">هەموو بابەت و ئاگادارییە نوێیەکان ڕاستەوخۆ لێرەدا بڵاو دەبنەوە.</p>
+              <p class="text-xs sm:text-sm text-calm-muted font-semibold mt-0.5">هەموو بابەت، وێنە، و ئاگادارییە نوێیەکان بەپێی بەشەکان لێرەدا دەبینیت.</p>
             </div>
-            <div class="flex items-center gap-2">
-              <span id="posts-total-count" class="px-3.5 py-1.5 rounded-xl bg-calm-tealSoft text-calm-tealDark font-black text-xs sm:text-sm">0 پۆست</span>
-              <a href="./admin.html" class="smart-btn px-4 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs sm:text-sm">
+
+            <div class="flex flex-wrap items-center gap-2">
+              <input id="posts-search-input" type="search" placeholder="گەڕان لە پۆستەکان..."
+                class="w-44 sm:w-56 rounded-xl border border-slate-200 focus:border-calm-teal outline-none px-3.5 py-1.5 text-xs sm:text-sm font-bold bg-slate-50/90" />
+              <span id="posts-total-count" class="px-3 py-1.5 rounded-xl bg-calm-tealSoft text-calm-tealDark font-black text-xs sm:text-sm">0 پۆست</span>
+              <a href="./admin.html" class="smart-btn px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs sm:text-sm">
                 پانێڵی بەڕێوەبردن
               </a>
             </div>
           </div>
 
-          <div id="live-posts-list" class="flex-1 min-h-0 overflow-y-auto pt-4 space-y-3.5 pr-0.5">
+          <!-- Dynamic Section Filter Pills -->
+          <div id="posts-sections-bar" class="flex items-center gap-2 overflow-x-auto py-3 border-b border-slate-100/80 shrink-0">
+            <button type="button" data-section="all" class="smart-btn shrink-0 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-calm-teal text-white shadow-xs">
+              هەمووی
+            </button>
+          </div>
+
+          <!-- Live Posts Grid/Feed -->
+          <div id="live-posts-list" class="flex-1 min-h-0 overflow-y-auto pt-4 space-y-4 pr-0.5">
             <div class="py-12 text-center text-calm-muted font-bold">خەریکی بارکردنی پۆستەکانە...</div>
           </div>
         </div>
@@ -2736,14 +2749,20 @@
     };
   </script>
 
-  <!-- ==================== 14. FIREBASE DAILY POSTS LIVE FEED ==================== -->
+  <!-- ==================== POST IMAGE LIGHTBOX MODAL ==================== -->
+  <div id="post-lightbox-modal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
+    <button type="button" id="post-lightbox-close" class="smart-btn fixed top-5 left-5 px-4 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-black text-sm shadow-lg">
+      ✕ داخستن
+    </button>
+    <img id="post-lightbox-img" alt="گەورەکردنی وێنە" class="max-w-full max-h-[88vh] rounded-2xl shadow-2xl border border-white/20 object-contain animate-pop" />
+  </div>
+
+  <!-- ==================== 14. FIREBASE DAILY POSTS & SECTIONS LIVE FEED ==================== -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
     import {
       getFirestore,
       collection,
-      query,
-      orderBy,
       onSnapshot
     } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
@@ -2757,68 +2776,304 @@
       measurementId: "G-HWEW46MJMK"
     };
 
+    const SECTION_COLORS = {
+      teal: { bg: "#E4F1F2", text: "#13464A", dot: "#1B5E63" },
+      emerald: { bg: "#ECFDF5", text: "#065F46", dot: "#10B981" },
+      amber: { bg: "#FFFBEB", text: "#92400E", dot: "#D97706" },
+      sienna: { bg: "#FEF2F2", text: "#7E2E22", dot: "#991B1B" },
+      sky: { bg: "#F0F9FF", text: "#075985", dot: "#0284C7" },
+      purple: { bg: "#FAF5FF", text: "#6B21A8", dot: "#9333EA" },
+      slate: { bg: "#F1F5F9", text: "#334155", dot: "#64748B" }
+    };
+
     const firebaseApp = initializeApp(firebaseConfig);
     const db = getFirestore(firebaseApp);
 
     const listEl = document.getElementById("live-posts-list");
     const countEl = document.getElementById("posts-total-count");
     const navBadgeEl = document.getElementById("nav-posts-badge");
+    const sectionsBarEl = document.getElementById("posts-sections-bar");
+    const searchInputEl = document.getElementById("posts-search-input");
+    const lightboxModal = document.getElementById("post-lightbox-modal");
+    const lightboxImg = document.getElementById("post-lightbox-img");
+    const lightboxClose = document.getElementById("post-lightbox-close");
+
+    let livePosts = [];
+    let liveSections = [];
+    let activeSectionId = "all";
+
+    function openLightbox(src) {
+      if (!lightboxModal || !lightboxImg) return;
+      lightboxImg.src = src;
+      lightboxModal.classList.remove("hidden");
+    }
+
+    function closeLightbox() {
+      if (!lightboxModal) return;
+      lightboxModal.classList.add("hidden");
+      if (lightboxImg) lightboxImg.src = "";
+    }
+
+    if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
+    if (lightboxModal) {
+      lightboxModal.addEventListener("click", (e) => {
+        if (e.target === lightboxModal) closeLightbox();
+      });
+    }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && lightboxModal && !lightboxModal.classList.contains("hidden")) {
+        closeLightbox();
+      }
+    });
+
+    function extractYoutubeId(url) {
+      try {
+        const parsed = new URL(url);
+        const host = parsed.hostname.replace(/^www\./, "");
+        if (host === "youtu.be") {
+          return parsed.pathname.slice(1).split("/")[0] || null;
+        }
+        if (host === "youtube.com" || host === "m.youtube.com") {
+          if (parsed.pathname === "/watch") return parsed.searchParams.get("v");
+          if (parsed.pathname.startsWith("/shorts/")) return parsed.pathname.split("/")[2] || null;
+          if (parsed.pathname.startsWith("/embed/")) return parsed.pathname.split("/")[2] || null;
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    function getPostMs(post) {
+      if (post.createdAt && typeof post.createdAt.toMillis === "function") {
+        return post.createdAt.toMillis();
+      }
+      return 0;
+    }
+
+    function renderSectionPills() {
+      if (!sectionsBarEl) return;
+      sectionsBarEl.innerHTML = "";
+
+      const publishedPosts = livePosts.filter((p) => p.status !== "draft");
+
+      const makeBtn = (id, label, count, colorSpec = null) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const isActive = activeSectionId === id;
+        btn.className = isActive
+          ? "smart-btn shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-black bg-calm-teal text-white shadow-sm"
+          : "smart-btn shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 hover:bg-slate-200 text-slate-700";
+
+        if (!isActive && colorSpec) {
+          const dot = document.createElement("span");
+          dot.className = "w-2.5 h-2.5 rounded-full shrink-0";
+          dot.style.backgroundColor = colorSpec.dot;
+          btn.appendChild(dot);
+        }
+
+        const txt = document.createElement("span");
+        txt.textContent = label;
+        btn.appendChild(txt);
+
+        const cnt = document.createElement("span");
+        cnt.className = isActive ? "opacity-85 text-xs" : "text-slate-500 text-xs";
+        cnt.textContent = `(${count})`;
+        btn.appendChild(cnt);
+
+        btn.addEventListener("click", () => {
+          activeSectionId = id;
+          renderSectionPills();
+          renderPostsFeed();
+        });
+        return btn;
+      };
+
+      sectionsBarEl.appendChild(makeBtn("all", "هەمووی", publishedPosts.length));
+
+      liveSections.forEach((sec) => {
+        const count = publishedPosts.filter((p) => p.sectionId === sec.id).length;
+        const spec = SECTION_COLORS[sec.color] || SECTION_COLORS.teal;
+        sectionsBarEl.appendChild(makeBtn(sec.id, sec.name, count, spec));
+      });
+    }
+
+    function renderPostsFeed() {
+      if (!listEl) return;
+      const publishedPosts = livePosts.filter((p) => p.status !== "draft");
+      const queryText = (searchInputEl?.value || "").trim().toLowerCase();
+
+      if (countEl) countEl.textContent = `${publishedPosts.length} پۆست`;
+      if (navBadgeEl) {
+        navBadgeEl.textContent = String(publishedPosts.length);
+        navBadgeEl.classList.toggle("hidden", publishedPosts.length === 0);
+      }
+
+      const filtered = publishedPosts.filter((post) => {
+        if (activeSectionId !== "all" && post.sectionId !== activeSectionId) return false;
+        if (queryText) {
+          const hay = `${post.title || ""} ${post.content || ""}`.toLowerCase();
+          if (!hay.includes(queryText)) return false;
+        }
+        return true;
+      });
+
+      listEl.innerHTML = "";
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="py-12 text-center text-calm-muted font-bold">
+            ${publishedPosts.length === 0 ? "هێشتا هیچ پۆستێک بڵاونەکراوەتەوە." : "هیچ پۆستێک لەم بەشەدا نەدۆزرایەوە."}
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach((post) => {
+        const sec = post.sectionId ? liveSections.find((s) => s.id === post.sectionId) : null;
+        const secColor = sec ? (SECTION_COLORS[sec.color] || SECTION_COLORS.teal) : null;
+        const imgs = Array.isArray(post.images) && post.images.length ? post.images : (post.image ? [post.image] : []);
+
+        const card = document.createElement("article");
+        card.className = post.isPinned
+          ? "rounded-2xl border-2 border-amber-300 bg-gradient-to-b from-amber-50/45 to-white p-4 sm:p-5 transition shadow-xs"
+          : "rounded-2xl border border-slate-200/90 bg-slate-50/75 hover:bg-white p-4 sm:p-5 transition shadow-xs";
+
+        // Header Row (Badges + Title + Date)
+        const topMeta = document.createElement("div");
+        topMeta.className = "flex flex-wrap items-center justify-between gap-2 mb-2";
+
+        const badgeGroup = document.createElement("div");
+        badgeGroup.className = "flex flex-wrap items-center gap-1.5";
+
+        if (post.isPinned) {
+          const pinBadge = document.createElement("span");
+          pinBadge.className = "px-2.5 py-0.5 rounded-lg bg-amber-400 text-stone-950 text-xs font-black";
+          pinBadge.textContent = "★ جێگیرکراو";
+          badgeGroup.appendChild(pinBadge);
+        }
+
+        if (sec) {
+          const secBadge = document.createElement("span");
+          secBadge.className = "px-2.5 py-0.5 rounded-lg text-xs font-black";
+          secBadge.style.backgroundColor = secColor.bg;
+          secBadge.style.color = secColor.text;
+          secBadge.textContent = sec.name;
+          badgeGroup.appendChild(secBadge);
+        }
+
+        topMeta.appendChild(badgeGroup);
+
+        if (post.createdAt && typeof post.createdAt.toDate === "function") {
+          const dateEl = document.createElement("span");
+          dateEl.dir = "ltr";
+          dateEl.className = "text-xs font-extrabold px-2.5 py-1 rounded-xl bg-calm-tealSoft text-calm-tealDark shrink-0";
+          dateEl.textContent = post.createdAt.toDate().toLocaleString("ar-IQ", {
+            dateStyle: "medium",
+            timeStyle: "short"
+          });
+          topMeta.appendChild(dateEl);
+        }
+
+        const titleEl = document.createElement("h3");
+        titleEl.className = "text-lg sm:text-xl font-black text-calm-ink pb-2 mb-2 border-b border-slate-200/70";
+        titleEl.textContent = post.title || "بێ ناونیشان";
+
+        const bodyEl = document.createElement("p");
+        bodyEl.className = "text-sm sm:text-base font-semibold text-slate-700 leading-relaxed whitespace-pre-line";
+        bodyEl.textContent = post.content || "";
+
+        if (badgeGroup.childNodes.length > 0 || topMeta.childNodes.length > 1) {
+          card.appendChild(topMeta);
+        }
+        card.appendChild(titleEl);
+        card.appendChild(bodyEl);
+
+        // Compressed Images Gallery
+        if (imgs.length > 0) {
+          const gallery = document.createElement("div");
+          gallery.className = imgs.length === 1
+            ? "mt-3.5"
+            : imgs.length === 2
+              ? "mt-3.5 grid grid-cols-1 sm:grid-cols-2 gap-2.5"
+              : "mt-3.5 grid grid-cols-1 sm:grid-cols-3 gap-2.5";
+
+          imgs.forEach((src) => {
+            const imgEl = document.createElement("img");
+            imgEl.src = src;
+            imgEl.alt = post.title || "وێنەی پۆست";
+            imgEl.loading = "lazy";
+            imgEl.className = imgs.length === 1
+              ? "w-full max-h-96 object-contain rounded-2xl border border-slate-200 bg-white cursor-zoom-in"
+              : "w-full h-52 object-cover rounded-2xl border border-slate-200 bg-white cursor-zoom-in hover:opacity-95 transition";
+            imgEl.addEventListener("click", () => openLightbox(src));
+            gallery.appendChild(imgEl);
+          });
+          card.appendChild(gallery);
+        }
+
+        // External Attachment / YouTube Video
+        if (post.linkUrl && /^https?:\/\//i.test(post.linkUrl)) {
+          const ytId = extractYoutubeId(post.linkUrl);
+          if (ytId) {
+            const videoWrap = document.createElement("div");
+            videoWrap.className = "mt-3.5 rounded-2xl overflow-hidden border border-slate-200 bg-black aspect-video max-w-2xl";
+            const iframe = document.createElement("iframe");
+            iframe.src = `https://www.youtube.com/embed/${encodeURIComponent(ytId)}`;
+            iframe.title = post.title || "ڤیدیۆی یوتیوب";
+            iframe.className = "w-full h-full";
+            iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+            iframe.allowFullscreen = true;
+            videoWrap.appendChild(iframe);
+            card.appendChild(videoWrap);
+          }
+
+          const linkBtn = document.createElement("a");
+          linkBtn.href = post.linkUrl;
+          linkBtn.target = "_blank";
+          linkBtn.rel = "noopener noreferrer";
+          linkBtn.className = "smart-btn mt-3.5 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-calm-teal hover:bg-calm-tealDark text-white font-extrabold text-xs sm:text-sm shadow-xs";
+          linkBtn.textContent = post.linkLabel || (ytId ? "بینین لە YouTube" : "کردنەوەی بەستەری پاشکۆ");
+          card.appendChild(linkBtn);
+        }
+
+        listEl.appendChild(card);
+      });
+    }
+
+    if (searchInputEl) {
+      searchInputEl.addEventListener("input", renderPostsFeed);
+    }
 
     if (listEl) {
-      const q = query(collection(db, "posts"), orderBy("createdAt", "desc"));
       onSnapshot(
-        q,
-        (snapshot) => {
-          const total = snapshot.size;
-          if (countEl) countEl.textContent = `${total} پۆست`;
-          if (navBadgeEl) {
-            navBadgeEl.textContent = String(total);
-            navBadgeEl.classList.toggle("hidden", total === 0);
+        collection(db, "sections"),
+        (snap) => {
+          liveSections = snap.docs
+            .map((d) => ({ id: d.id, ...d.data() }))
+            .sort((a, b) => {
+              const ta = a.createdAt?.toMillis ? a.createdAt.toMillis() : 0;
+              const tb = b.createdAt?.toMillis ? b.createdAt.toMillis() : 0;
+              return ta - tb;
+            });
+          if (activeSectionId !== "all" && !liveSections.some((s) => s.id === activeSectionId)) {
+            activeSectionId = "all";
           }
+          renderSectionPills();
+          renderPostsFeed();
+        },
+        () => {}
+      );
 
-          listEl.innerHTML = "";
-          if (snapshot.empty) {
-            listEl.innerHTML = `
-              <div class="py-12 text-center text-calm-muted font-bold">
-                هێشتا هیچ پۆستێک بڵاونەکراوەتەوە.
-              </div>
-            `;
-            return;
-          }
-
-          snapshot.forEach((docSnap) => {
-            const post = docSnap.data();
-
-            const card = document.createElement("article");
-            card.className = "rounded-2xl border border-slate-200/90 bg-slate-50/75 hover:bg-white p-4 sm:p-5 transition shadow-xs";
-
-            const header = document.createElement("div");
-            header.className = "flex flex-wrap items-center justify-between gap-2 pb-2 mb-2 border-b border-slate-200/70";
-
-            const titleEl = document.createElement("h3");
-            titleEl.className = "text-lg sm:text-xl font-black text-calm-ink";
-            titleEl.textContent = post.title || "بێ ناونیشان";
-            header.appendChild(titleEl);
-
-            if (post.createdAt && typeof post.createdAt.toDate === "function") {
-              const dateEl = document.createElement("span");
-              dateEl.dir = "ltr";
-              dateEl.className = "text-xs font-extrabold px-2.5 py-1 rounded-xl bg-calm-tealSoft text-calm-tealDark shrink-0";
-              dateEl.textContent = post.createdAt.toDate().toLocaleString("ar-IQ", {
-                dateStyle: "medium",
-                timeStyle: "short"
-              });
-              header.appendChild(dateEl);
-            }
-
-            const bodyEl = document.createElement("p");
-            bodyEl.className = "text-sm sm:text-base font-semibold text-slate-700 leading-relaxed whitespace-pre-line";
-            bodyEl.textContent = post.content || "";
-
-            card.appendChild(header);
-            card.appendChild(bodyEl);
-            listEl.appendChild(card);
-          });
+      onSnapshot(
+        collection(db, "posts"),
+        (snap) => {
+          livePosts = snap.docs
+            .map((d) => ({ id: d.id, ...d.data() }))
+            .sort((a, b) => {
+              const pinDiff = (b.isPinned ? 1 : 0) - (a.isPinned ? 1 : 0);
+              if (pinDiff !== 0) return pinDiff;
+              return getPostMs(b) - getPostMs(a);
+            });
+          renderSectionPills();
+          renderPostsFeed();
         },
         (error) => {
           listEl.innerHTML = `

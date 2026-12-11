@@ -55,6 +55,13 @@ function switchTab(tabName) {
     btn.classList.toggle('nav-tab-active', active);
   });
 
+  const directMobileTabs = new Set(['home', 'wheel', 'points', 'timer']);
+  document.querySelectorAll('.mobile-nav-item').forEach(btn => {
+    const mTab = btn.dataset.mobileTab;
+    const isActive = directMobileTabs.has(tabName) ? mTab === tabName : mTab === 'more';
+    btn.classList.toggle('mobile-nav-active', isActive);
+  });
+
   document.querySelectorAll('.tab-panel').forEach(panel => {
     panel.classList.toggle('active', panel.id === 'panel-' + tabName);
   });

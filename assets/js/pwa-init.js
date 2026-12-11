@@ -79,7 +79,7 @@ async function initPwaSupport() {
       start_url: isHttp ? window.location.href.split('#')[0] : './',
       scope: './',
       display: 'standalone',
-      orientation: 'landscape',
+      orientation: 'any',
       dir: 'rtl',
       lang: 'ckb',
       theme_color: '#59449F',

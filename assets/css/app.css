@@ -252,6 +252,7 @@ html[dir="ltr"] .cert-footer-date {
   #pwa-modal,
   #post-lightbox-modal,
   #auth-modal,
+  #mobile-bottom-nav,
   #nav-drawer-backdrop,
   #nav-drawer,
   #toast-container,
@@ -339,5 +340,84 @@ html[dir="ltr"] .cert-footer-date {
   body.printing-report * {
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
+  }
+}
+
+/* ==================== MOBILE UX, SAFE AREAS & BOTTOM NAV ==================== */
+#app-shell > header {
+  padding-top: max(0.625rem, env(safe-area-inset-top, 0px));
+  padding-left: max(0.75rem, env(safe-area-inset-left, 0px));
+  padding-right: max(0.75rem, env(safe-area-inset-right, 0px));
+}
+
+#nav-drawer {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+#mobile-bottom-nav {
+  padding-bottom: max(0.45rem, env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -6px 24px -10px rgba(31, 29, 43, 0.08);
+}
+
+.mobile-nav-item {
+  color: #6B697B;
+  border: 1px solid transparent;
+}
+
+.mobile-nav-item:hover:not(.mobile-nav-active) {
+  background: #F4F1FA;
+  color: #1F1D2B;
+}
+
+.mobile-nav-active {
+  background: #F0EBF8;
+  color: #59449F !important;
+  border-color: #E2D9F3;
+}
+
+.tab-panel {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+}
+
+@media (max-width: 767px) {
+  /* Lift toast notifications above mobile bottom nav + safe area */
+  #toast-container {
+    bottom: calc(4.85rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Prevent iOS Safari auto-zoom on input focus & ensure comfortable 44px touch targets */
+  #app-shell input[type="text"],
+  #app-shell input[type="email"],
+  #app-shell input[type="password"],
+  #app-shell input[type="search"],
+  #app-shell input[type="number"],
+  #app-shell textarea,
+  #app-shell select,
+  #auth-gate input,
+  #profile-modal input,
+  #class-modal input {
+    font-size: 16px;
+  }
+
+  #app-shell .smart-btn {
+    min-height: 44px;
+  }
+
+  /* Keep header controls compact and clean on phones */
+  #app-shell > header .smart-btn,
+  #app-shell > header select {
+    min-height: 40px;
+  }
+
+  /* Give Spin Wheel generous vertical room on portrait phone screens */
+  #wheel-stage {
+    min-height: 270px;
+  }
+
+  /* Compact workspace padding on small screens */
+  #main-workspace {
+    padding: 0.625rem 0.625rem 0.75rem;
   }
 }

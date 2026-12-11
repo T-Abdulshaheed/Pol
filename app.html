@@ -13,9 +13,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#59449F" />
   <meta name="description" content="پۆلەکەم بۆ تەختەی زیرەک بە زمانی کوردی - مامۆستا عبدالشهید" />
-  <link id="pwa-favicon" rel="icon" type="image/png" />
-  <link id="pwa-apple-icon" rel="apple-touch-icon" />
-  <link id="pwa-manifest-link" rel="manifest" />
+  <link id="pwa-favicon" rel="icon" type="image/png" href="./assets/icons/icon-192.png" />
+  <link id="pwa-apple-icon" rel="apple-touch-icon" href="./assets/icons/icon-192.png" />
+  <link id="pwa-manifest-link" rel="manifest" href="./manifest.webmanifest" />
 
   <!-- Kurdish-Friendly Fonts: Vazirmatn & Noto Sans Arabic -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -581,22 +581,22 @@
 
       <!-- ==================== 1. ROSTER & MULTI-CLASS PANEL ==================== -->
       <section id="panel-roster" class="tab-panel">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 h-full min-h-0">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:h-full lg:min-h-0 pb-3 lg:pb-0">
           <!-- Roster Editor Card -->
-          <div class="lg:col-span-7 calm-card rounded-3xl p-5 flex flex-col min-h-0">
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-slate-100">
+          <div class="lg:col-span-7 calm-card rounded-3xl p-4 sm:p-5 flex flex-col lg:min-h-0">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3.5 border-b border-slate-100">
               <div>
-                <h2 class="text-xl sm:text-2xl font-black text-calm-ink">لیستی قوتابییان و پۆلەکان</h2>
+                <h2 class="text-lg sm:text-2xl font-black text-calm-ink">لیستی قوتابییان و پۆلەکان</h2>
                 <p class="text-xs sm:text-sm text-calm-muted font-semibold mt-0.5">هەر ناوێک لە دێڕێکدا بلکێنە (Paste)؛ خاڵەکانی قوتابییانی پێشوو بە پارێزراوی دەمێننەوە.</p>
               </div>
-              <div class="flex items-center gap-1.5">
-                <button onclick="playUiClick('add'); openAddClassModal();" class="smart-btn bg-calm-teal hover:bg-calm-tealDark text-white font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl shadow-xs">
+              <div class="grid grid-cols-3 sm:flex items-center gap-1.5 shrink-0">
+                <button onclick="playUiClick('add'); openAddClassModal();" class="smart-btn bg-calm-teal hover:bg-calm-tealDark text-white font-bold text-xs sm:text-sm px-2.5 sm:px-3.5 py-2 rounded-xl shadow-xs">
                   + پۆلی نوێ
                 </button>
-                <button onclick="playUiClick('action'); openRenameClassModal();" class="smart-btn bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm px-3 py-2 rounded-xl">
+                <button onclick="playUiClick('action'); openRenameClassModal();" class="smart-btn bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm px-2.5 sm:px-3 py-2 rounded-xl">
                   گۆڕینی ناو
                 </button>
-                <button onclick="playUiClick('warn'); confirmDeleteCurrentClass();" class="smart-btn bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs sm:text-sm px-3 py-2 rounded-xl">
+                <button onclick="playUiClick('warn'); confirmDeleteCurrentClass();" class="smart-btn bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs sm:text-sm px-2.5 sm:px-3 py-2 rounded-xl">
                   سڕینەوە
                 </button>
               </div>
@@ -606,27 +606,27 @@
             <div id="roster-class-pills" class="flex items-center gap-2 overflow-x-auto py-3 shrink-0"></div>
 
             <!-- Paste Names Textarea -->
-            <div class="flex-1 min-h-[160px] flex flex-col">
-              <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-calm-muted mb-1.5">
+            <div class="flex-1 min-h-[210px] lg:min-h-[160px] flex flex-col">
+              <div class="flex flex-wrap items-center justify-between gap-1 text-xs sm:text-sm font-bold text-calm-muted mb-1.5">
                 <span>ناوەکانی پۆلی چالاک (<span id="roster-line-count" class="text-calm-teal font-black">0</span> ناو)</span>
                 <button onclick="playUiClick('action'); loadSampleNames();" class="text-calm-teal hover:underline font-extrabold">
                   پڕکردنەوەی نموونەی ئامادە
                 </button>
               </div>
-              <textarea id="roster-textarea" dir="rtl" placeholder="ئارام کەریم&#10;سارا محەمەد&#10;دانا عەلی&#10;لانا ئەحمەد&#10;..." class="flex-1 w-full rounded-2xl border-2 border-slate-200/90 focus:border-calm-teal focus:ring-4 focus:ring-calm-teal/10 outline-none p-4 text-lg sm:text-xl font-bold leading-relaxed resize-none bg-slate-50/70 text-calm-ink"></textarea>
+              <textarea id="roster-textarea" dir="rtl" placeholder="ئارام کەریم&#10;سارا محەمەد&#10;دانا عەلی&#10;لانا ئەحمەد&#10;..." class="flex-1 min-h-[180px] lg:min-h-0 w-full rounded-2xl border-2 border-slate-200/90 focus:border-calm-teal focus:ring-4 focus:ring-calm-teal/10 outline-none p-3.5 sm:p-4 text-base sm:text-xl font-bold leading-relaxed resize-none bg-slate-50/70 text-calm-ink"></textarea>
             </div>
 
             <!-- Save Actions -->
-            <div class="pt-3.5 flex flex-wrap items-center justify-between gap-2 shrink-0">
+            <div class="pt-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shrink-0">
               <span id="roster-sync-hint" class="text-xs sm:text-sm font-bold text-emerald-700 flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
                 <span id="roster-sync-hint-text">داتاکان خۆکارانە لە وێبگەڕ پاشەکەوت دەکرێن</span>
               </span>
-              <div class="flex items-center gap-2">
+              <div class="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto">
                 <button onclick="playUiClick('warn'); clearRosterNames();" class="smart-btn px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-sm sm:text-base">
                   پاککردنەوە
                 </button>
-                <button onclick="playUiClick('success'); saveRosterNames();" class="smart-btn px-6 py-2.5 rounded-xl bg-gradient-to-l from-calm-teal to-calm-tealDark hover:opacity-95 text-white font-black text-base shadow-md shadow-calm-teal/25">
+                <button onclick="playUiClick('success'); saveRosterNames();" class="smart-btn px-5 sm:px-6 py-2.5 rounded-xl bg-gradient-to-l from-calm-teal to-calm-tealDark hover:opacity-95 text-white font-black text-sm sm:text-base shadow-md shadow-calm-teal/25">
                   پاشەکەوتکردنی لیست
                 </button>
               </div>
@@ -634,35 +634,35 @@
           </div>
 
           <!-- Active Class Students Preview -->
-          <div class="lg:col-span-5 calm-card rounded-3xl p-5 flex flex-col min-h-0">
-            <div class="flex items-center justify-between pb-3.5 border-b border-slate-100 shrink-0">
-              <h3 class="text-lg sm:text-xl font-black text-calm-ink">قوتابییانی تۆمارکراو</h3>
-              <span id="roster-badge-count" class="px-3.5 py-1 rounded-full bg-calm-tealSoft text-calm-tealDark font-black text-sm">0 کەس</span>
+          <div class="lg:col-span-5 calm-card rounded-3xl p-4 sm:p-5 flex flex-col lg:min-h-0">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100 shrink-0">
+              <h3 class="text-base sm:text-xl font-black text-calm-ink">قوتابییانی تۆمارکراو</h3>
+              <span id="roster-badge-count" class="px-3 py-1 rounded-full bg-calm-tealSoft text-calm-tealDark font-black text-xs sm:text-sm">0 کەس</span>
             </div>
-            <div id="roster-preview-list" class="flex-1 min-h-0 overflow-y-auto pt-3 space-y-2 pr-0.5"></div>
+            <div id="roster-preview-list" class="max-h-[380px] lg:max-h-none lg:flex-1 lg:min-h-0 overflow-y-auto pt-3 space-y-2 pr-0.5"></div>
           </div>
         </div>
       </section>
 
       <!-- ==================== 2. SPIN WHEEL PANEL ==================== -->
       <section id="panel-wheel" class="tab-panel">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 h-full min-h-0">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:h-full lg:min-h-0 pb-3 lg:pb-0">
           <!-- Wheel Stage Card -->
-          <div class="lg:col-span-7 h-full min-h-0 calm-card rounded-3xl p-4 sm:p-5 flex flex-col items-center justify-between relative">
+          <div class="lg:col-span-7 lg:h-full lg:min-h-0 calm-card rounded-3xl p-3.5 sm:p-5 flex flex-col items-center justify-between gap-2.5 relative">
             <div class="w-full flex flex-wrap items-center justify-between gap-2 shrink-0 z-10">
-              <div class="flex items-center gap-2 bg-slate-100/90 px-3.5 py-1.5 rounded-xl border border-slate-200/80 text-sm sm:text-base font-extrabold text-calm-ink">
+              <div class="flex items-center gap-1.5 bg-slate-100/90 px-3 py-1.5 rounded-xl border border-slate-200/80 text-xs sm:text-base font-extrabold text-calm-ink">
                 <span>ماوە لەم گەڕەدا:</span>
-                <span id="wheel-remaining-count" class="text-calm-teal text-lg sm:text-xl font-black">0</span>
+                <span id="wheel-remaining-count" class="text-calm-teal text-base sm:text-xl font-black">0</span>
                 <span class="text-slate-400">/</span>
                 <span id="wheel-total-count" class="font-bold text-slate-600">0</span>
               </div>
-              <button onclick="playUiClick('warn'); resetWheelRound();" class="smart-btn px-4 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 font-extrabold text-xs sm:text-sm border border-amber-300/80">
+              <button onclick="playUiClick('warn'); resetWheelRound();" class="smart-btn px-3 sm:px-4 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 font-extrabold text-xs sm:text-sm border border-amber-300/80">
                 ↺ لە سەرەتاوە دەستپێبکەوە
               </button>
             </div>
 
             <!-- Responsive Square Canvas Stage -->
-            <div id="wheel-stage" class="relative flex-1 w-full min-h-0 flex items-center justify-center my-1.5">
+            <div id="wheel-stage" class="relative w-full h-[300px] sm:h-[360px] lg:h-auto lg:flex-1 lg:min-h-0 flex items-center justify-center my-1">
               <!-- Top Pointer Arrow -->
               <div class="absolute top-0 left-1/2 -translate-x-1/2 z-20 pointer-events-none drop-shadow-lg">
                 <svg class="w-9 h-10 sm:w-11 sm:h-12 text-calm-sienna" viewBox="0 0 40 46" fill="currentColor">
@@ -674,36 +674,36 @@
 
             <!-- Spin Action Button -->
             <div class="w-full flex items-center justify-center shrink-0 z-10">
-              <button id="spin-wheel-btn" onclick="spinWheel();" class="smart-btn px-10 py-3 rounded-2xl bg-gradient-to-l from-calm-teal to-calm-tealDark hover:opacity-95 disabled:from-slate-300 disabled:to-slate-300 disabled:cursor-not-allowed text-white font-black text-lg sm:text-xl shadow-lg shadow-calm-teal/25">
+              <button id="spin-wheel-btn" onclick="spinWheel();" class="smart-btn w-full sm:w-auto px-10 py-3.5 rounded-2xl bg-gradient-to-l from-calm-teal to-calm-tealDark hover:opacity-95 disabled:from-slate-300 disabled:to-slate-300 disabled:cursor-not-allowed text-white font-black text-base sm:text-xl shadow-lg shadow-calm-teal/25">
                 بسووڕێنە
               </button>
             </div>
           </div>
 
           <!-- Winner Spotlight & History -->
-          <div class="lg:col-span-5 h-full min-h-0 flex flex-col gap-4">
+          <div class="lg:col-span-5 lg:h-full lg:min-h-0 flex flex-col gap-3.5 sm:gap-4">
             <!-- Selected Winner Card -->
-            <div class="calm-card rounded-3xl p-5 text-center shrink-0 bg-gradient-to-b from-white to-calm-tealSoft/30">
-              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-calm-tealSoft text-calm-tealDark text-xs font-extrabold mb-2">
+            <div class="calm-card rounded-3xl p-4 sm:p-5 text-center shrink-0 bg-gradient-to-b from-white to-calm-tealSoft/30">
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-calm-tealSoft text-calm-tealDark text-xs font-extrabold mb-1.5">
                 قوتابیی هەڵبژێردراو
               </div>
-              <div id="wheel-winner-name" class="text-3xl sm:text-4xl font-black text-calm-ink py-2 min-h-[3.5rem] flex items-center justify-center">
+              <div id="wheel-winner-name" class="text-2xl sm:text-4xl font-black text-calm-ink py-1.5 min-h-[3rem] sm:min-h-[3.5rem] flex items-center justify-center">
                 ئامادەیە بۆ سووڕان
               </div>
-              <div id="wheel-winner-actions" class="hidden mt-3 flex items-center justify-center gap-2">
-                <button onclick="awardPointToWheelWinner();" class="smart-btn px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm sm:text-base shadow-sm">
+              <div id="wheel-winner-actions" class="hidden mt-2.5 flex items-center justify-center gap-2">
+                <button onclick="awardPointToWheelWinner();" class="smart-btn w-full sm:w-auto px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm sm:text-base shadow-sm">
                   +١ خاڵ بدە بەم قوتابییە
                 </button>
               </div>
             </div>
 
             <!-- Picked Students History -->
-            <div class="flex-1 min-h-0 calm-card rounded-3xl p-5 flex flex-col">
+            <div class="lg:flex-1 lg:min-h-0 calm-card rounded-3xl p-4 sm:p-5 flex flex-col">
               <div class="flex items-center justify-between pb-3 border-b border-slate-100 shrink-0">
-                <h3 class="text-base sm:text-lg font-black text-calm-ink">ئەوانەی وەڵامیان داوەتەوە</h3>
+                <h3 class="text-sm sm:text-lg font-black text-calm-ink">ئەوانەی وەڵامیان داوەتەوە</h3>
                 <span id="wheel-picked-badge" class="px-3 py-0.5 rounded-full bg-slate-100 text-slate-700 font-extrabold text-xs">0 کەس</span>
               </div>
-              <div id="wheel-picked-list" class="flex-1 min-h-0 overflow-y-auto pt-3 flex flex-wrap content-start gap-2"></div>
+              <div id="wheel-picked-list" class="max-h-[240px] lg:max-h-none lg:flex-1 lg:min-h-0 overflow-y-auto pt-3 flex flex-wrap content-start gap-2"></div>
             </div>
           </div>
         </div>

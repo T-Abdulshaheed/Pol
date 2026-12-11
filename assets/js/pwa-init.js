@@ -59,49 +59,20 @@ function svgToPngDataUrl(svgString, size) {
 }
 
 async function initPwaSupport() {
-  const svgStr = createAppIconSvgString();
-  icon192Url = await svgToPngDataUrl(svgStr, 192);
-  icon512Url = await svgToPngDataUrl(svgStr, 512);
-
-  const favicon = document.getElementById('pwa-favicon');
-  const appleIcon = document.getElementById('pwa-apple-icon');
   const modalIcon = document.getElementById('pwa-modal-icon');
-  if (favicon) favicon.href = icon192Url;
-  if (appleIcon) appleIcon.href = icon192Url;
-  if (modalIcon) modalIcon.src = icon512Url;
+  if (modalIcon) modalIcon.src = './assets/icons/icon-512.png';
 
-  try {
-    const isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
-    const manifestData = {
-      name: 'پۆلەکەم',
-      short_name: 'پۆلەکەم',
-      description: 'پۆلەکەم بۆ تەختەی زیرەک بە زمانی کوردی - مامۆستا عبدالشهید',
-      start_url: isHttp ? window.location.href.split('#')[0] : './',
-      scope: './',
-      display: 'standalone',
-      orientation: 'any',
-      dir: 'rtl',
-      lang: 'ckb',
-      theme_color: '#59449F',
-      background_color: '#F8F7FA',
-      icons: [
-        { src: icon192Url, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
-        { src: icon512Url, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
-      ]
-    };
-
-    const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: 'application/manifest+json' });
-    const manifestUrl = URL.createObjectURL(manifestBlob);
-    const manifestLink = document.getElementById('pwa-manifest-link');
-    if (manifestLink) manifestLink.href = manifestUrl;
-  } catch (err) {
-    // Ignore manifest errors in restricted preview frames
+  // Register real Service Worker for Android Chrome & iOS Safari PWA installability
+  if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
   }
 
   const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
   if (isStandalone) {
-    document.getElementById('pwa-installed-banner').classList.remove('hidden');
-    document.getElementById('pwa-install-label').textContent = 'ئەپ دامەزراوە';
+    const banner = document.getElementById('pwa-installed-banner');
+    const label = document.getElementById('pwa-install-label');
+    if (banner) banner.classList.remove('hidden');
+    if (label) label.textContent = 'ئەپ دامەزراوە';
   }
 }
 

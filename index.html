@@ -80,6 +80,11 @@
       overflow: hidden;
     }
 
+    #app-shell.hidden,
+    #auth-gate.hidden {
+      display: none !important;
+    }
+
     #main-workspace {
       flex: 1 1 auto;
       min-height: 0;
@@ -223,11 +228,14 @@
         margin: 8mm;
       }
       html, body {
-        width: auto !important;
-        height: auto !important;
+        width: 100% !important;
+        height: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
         overflow: visible !important;
         background: #FFFFFF !important;
       }
+      #auth-gate,
       #app-shell,
       #confirm-modal,
       #class-modal,
@@ -244,30 +252,136 @@
         position: static !important;
         inset: auto !important;
         width: 100% !important;
-        height: auto !important;
+        height: 190mm !important;
+        max-height: 190mm !important;
         background: #FFFFFF !important;
+        backdrop-filter: none !important;
         padding: 0 !important;
         margin: 0 !important;
-        align-items: center !important;
-        justify-content: center !important;
+        overflow: visible !important;
+        align-items: stretch !important;
+        justify-content: stretch !important;
       }
       #cert-fullscreen-stage {
+        display: flex !important;
         width: 100% !important;
+        height: 100% !important;
         max-width: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
         box-shadow: none !important;
       }
-      .modern-cert-outer {
-        box-shadow: none !important;
+      #cert-fullscreen-stage *,
+      .modern-cert-outer,
+      .modern-cert-inner {
+        animation: none !important;
+        transition: none !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
+      }
+      .modern-cert-outer {
+        width: 100% !important;
+        height: 100% !important;
+        box-shadow: none !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      .modern-cert-inner {
+        width: 100% !important;
+        height: 100% !important;
       }
     }
   </style>
 </head>
 
 <body>
+  <!-- ==================== MANDATORY TEACHER LOGIN GATE ==================== -->
+  <div id="auth-gate" class="fixed inset-0 z-40 flex flex-col items-center justify-center p-4 overflow-y-auto" style="background: radial-gradient(circle at top right, #E7F2F0 0%, #F4F5F2 55%, #EAEFE8 100%);">
+    <!-- Loading Session State -->
+    <div id="auth-gate-loading" class="calm-card rounded-3xl p-8 max-w-sm w-full text-center flex flex-col items-center gap-4 animate-pop">
+      <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-calm-teal to-calm-tealDark text-white flex items-center justify-center shadow-lg shadow-calm-teal/25">
+        <svg class="w-8 h-8 animate-spin" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+          <path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+        </svg>
+      </div>
+      <div>
+        <h2 class="text-xl font-black text-calm-ink">ژووری کۆنترۆڵی پۆل</h2>
+        <p class="text-sm font-bold text-calm-muted mt-1">خەریکی پشکنینی هەژمارە...</p>
+      </div>
+    </div>
+
+    <!-- Login / Sign Up Card (Shown when teacher is not signed in) -->
+    <div id="auth-gate-card" class="hidden calm-card rounded-3xl p-6 sm:p-8 max-w-md w-full animate-pop">
+      <div class="flex flex-col items-center text-center mb-5">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-calm-teal to-calm-tealDark text-white flex items-center justify-center shadow-lg shadow-calm-teal/25 mb-3">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+          </svg>
+        </div>
+        <h1 class="text-2xl font-black text-calm-ink">ژووری کۆنترۆڵی پۆل</h1>
+        <p class="text-xs sm:text-sm text-calm-muted font-semibold mt-1">بۆ چوونە ناو بەرنامەکە، سەرەتا بە ئیمێڵەکەت داخڵ بە یان هەژمارێک دروست بکە</p>
+      </div>
+
+      <!-- Mode Switcher -->
+      <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-2xl mb-4">
+        <button type="button" id="auth-tab-login" class="py-2 rounded-xl text-xs sm:text-sm font-black bg-white text-calm-tealDark shadow-xs transition">
+          چوونەژوورەوە
+        </button>
+        <button type="button" id="auth-tab-signup" class="py-2 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 hover:text-calm-ink transition">
+          دروستکردنی هەژمار
+        </button>
+      </div>
+
+      <form id="user-auth-form" class="space-y-3.5">
+        <div>
+          <label for="user-auth-email" class="block text-xs font-extrabold text-slate-700 mb-1">ئیمێڵی مامۆستا</label>
+          <input id="user-auth-email" type="email" dir="ltr" placeholder="name@example.com" required
+            class="w-full rounded-xl border-2 border-slate-200 focus:border-calm-teal outline-none px-3.5 py-2.5 text-sm font-bold bg-slate-50/70 text-left" />
+        </div>
+
+        <div>
+          <label for="user-auth-password" class="block text-xs font-extrabold text-slate-700 mb-1">وشەی نهێنی</label>
+          <div class="relative">
+            <input id="user-auth-password" type="password" dir="ltr" placeholder="لانیکەم ٦ پیت یان ژمارە" required minlength="6"
+              class="w-full rounded-xl border-2 border-slate-200 focus:border-calm-teal outline-none px-3.5 py-2.5 text-sm font-bold bg-slate-50/70 text-left" />
+            <button type="button" id="user-toggle-pw" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-extrabold text-calm-muted hover:text-calm-teal px-1.5 py-0.5">
+              پیشاندان
+            </button>
+          </div>
+        </div>
+
+        <div id="user-confirm-pw-wrap" class="hidden">
+          <label for="user-auth-password-confirm" class="block text-xs font-extrabold text-slate-700 mb-1">دووبارەکردنەوەی وشەی نهێنی</label>
+          <input id="user-auth-password-confirm" type="password" dir="ltr" placeholder="وشەی نهێنی دووبارە بنووسە"
+            class="w-full rounded-xl border-2 border-slate-200 focus:border-calm-teal outline-none px-3.5 py-2.5 text-sm font-bold bg-slate-50/70 text-left" />
+        </div>
+
+        <button type="submit" id="user-auth-submit-btn"
+          class="smart-btn w-full py-3 rounded-xl bg-gradient-to-l from-calm-teal to-calm-tealDark hover:opacity-95 disabled:opacity-60 text-white font-black text-sm sm:text-base shadow-md shadow-calm-teal/20">
+          چوونەژوورەوە
+        </button>
+      </form>
+
+      <div class="mt-3.5 flex items-center justify-between gap-2">
+        <button type="button" id="user-forgot-pw-btn" class="text-xs font-extrabold text-calm-teal hover:underline">
+          وشەی نهێنیم لەبیرچووە؟
+        </button>
+        <span class="text-[11px] font-bold text-slate-400">هاوکاتکردن لە هەموو ئامێرەکاندا</span>
+      </div>
+
+      <p id="user-auth-status" class="mt-3 text-center text-xs sm:text-sm font-extrabold min-h-[1.25rem]"></p>
+
+      <div class="mt-4 pt-3.5 border-t border-slate-100 text-center text-[11px] font-extrabold text-calm-muted">
+        ئەم سایتە درووستکراوە لەلایەن (مامۆستا عبدالشهید)
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== MAIN APPLICATION SHELL ==================== -->
-  <div id="app-shell">
+  <div id="app-shell" class="hidden">
     <!-- Top Calm Header Bar -->
     <header class="shrink-0 bg-white/90 backdrop-blur-md border-b border-slate-200/80 px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5 z-20">
       <!-- Brand Identity & Class Switcher -->
@@ -784,7 +898,7 @@
                 <input id="cert-sig-input" type="text" value="مامۆستا عبدالشهید" oninput="renderStarCertificatePreview();" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold outline-none focus:border-calm-sienna" />
               </div>
               <div>
-                <label class="block text-xs font-extrabold text-slate-700 mb-1">ڕێكه‌وت</label>
+                <label class="block text-xs font-extrabold text-slate-700 mb-1">ڕێکەوت</label>
                 <input id="cert-date-input" type="text" oninput="renderStarCertificatePreview();" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold outline-none focus:border-calm-sienna" />
               </div>
             </div>
@@ -855,23 +969,31 @@
   </div>
 
   <!-- ==================== FULLSCREEN CERTIFICATE PRESENTATION OVERLAY ==================== -->
-  <div id="cert-fullscreen-overlay" class="hidden fixed inset-0 z-50 bg-stone-950/90 backdrop-blur-md flex-col items-center justify-center p-4 sm:p-7">
+  <div id="cert-fullscreen-overlay" class="hidden fixed inset-0 z-50 w-screen h-screen h-[100dvh] overflow-hidden bg-stone-950/95 backdrop-blur-md flex-col p-2.5 sm:p-4 gap-2.5 sm:gap-3">
     <!-- Celebratory Confetti Canvas -->
     <canvas id="cert-confetti-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
 
-    <div id="cert-fullscreen-actions" class="relative z-10 mb-4 flex items-center gap-3">
-      <button onclick="printCertificate();" class="smart-btn px-5 py-2.5 rounded-xl bg-gradient-to-l from-amber-400 to-amber-500 hover:opacity-95 text-stone-950 font-black text-sm sm:text-base shadow-lg">
-        چاپکردنی بڕوانامە
-      </button>
-      <button onclick="launchCelebrationConfetti(); playWinFanfare();" class="smart-btn px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/25 font-extrabold text-sm sm:text-base">
-        ئاهەنگگێڕان دووبارە
-      </button>
-      <button onclick="closeFullscreenCertificate();" class="smart-btn px-5 py-2.5 rounded-xl bg-white hover:bg-stone-100 text-stone-900 font-black text-sm sm:text-base shadow-lg">
-        ✕ داخستن
-      </button>
+    <!-- Full-Width Action Bar (Always Visible) -->
+    <div id="cert-fullscreen-actions" class="relative z-10 w-full shrink-0 flex flex-wrap items-center justify-between gap-2 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-3.5 py-2">
+      <div class="flex items-center gap-2 text-amber-200 font-black text-sm sm:text-base">
+        <span>★</span>
+        <span>نمایشی تەواوی بڕوانامەی ئەستێرەی وانە</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="printCertificate();" class="smart-btn px-4 sm:px-5 py-2 rounded-xl bg-gradient-to-l from-amber-400 to-amber-500 hover:opacity-95 text-stone-950 font-black text-xs sm:text-base shadow-lg">
+          چاپکردنی بڕوانامە
+        </button>
+        <button onclick="launchCelebrationConfetti(); playWinFanfare();" class="smart-btn px-3.5 sm:px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/25 font-extrabold text-xs sm:text-base">
+          ئاهەنگگێڕان دووبارە
+        </button>
+        <button onclick="closeFullscreenCertificate();" class="smart-btn px-4 sm:px-5 py-2 rounded-xl bg-white hover:bg-stone-100 text-stone-900 font-black text-xs sm:text-base shadow-lg">
+          ✕ داخستن
+        </button>
+      </div>
     </div>
 
-    <div id="cert-fullscreen-stage" class="relative z-10 w-full max-w-5xl animate-pop"></div>
+    <!-- Edge-to-Edge Full-Height Certificate Stage -->
+    <div id="cert-fullscreen-stage" class="relative z-10 flex-1 min-h-0 w-full flex items-stretch justify-stretch"></div>
   </div>
 
   <!-- ==================== CLASS CREATE / RENAME MODAL ==================== -->
@@ -955,72 +1077,8 @@
         ✕
       </button>
 
-      <!-- LOGGED OUT VIEW (Login / Register) -->
-      <div id="auth-logged-out-view">
-        <div class="flex items-center gap-3 mb-4">
-          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-calm-teal to-calm-tealDark text-white flex items-center justify-center shadow-md shadow-calm-teal/20 shrink-0">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
-            </svg>
-          </div>
-          <div>
-            <h3 class="text-lg font-black text-calm-ink">هاوکاتکردنی هەوری بە ئیمێڵ</h3>
-            <p class="text-xs text-calm-muted font-semibold">لە هەر ئامێرێک داخڵ بیت، پۆل و خاڵەکانت لەگەڵتن</p>
-          </div>
-        </div>
-
-        <!-- Mode Switcher -->
-        <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-2xl mb-4">
-          <button type="button" id="auth-tab-login" class="py-2 rounded-xl text-xs sm:text-sm font-black bg-white text-calm-tealDark shadow-xs transition">
-            چوونەژوورەوە
-          </button>
-          <button type="button" id="auth-tab-signup" class="py-2 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 hover:text-calm-ink transition">
-            دروستکردنی هەژمار
-          </button>
-        </div>
-
-        <form id="user-auth-form" class="space-y-3">
-          <div>
-            <label for="user-auth-email" class="block text-xs font-extrabold text-slate-700 mb-1">ئیمێڵ</label>
-            <input id="user-auth-email" type="email" dir="ltr" placeholder="name@example.com" required
-              class="w-full rounded-xl border-2 border-slate-200 focus:border-calm-teal outline-none px-3.5 py-2.5 text-sm font-bold bg-slate-50/70 text-left" />
-          </div>
-
-          <div>
-            <label for="user-auth-password" class="block text-xs font-extrabold text-slate-700 mb-1">وشەی نهێنی</label>
-            <div class="relative">
-              <input id="user-auth-password" type="password" dir="ltr" placeholder="لانیکەم ٦ پیت یان ژمارە" required minlength="6"
-                class="w-full rounded-xl border-2 border-slate-200 focus:border-calm-teal outline-none px-3.5 py-2.5 text-sm font-bold bg-slate-50/70 text-left" />
-              <button type="button" id="user-toggle-pw" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-extrabold text-calm-muted hover:text-calm-teal px-1.5 py-0.5">
-                پیشاندان
-              </button>
-            </div>
-          </div>
-
-          <div id="user-confirm-pw-wrap" class="hidden">
-            <label for="user-auth-password-confirm" class="block text-xs font-extrabold text-slate-700 mb-1">دووبارەکردنەوەی وشەی نهێنی</label>
-            <input id="user-auth-password-confirm" type="password" dir="ltr" placeholder="وشەی نهێنی دووبارە بنووسە"
-              class="w-full rounded-xl border-2 border-slate-200 focus:border-calm-teal outline-none px-3.5 py-2.5 text-sm font-bold bg-slate-50/70 text-left" />
-          </div>
-
-          <button type="submit" id="user-auth-submit-btn"
-            class="smart-btn w-full py-3 rounded-xl bg-gradient-to-l from-calm-teal to-calm-tealDark hover:opacity-95 disabled:opacity-60 text-white font-black text-sm sm:text-base shadow-md shadow-calm-teal/20">
-            چوونەژوورەوە
-          </button>
-        </form>
-
-        <div class="mt-3 flex items-center justify-between gap-2">
-          <button type="button" id="user-forgot-pw-btn" class="text-xs font-extrabold text-calm-teal hover:underline">
-            وشەی نهێنیم لەبیرچووە؟
-          </button>
-          <span class="text-[11px] font-bold text-slate-400">تەنها داتاکانی خۆت دەبینیت</span>
-        </div>
-
-        <p id="user-auth-status" class="mt-3 text-center text-xs sm:text-sm font-extrabold min-h-[1.25rem]"></p>
-      </div>
-
       <!-- LOGGED IN VIEW (Account & Sync Controls) -->
-      <div id="auth-logged-in-view" class="hidden space-y-4">
+      <div id="auth-logged-in-view" class="space-y-4">
         <div class="flex items-center gap-3">
           <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center shrink-0">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -1253,7 +1311,12 @@
         return `${clsCount} پۆل • ${stuCount} قوتابی`;
       },
       showToast: (msg) => showToast(msg),
-      closeAuthModal: () => closeAuthModal()
+      closeAuthModal: () => closeAuthModal(),
+      onAppRevealed: () => {
+        if (appState.activeTab === 'wheel') {
+          requestAnimationFrame(() => resizeAndDrawWheel());
+        }
+      }
     };
 
     function getActiveClass() {
@@ -2580,8 +2643,8 @@
       }
 
       return `
-        <div class="modern-cert-outer font-cert">
-          <div class="modern-cert-inner ${large ? 'px-8 py-8 sm:px-14 sm:py-10' : 'px-5 py-6 sm:px-9 sm:py-7'} text-center">
+        <div class="modern-cert-outer font-cert ${large ? 'w-full h-full flex flex-col' : ''}">
+          <div class="modern-cert-inner ${large ? 'flex-1 min-h-0 w-full flex flex-col justify-between px-6 py-5 sm:px-14 sm:py-8' : 'px-5 py-6 sm:px-9 sm:py-7'} text-center">
             <!-- Subtle Modern Geometric Watermark Background -->
             <svg class="pointer-events-none select-none absolute inset-0 w-full h-full opacity-[0.07]" viewBox="0 0 900 560" preserveAspectRatio="xMidYMid slice" fill="none">
               <circle cx="450" cy="280" r="245" stroke="#7E2E22" stroke-width="1.5" stroke-dasharray="6 8" />
@@ -2598,69 +2661,75 @@
             <div class="cert-bracket bl"></div>
 
             <!-- Foreground Content -->
-            <div class="relative z-10 flex flex-col items-center">
-              <!-- Top Floating Modern Star Medal Emblem -->
-              <div class="relative flex items-center justify-center ${large ? 'mb-3.5' : 'mb-2.5'}">
-                <div class="absolute ${large ? 'w-28 h-1' : 'w-20 h-0.5'} bg-gradient-to-r from-transparent via-[#C89236]/70 to-transparent"></div>
-                <div class="relative ${large ? 'w-20 h-20' : 'w-14 h-14'} rounded-full bg-gradient-to-br from-[#FDE68A] via-[#C89236] to-[#7E2E22] p-[3px] shadow-lg shadow-[#7E2E22]/25">
-                  <div class="w-full h-full rounded-full bg-gradient-to-b from-[#FFFDF8] to-[#F7EBD3] flex items-center justify-center">
-                    <svg class="${large ? 'w-11 h-11' : 'w-7 h-7'} text-[#7E2E22] drop-shadow-xs" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M12 2.2l2.78 5.98 6.57.76-4.86 4.46 1.3 6.46L12 16.65l-5.79 3.21 1.3-6.46-4.86-4.46 6.57-.76L12 2.2z" />
-                    </svg>
+            <div class="relative z-10 flex flex-col items-center ${large ? 'flex-1 min-h-0 w-full justify-between' : ''}">
+              <!-- Top Group: Medal + Class Tag + Title Badge -->
+              <div class="flex flex-col items-center">
+                <!-- Top Floating Modern Star Medal Emblem -->
+                <div class="relative flex items-center justify-center ${large ? 'mb-2 sm:mb-3' : 'mb-2.5'}">
+                  <div class="absolute ${large ? 'w-32 h-1' : 'w-20 h-0.5'} bg-gradient-to-r from-transparent via-[#C89236]/70 to-transparent"></div>
+                  <div class="relative ${large ? 'w-16 h-16 sm:w-24 sm:h-24' : 'w-14 h-14'} rounded-full bg-gradient-to-br from-[#FDE68A] via-[#C89236] to-[#7E2E22] p-[3px] shadow-lg shadow-[#7E2E22]/25">
+                    <div class="w-full h-full rounded-full bg-gradient-to-b from-[#FFFDF8] to-[#F7EBD3] flex items-center justify-center">
+                      <svg class="${large ? 'w-9 h-9 sm:w-14 sm:h-14' : 'w-7 h-7'} text-[#7E2E22] drop-shadow-xs" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2.2l2.78 5.98 6.57.76-4.86 4.46 1.3 6.46L12 16.65l-5.79 3.21 1.3-6.46-4.86-4.46 6.57-.76L12 2.2z" />
+                      </svg>
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              <!-- Subtle Subtitle Tag (Class Name) -->
-              <div class="${large ? 'text-sm sm:text-base mb-2.5' : 'text-[11px] sm:text-xs mb-2'} font-extrabold tracking-wide text-[#8B5A2B] uppercase">
-                بڕوانامەی ڕێزلێنان • ${escapeHtml(cls.title)}
-              </div>
-
-              <!-- Modern Burnt-Sienna Title Badge with Gold Trim -->
-              <div class="inline-flex items-center gap-3 bg-gradient-to-l from-[#7E2E22] via-[#8F3527] to-[#692319] text-[#FCF7EC] rounded-2xl border border-[#E5B869]/50 shadow-md shadow-[#7E2E22]/20 ${large ? 'px-12 py-2.5 text-3xl sm:text-5xl mb-5' : 'px-7 py-1.5 text-xl sm:text-3xl mb-3.5'} font-black">
-                <span class="w-2 h-2 rounded-full bg-[#FDE68A]"></span>
-                <span>${escapeHtml(title)}</span>
-                <span class="w-2 h-2 rounded-full bg-[#FDE68A]"></span>
-              </div>
-
-              <!-- Prominent Student Name + Modern Tapered Gold-Sienna Underline -->
-              <div class="inline-flex flex-col items-center ${large ? 'my-2' : 'my-1'} max-w-full">
-                <div class="${large ? 'text-4xl sm:text-6xl px-6 pb-2.5' : 'text-2xl sm:text-4xl px-4 pb-1.5'} font-black text-[#26110B] tracking-tight break-words">
-                  ${escapeHtml(name)}
+                <!-- Subtle Subtitle Tag (Class Name) -->
+                <div class="${large ? 'text-sm sm:text-lg mb-2' : 'text-[11px] sm:text-xs mb-2'} font-extrabold tracking-wide text-[#8B5A2B] uppercase">
+                  بڕوانامەی ڕێزلێنان • ${escapeHtml(cls.title)}
                 </div>
-                <div class="cert-name-underline w-full ${large ? 'min-w-[260px]' : 'min-w-[170px]'}"></div>
+
+                <!-- Modern Burnt-Sienna Title Badge with Gold Trim -->
+                <div class="inline-flex items-center gap-3 bg-gradient-to-l from-[#7E2E22] via-[#8F3527] to-[#692319] text-[#FCF7EC] rounded-2xl border border-[#E5B869]/50 shadow-md shadow-[#7E2E22]/20 ${large ? 'px-10 sm:px-14 py-2 sm:py-3 font-black' : 'px-7 py-1.5 text-xl sm:text-3xl mb-3.5 font-black'}" ${large ? 'style="font-size: clamp(1.6rem, 3.6vw, 3.4rem);"' : ''}>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#FDE68A]"></span>
+                  <span>${escapeHtml(title)}</span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#FDE68A]"></span>
+                </div>
               </div>
 
-              <!-- Appreciation Statement -->
-              <p class="${large ? 'text-xl sm:text-2xl mt-4 mb-6 max-w-3xl' : 'text-sm sm:text-base mt-3 mb-4 max-w-xl'} font-bold text-[#4D261C] leading-relaxed">
-                ${escapeHtml(sentence)}
-              </p>
-
-              <!-- Sleek Stat Capsules -->
-              ${capsules.length > 0 ? `
-                <div class="flex flex-wrap items-center justify-center gap-2.5 ${large ? 'mb-8' : 'mb-5'}">
-                  ${capsules.join('')}
+              <!-- Middle Group: Student Name + Appreciation + Capsules -->
+              <div class="flex flex-col items-center justify-center w-full ${large ? 'my-auto py-2' : ''}">
+                <!-- Prominent Student Name + Modern Tapered Gold-Sienna Underline -->
+                <div class="inline-flex flex-col items-center ${large ? 'my-1' : 'my-1'} max-w-full">
+                  <div class="${large ? 'px-6 pb-2' : 'text-2xl sm:text-4xl px-4 pb-1.5'} font-black text-[#26110B] tracking-tight break-words leading-tight" ${large ? 'style="font-size: clamp(2.1rem, 5.2vw, 4.75rem);"' : ''}>
+                    ${escapeHtml(name)}
+                  </div>
+                  <div class="cert-name-underline w-full ${large ? 'min-w-[280px] sm:min-w-[420px]' : 'min-w-[170px]'}"></div>
                 </div>
-              ` : ''}
+
+                <!-- Appreciation Statement -->
+                <p class="${large ? 'mt-3 sm:mt-5 mb-4 sm:mb-6 max-w-4xl' : 'text-sm sm:text-base mt-3 mb-4 max-w-xl'} font-bold text-[#4D261C] leading-relaxed" ${large ? 'style="font-size: clamp(1.05rem, 2vw, 1.75rem);"' : ''}>
+                  ${escapeHtml(sentence)}
+                </p>
+
+                <!-- Sleek Stat Capsules -->
+                ${capsules.length > 0 ? `
+                  <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5 ${large ? 'mb-2' : 'mb-5'}">
+                    ${capsules.join('')}
+                  </div>
+                ` : ''}
+              </div>
 
               <!-- Modern Footer: Signature | Seal | Date -->
-              <div class="w-full pt-4 border-t border-[#7E2E22]/15 grid grid-cols-3 items-center gap-2 text-[#5C1F16]">
+              <div class="w-full pt-3 sm:pt-4 border-t border-[#7E2E22]/15 grid grid-cols-3 items-center gap-2 text-[#5C1F16] shrink-0">
                 <div class="text-right">
-                  <div class="${large ? 'text-xs sm:text-sm' : 'text-[10px] sm:text-xs'} font-bold text-[#8B5A2B]">واژۆی مامۆستا</div>
+                  <div class="${large ? 'text-xs sm:text-base' : 'text-[10px] sm:text-xs'} font-bold text-[#8B5A2B]">واژۆی مامۆستا</div>
                   <div class="${large ? 'text-lg sm:text-2xl mt-0.5' : 'text-xs sm:text-base'} font-black text-[#2C130D]">${escapeHtml(signature)}</div>
                 </div>
 
                 <!-- Minimalist Official Gold Seal -->
                 <div class="flex justify-center">
-                  <div class="${large ? 'w-14 h-14' : 'w-10 h-10'} rounded-full border-2 border-dashed border-[#C89236] bg-[#FCF7EC] flex items-center justify-center text-[#7E2E22] shadow-inner">
-                    <svg class="${large ? 'w-7 h-7' : 'w-5 h-5'}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <div class="${large ? 'w-14 h-14 sm:w-16 sm:h-16' : 'w-10 h-10'} rounded-full border-2 border-dashed border-[#C89236] bg-[#FCF7EC] flex items-center justify-center text-[#7E2E22] shadow-inner">
+                    <svg class="${large ? 'w-7 h-7 sm:w-8 sm:h-8' : 'w-5 h-5'}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                     </svg>
                   </div>
                 </div>
 
                 <div class="text-left">
-                  <div class="${large ? 'text-xs sm:text-sm' : 'text-[10px] sm:text-xs'} font-bold text-[#8B5A2B]">بەروار</div>
+                  <div class="${large ? 'text-xs sm:text-base' : 'text-[10px] sm:text-xs'} font-bold text-[#8B5A2B]">ڕێکەوت</div>
                   <div class="${large ? 'text-lg sm:text-2xl mt-0.5' : 'text-xs sm:text-base'} font-black text-[#2C130D]" dir="ltr">${escapeHtml(dateStr)}</div>
                 </div>
               </div>
@@ -2737,13 +2806,32 @@
       confettiRafId = requestAnimationFrame(tick);
     }
 
+    let certTriggeredBrowserFs = false;
+
     function openFullscreenCertificate() {
       playWinFanfare();
-      document.getElementById('cert-fullscreen-stage').innerHTML = buildCertificateHtml(true);
+      const stage = document.getElementById('cert-fullscreen-stage');
+      stage.classList.remove('animate-pop');
+      stage.innerHTML = buildCertificateHtml(true);
       const overlay = document.getElementById('cert-fullscreen-overlay');
       overlay.classList.remove('hidden');
       overlay.classList.add('flex');
-      launchCelebrationConfetti();
+
+      // Enter true browser fullscreen so the certificate + buttons fill 100% of the screen
+      try {
+        if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+          certTriggeredBrowserFs = true;
+          document.documentElement.requestFullscreen().catch(() => {
+            certTriggeredBrowserFs = false;
+          });
+        } else {
+          certTriggeredBrowserFs = false;
+        }
+      } catch (err) {
+        certTriggeredBrowserFs = false;
+      }
+
+      requestAnimationFrame(() => launchCelebrationConfetti());
     }
 
     function closeFullscreenCertificate() {
@@ -2755,12 +2843,44 @@
       const overlay = document.getElementById('cert-fullscreen-overlay');
       overlay.classList.add('hidden');
       overlay.classList.remove('flex');
+
+      if (certTriggeredBrowserFs && document.fullscreenElement && document.exitFullscreen) {
+        certTriggeredBrowserFs = false;
+        document.exitFullscreen().catch(() => {});
+      }
     }
 
     function printCertificate() {
       playUiClick('action');
-      document.getElementById('cert-fullscreen-stage').innerHTML = buildCertificateHtml(true);
-      window.print();
+      const overlay = document.getElementById('cert-fullscreen-overlay');
+      const stage = document.getElementById('cert-fullscreen-stage');
+      const wasOpen = !overlay.classList.contains('hidden');
+
+      stage.classList.remove('animate-pop');
+      stage.innerHTML = buildCertificateHtml(true);
+
+      if (!wasOpen) {
+        overlay.classList.remove('hidden');
+        overlay.classList.add('flex');
+      }
+
+      const restoreAfterPrint = () => {
+        if (!wasOpen) {
+          overlay.classList.add('hidden');
+          overlay.classList.remove('flex');
+        }
+      };
+
+      window.addEventListener('afterprint', restoreAfterPrint, { once: true });
+
+      // Wait briefly so Tailwind CDN compiles all large-certificate classes & browser paints before printing
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          setTimeout(() => {
+            window.print();
+          }, 180);
+        });
+      });
     }
 
     /* =========================================================================
@@ -3020,11 +3140,24 @@
     let hasPendingCloudWrite = false;
     let authMode = "login"; // "login" | "signup"
 
+    const LAST_UID_KEY = "zhoori_kontroli_pol_last_uid";
+    const appShellEl = document.getElementById("app-shell");
+    const authGateEl = document.getElementById("auth-gate");
+    const authGateLoadingEl = document.getElementById("auth-gate-loading");
+    const authGateCardEl = document.getElementById("auth-gate-card");
     const accountBtn = document.getElementById("account-btn");
     const accountBtnLabel = document.getElementById("account-btn-label");
     const accountSyncDot = document.getElementById("account-sync-dot");
-    const authLoggedOutView = document.getElementById("auth-logged-out-view");
     const authLoggedInView = document.getElementById("auth-logged-in-view");
+    let authInitialized = false;
+
+    // Fallback in case network/Firebase Auth takes too long on a fresh offline visit
+    setTimeout(() => {
+      if (!authInitialized && authGateLoadingEl && authGateCardEl) {
+        authGateLoadingEl.classList.add("hidden");
+        authGateCardEl.classList.remove("hidden");
+      }
+    }, 6000);
     const authTabLogin = document.getElementById("auth-tab-login");
     const authTabSignup = document.getElementById("auth-tab-signup");
     const userAuthForm = document.getElementById("user-auth-form");
@@ -3204,13 +3337,20 @@
           userRef,
           (snap) => {
             if (!snap.exists()) {
-              // First time this account signs in: upload existing local classes to cloud
+              // First time this account signs in: preserve pre-auth local data, but never copy a DIFFERENT teacher's data
               if (!initialCheckDone) {
                 initialCheckDone = true;
+                let prevUid = "";
+                try { prevUid = localStorage.getItem(LAST_UID_KEY) || ""; } catch (_) {}
+                if (prevUid && prevUid !== user.uid) {
+                  window.__polBridge.resetLocalDataToDefault();
+                }
+                try { localStorage.setItem(LAST_UID_KEY, user.uid); } catch (_) {}
                 pushLocalStateToCloud(false);
               }
               return;
             }
+            try { localStorage.setItem(LAST_UID_KEY, user.uid); } catch (_) {}
 
             initialCheckDone = true;
             const data = snap.data();
@@ -3247,6 +3387,7 @@
     }
 
     onAuthStateChanged(auth, (user) => {
+      authInitialized = true;
       currentUser = user || null;
       if (user) {
         const shortName = (user.email || "هەژمار").split("@")[0];
@@ -3255,8 +3396,12 @@
           accountBtn.className = "smart-btn flex items-center gap-1.5 px-3 py-2 rounded-xl bg-calm-tealSoft hover:bg-calm-teal/20 text-calm-tealDark border border-calm-teal/25 font-extrabold text-xs sm:text-sm";
         }
         if (userAccountEmail) userAccountEmail.textContent = user.email || "";
-        if (authLoggedOutView) authLoggedOutView.classList.add("hidden");
-        if (authLoggedInView) authLoggedInView.classList.remove("hidden");
+
+        // Unlock app shell and hide mandatory login gate
+        if (authGateEl) authGateEl.classList.add("hidden");
+        if (appShellEl) appShellEl.classList.remove("hidden");
+        if (window.__polBridge) window.__polBridge.onAppRevealed();
+
         setSyncVisual("syncing");
         startUserCloudSync(user);
       } else {
@@ -3267,8 +3412,14 @@
         if (accountBtn) {
           accountBtn.className = "smart-btn flex items-center gap-1.5 px-3 py-2 rounded-xl bg-calm-teal hover:bg-calm-tealDark text-white font-extrabold text-xs sm:text-sm shadow-xs";
         }
-        if (authLoggedOutView) authLoggedOutView.classList.remove("hidden");
-        if (authLoggedInView) authLoggedInView.classList.add("hidden");
+
+        // Lock app shell and show mandatory login gate
+        if (window.__polBridge) window.__polBridge.closeAuthModal();
+        if (appShellEl) appShellEl.classList.add("hidden");
+        if (authGateEl) authGateEl.classList.remove("hidden");
+        if (authGateLoadingEl) authGateLoadingEl.classList.add("hidden");
+        if (authGateCardEl) authGateCardEl.classList.remove("hidden");
+
         setSyncVisual("offline");
       }
     });
@@ -3356,6 +3507,7 @@
       userLogoutClearBtn.addEventListener("click", async () => {
         if (hasPendingCloudWrite) await pushLocalStateToCloud(false);
         await signOut(auth);
+        try { localStorage.removeItem(LAST_UID_KEY); } catch (_) {}
         window.__polBridge.resetLocalDataToDefault();
         window.__polBridge.closeAuthModal();
         window.__polBridge.showToast("دەرچوویت و داتاکانی ئەم ئامێرە پاک کرانەوە");

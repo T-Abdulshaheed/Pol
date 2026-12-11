@@ -368,6 +368,11 @@
           <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
           <span>ئەستێرەی وانە</span>
         </button>
+        <button data-tab="posts" onclick="playUiClick('tab'); switchTab('posts');" class="nav-tab smart-btn shrink-0 flex items-center gap-2 px-4 py-2 rounded-xl text-sm sm:text-base font-extrabold">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
+          <span>پۆستە ڕۆژانەکان</span>
+          <span id="nav-posts-badge" class="hidden px-2 py-0.5 rounded-full bg-amber-400 text-stone-950 text-xs font-black">0</span>
+        </button>
       </nav>
     </div>
 
@@ -787,6 +792,34 @@
           <!-- Modern Live Certificate Preview -->
           <div class="xl:col-span-7 calm-card rounded-3xl p-4 sm:p-6 flex flex-col items-center justify-center overflow-y-auto bg-gradient-to-br from-stone-100/80 via-white to-amber-50/40">
             <div id="cert-live-preview" class="w-full max-w-3xl"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 8. DAILY POSTS & ANNOUNCEMENTS PANEL (FIREBASE) ==================== -->
+      <section id="panel-posts" class="tab-panel">
+        <div class="calm-card rounded-3xl p-5 h-full min-h-0 flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-slate-100 shrink-0">
+            <div>
+              <div class="flex items-center gap-2.5">
+                <h2 class="text-xl sm:text-2xl font-black text-calm-ink">پۆست و ئاگادارییە ڕۆژانەکان</h2>
+                <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-extrabold">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                  ڕاستەوخۆ
+                </span>
+              </div>
+              <p class="text-xs sm:text-sm text-calm-muted font-semibold mt-0.5">هەموو بابەت و ئاگادارییە نوێیەکان ڕاستەوخۆ لێرەدا بڵاو دەبنەوە.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="posts-total-count" class="px-3.5 py-1.5 rounded-xl bg-calm-tealSoft text-calm-tealDark font-black text-xs sm:text-sm">0 پۆست</span>
+              <a href="./admin.html" class="smart-btn px-4 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs sm:text-sm">
+                پانێڵی بەڕێوەبردن
+              </a>
+            </div>
+          </div>
+
+          <div id="live-posts-list" class="flex-1 min-h-0 overflow-y-auto pt-4 space-y-3.5 pr-0.5">
+            <div class="py-12 text-center text-calm-muted font-bold">خەریکی بارکردنی پۆستەکانە...</div>
           </div>
         </div>
       </section>
@@ -2701,6 +2734,101 @@
       refreshActiveClassViews();
       switchTab(appState.activeTab || 'roster');
     };
+  </script>
+
+  <!-- ==================== 14. FIREBASE DAILY POSTS LIVE FEED ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      query,
+      orderBy,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyARX-VBOow64TBmcPwZoy48_UzAYtdp9Yc",
+      authDomain: "pol-site.firebaseapp.com",
+      projectId: "pol-site",
+      storageBucket: "pol-site.firebasestorage.app",
+      messagingSenderId: "485853055416",
+      appId: "1:485853055416:web:02da55457aa9dea285274d",
+      measurementId: "G-HWEW46MJMK"
+    };
+
+    const firebaseApp = initializeApp(firebaseConfig);
+    const db = getFirestore(firebaseApp);
+
+    const listEl = document.getElementById("live-posts-list");
+    const countEl = document.getElementById("posts-total-count");
+    const navBadgeEl = document.getElementById("nav-posts-badge");
+
+    if (listEl) {
+      const q = query(collection(db, "posts"), orderBy("createdAt", "desc"));
+      onSnapshot(
+        q,
+        (snapshot) => {
+          const total = snapshot.size;
+          if (countEl) countEl.textContent = `${total} پۆست`;
+          if (navBadgeEl) {
+            navBadgeEl.textContent = String(total);
+            navBadgeEl.classList.toggle("hidden", total === 0);
+          }
+
+          listEl.innerHTML = "";
+          if (snapshot.empty) {
+            listEl.innerHTML = `
+              <div class="py-12 text-center text-calm-muted font-bold">
+                هێشتا هیچ پۆستێک بڵاونەکراوەتەوە.
+              </div>
+            `;
+            return;
+          }
+
+          snapshot.forEach((docSnap) => {
+            const post = docSnap.data();
+
+            const card = document.createElement("article");
+            card.className = "rounded-2xl border border-slate-200/90 bg-slate-50/75 hover:bg-white p-4 sm:p-5 transition shadow-xs";
+
+            const header = document.createElement("div");
+            header.className = "flex flex-wrap items-center justify-between gap-2 pb-2 mb-2 border-b border-slate-200/70";
+
+            const titleEl = document.createElement("h3");
+            titleEl.className = "text-lg sm:text-xl font-black text-calm-ink";
+            titleEl.textContent = post.title || "بێ ناونیشان";
+            header.appendChild(titleEl);
+
+            if (post.createdAt && typeof post.createdAt.toDate === "function") {
+              const dateEl = document.createElement("span");
+              dateEl.dir = "ltr";
+              dateEl.className = "text-xs font-extrabold px-2.5 py-1 rounded-xl bg-calm-tealSoft text-calm-tealDark shrink-0";
+              dateEl.textContent = post.createdAt.toDate().toLocaleString("ar-IQ", {
+                dateStyle: "medium",
+                timeStyle: "short"
+              });
+              header.appendChild(dateEl);
+            }
+
+            const bodyEl = document.createElement("p");
+            bodyEl.className = "text-sm sm:text-base font-semibold text-slate-700 leading-relaxed whitespace-pre-line";
+            bodyEl.textContent = post.content || "";
+
+            card.appendChild(header);
+            card.appendChild(bodyEl);
+            listEl.appendChild(card);
+          });
+        },
+        (error) => {
+          listEl.innerHTML = `
+            <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 font-bold text-sm">
+              هەڵە لە خوێندنەوەی پۆستەکان: ${error.message}
+            </div>
+          `;
+        }
+      );
+    }
   </script>
 </body>
 </html>

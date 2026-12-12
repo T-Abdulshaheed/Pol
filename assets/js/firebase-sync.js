@@ -196,7 +196,7 @@ function updateSubscriptionModalUI() {
     const remainingDays = Math.max(0, Math.ceil((currentSubscription.expiresMs - Date.now()) / (24 * 60 * 60 * 1000)));
     const expDateStr = new Date(currentSubscription.expiresMs).toLocaleDateString("en-GB");
     if (userSubPlanBadge) {
-      userSubPlanBadge.textContent = `پلانی ساڵانە (${remainingDays} ڕۆژ ماوە)`;
+      userSubPlanBadge.textContent = `${getPlanTitleKu(currentSubscription.plan, currentSubscription.durationDays)} (${remainingDays} ڕۆژ ماوە)`;
       userSubPlanBadge.className = remainingDays <= 30
         ? "px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-900 font-black text-xs"
         : "px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 font-black text-xs";
@@ -405,9 +405,23 @@ function startUserCloudSync(user) {
   }
 }
 
+function getPlanTitleKu(plan, days) {
+  if (plan === "monthly" || Number(days) === 30) return "پلانی ١ مانگ";
+  if (plan === "quarterly" || Number(days) === 90) return "پلانی ٣ مانگ";
+  return "پلانی ١ ساڵ";
+}
+
 function unlockAppForUser(user) {
   const wasUnlocked = isSubscriptionUnlocked;
   isSubscriptionUnlocked = true;
+  if (typeof window.applyFreemiumNavUI === "function") window.applyFreemiumNavUI(true);
+  const pill = document.getElementById("panel-act-status-pill");
+  if (pill) {
+    pill.textContent = "هەژمار چالاکە ✓";
+    pill.className = "self-start sm:self-center px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-black text-xs shrink-0";
+  }
+  const notice = document.getElementById("panel-act-notice");
+  if (notice) notice.classList.add("hidden");
   updateSubscriptionModalUI();
   showGateScreen("app");
   if (!wasUnlocked || !unsubUserDoc) {
@@ -417,22 +431,11 @@ function unlockAppForUser(user) {
 }
 
 function showActivationGateForUser(user, reason = "new", expiredDateStr = "") {
-  isSubscriptionUnlocked = false;
-  stopUserCloudSync();
-  if (activationUserEmailEl) activationUserEmailEl.textContent = user.email || "";
-  if (activationStatusEl) activationStatusEl.textContent = "";
-
-  if (reason === "expired") {
-    if (activationHeadingEl) activationHeadingEl.textContent = "ماوەی بەشداریکردنەکەت تەواو بووە";
-    if (activationSubtitleEl) activationSubtitleEl.textContent = "بۆ بەردەوامبوون بۆ ساڵێکی نوێ، کۆدێکی چالاککردنی نوێ بنووسە؛ هەموو پۆل و داتاکانت پارێزراون.";
-    if (activationNoticeBoxEl) {
-      activationNoticeBoxEl.textContent = expiredDateStr
-        ? `پلانی ساڵانەکەت لە ڕێکەوتی ${expiredDateStr} بەسەرچووە.`
-        : "ماوەی پلانی ساڵانەکەت تەواو بووە.";
-      activationNoticeBoxEl.classList.remove("hidden");
-    }
-    if (activationCodeForm) activationCodeForm.classList.remove("hidden");
-  } else if (reason === "suspended") {
+  // Suspended accounts remain blocked
+  if (reason === "suspended") {
+    isSubscriptionUnlocked = false;
+    stopUserCloudSync();
+    if (activationUserEmailEl) activationUserEmailEl.textContent = user.email || "";
     if (activationHeadingEl) activationHeadingEl.textContent = "هەژمارەکەت ڕاگیراوە";
     if (activationSubtitleEl) activationSubtitleEl.textContent = "ئەم هەژمارە لەلایەن بەڕێوەبەرەوە ڕاگیراوە. تکایە پەیوەندی بە بەڕێوەبەرەوە بکە.";
     if (activationNoticeBoxEl) {
@@ -440,14 +443,29 @@ function showActivationGateForUser(user, reason = "new", expiredDateStr = "") {
       activationNoticeBoxEl.classList.remove("hidden");
     }
     if (activationCodeForm) activationCodeForm.classList.add("hidden");
-  } else {
-    if (activationHeadingEl) activationHeadingEl.textContent = "چالاککردنی هەژمار";
-    if (activationSubtitleEl) activationSubtitleEl.textContent = "بۆ بەکارهێنانی «پۆلەکەم»، کۆدی چالاککردنی ساڵانەت لێرە بنووسە؛ هەر کۆدێک تەنها بۆ یەک هەژمار کار دەکات.";
-    if (activationNoticeBoxEl) activationNoticeBoxEl.classList.add("hidden");
-    if (activationCodeForm) activationCodeForm.classList.remove("hidden");
+    showGateScreen("activation");
+    return;
   }
 
-  showGateScreen("activation");
+  // Freemium Mode: Unactivated or Expired users enter the app directly with Free Tier access!
+  isSubscriptionUnlocked = false;
+  stopUserCloudSync();
+  if (typeof window.applyFreemiumNavUI === "function") window.applyFreemiumNavUI(false);
+
+  const notice = document.getElementById("panel-act-notice");
+  if (notice) {
+    if (reason === "expired") {
+      notice.textContent = expiredDateStr
+        ? `ماوەی پلانەکەت لە ڕێکەوتی ${expiredDateStr} بەسەرچووە. کۆدێکی نوێ داخڵ بکە بۆ کردنەوەی هەموو بەشەکان.`
+        : "ماوەی پلانەکەت تەواو بووە. کۆدێکی نوێ داخڵ بکە بۆ کردنەوەی هەموو بەشەکان.";
+      notice.classList.remove("hidden");
+    } else {
+      notice.classList.add("hidden");
+    }
+  }
+
+  updateSubscriptionModalUI();
+  showGateScreen("app");
 }
 
 function startSubscriptionGuard(user) {
@@ -552,12 +570,14 @@ if (activationCodeForm) {
           usedAt: serverTimestamp()
         });
 
+        const resolvedDays = Number(cData.durationDays) || ANNUAL_DURATION_DAYS;
+        const resolvedPlan = cData.plan || (resolvedDays <= 31 ? "monthly" : resolvedDays <= 100 ? "quarterly" : "annual");
         tx.set(subRef, {
           uid: currentUser.uid,
           email: currentUser.email || "",
           code: cData.code || code,
-          plan: "annual",
-          durationDays: ANNUAL_DURATION_DAYS,
+          plan: resolvedPlan,
+          durationDays: resolvedDays,
           status: "active",
           activatedAt: serverTimestamp()
         });
@@ -1174,6 +1194,100 @@ if (feedbackForm) {
       }
     } finally {
       if (feedbackSubmitBtn) feedbackSubmitBtn.disabled = false;
+    }
+  });
+}
+
+/* =========================================================================
+   17. IN-APP ACTIVATION PANEL FORM HANDLER (3 PLANS: 30 / 90 / 365 DAYS)
+========================================================================= */
+const panelActForm = document.getElementById("panel-activation-form");
+const panelActInput = document.getElementById("panel-activation-code-input");
+const panelActBtn = document.getElementById("panel-activation-submit-btn");
+const panelActStatus = document.getElementById("panel-activation-status");
+
+if (panelActInput) {
+  panelActInput.addEventListener("input", () => {
+    const pos = panelActInput.selectionStart;
+    panelActInput.value = panelActInput.value.toUpperCase();
+    try { panelActInput.setSelectionRange(pos, pos); } catch (_) {}
+  });
+}
+
+if (panelActForm) {
+  panelActForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!currentUser) return;
+    const code = normalizeActivationCode(panelActInput?.value);
+    if (!code || code.length < 4) {
+      if (panelActStatus) {
+        panelActStatus.textContent = "تکایە کۆدێکی چالاککردنی دروست بنووسە.";
+        panelActStatus.style.color = "#dc2626";
+      }
+      return;
+    }
+
+    if (panelActBtn) panelActBtn.disabled = true;
+    if (panelActStatus) {
+      panelActStatus.textContent = "خەریکی پشکنین و چالاککردنی کۆدەکەیە...";
+      panelActStatus.style.color = "#59449F";
+    }
+
+    try {
+      const codeRef = doc(db, "activationCodes", code);
+      const subRef = doc(db, "subscriptions", currentUser.uid);
+
+      await runTransaction(db, async (tx) => {
+        const codeSnap = await tx.get(codeRef);
+        if (!codeSnap.exists()) throw new Error("CODE_NOT_FOUND");
+        const cData = codeSnap.data();
+        if (cData.revoked === true) throw new Error("CODE_REVOKED");
+        if (cData.used === true) {
+          if (cData.usedByUid === currentUser.uid) throw new Error("CODE_USED_BY_SELF");
+          throw new Error("CODE_ALREADY_USED");
+        }
+
+        const resolvedDays = Number(cData.durationDays) || ANNUAL_DURATION_DAYS;
+        const resolvedPlan = cData.plan || (resolvedDays <= 31 ? "monthly" : resolvedDays <= 100 ? "quarterly" : "annual");
+
+        tx.update(codeRef, {
+          used: true,
+          usedByUid: currentUser.uid,
+          usedByEmail: currentUser.email || "",
+          usedAt: serverTimestamp()
+        });
+
+        tx.set(subRef, {
+          uid: currentUser.uid,
+          email: currentUser.email || "",
+          code: cData.code || code,
+          plan: resolvedPlan,
+          durationDays: resolvedDays,
+          status: "active",
+          activatedAt: serverTimestamp()
+        });
+      });
+
+      panelActForm.reset();
+      if (panelActStatus) {
+        panelActStatus.textContent = "هەژمارەکەت بە سەرکەوتوویی چالاک کرا ✓";
+        panelActStatus.style.color = "#16a34a";
+      }
+      if (window.__polBridge) {
+        window.__polBridge.showToast("بەخێربێیت! هەژمارەکەت بە سەرکەوتوویی چالاک کرا ✓");
+      }
+    } catch (err) {
+      let msg = translateAuthErr(err);
+      if (err?.message === "CODE_NOT_FOUND") msg = "ئەم کۆدە بوونی نییە یان بە هەڵە نووسراوە.";
+      else if (err?.message === "CODE_REVOKED") msg = "ئەم کۆدە هەڵوەشێنراوەتەوە و کار ناکات.";
+      else if (err?.message === "CODE_ALREADY_USED") msg = "ئەم کۆدە پێشتر بۆ هەژمارێکی تر بەکارهاتووە (هەر کۆدێک بۆ یەک ئەکاونتە).";
+      else if (err?.message === "CODE_USED_BY_SELF") msg = "ئەم کۆدە پێشتر لەسەر ئەم هەژمارەت بەکارهێنراوە.";
+      if (panelActStatus) {
+        panelActStatus.textContent = msg;
+        panelActStatus.style.color = "#dc2626";
+      }
+    } finally {
+      if (panelActBtn) panelActBtn.disabled = false;
     }
   });
 }

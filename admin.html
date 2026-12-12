@@ -102,7 +102,7 @@
         <!-- Tabs -->
         <nav class="flex flex-wrap items-center gap-1.5 bg-[#F8F7FA] p-1 rounded-2xl border border-[#EAE7F2]">
           <button type="button" data-admin-tab="codes" class="admin-tab-btn admin-tab-active smart-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black">
-            کۆدە ساڵانەکان و بەشداربووان
+            کۆدەکان و بەشداربووان
           </button>
           <button type="button" data-admin-tab="posts" class="admin-tab-btn smart-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold">
             پۆست و بەشەکان
@@ -149,16 +149,24 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <!-- Generate Codes Card -->
+          <!-- Generate Codes Card (3 Plans) -->
           <div class="lg:col-span-4 calm-card rounded-3xl p-5 space-y-4 h-fit">
-            <h2 class="text-lg font-black text-calm-ink">دروستکردنی کۆدی ساڵانە (٣٦٥ ڕۆژ)</h2>
+            <h2 class="text-lg font-black text-calm-ink">دروستکردنی کۆدی چالاککردن</h2>
             <div class="space-y-3">
+              <div>
+                <label for="gen-code-plan" class="block text-xs font-extrabold text-slate-700 mb-1">جۆری پلان</label>
+                <select id="gen-code-plan" class="w-full rounded-xl border-2 border-[#EAE7F2] focus:border-calm-teal outline-none px-3.5 py-2.5 text-sm font-black bg-[#FAF9FC]">
+                  <option value="monthly">١ مانگ — 5,000 د.ع (٣٠ ڕۆژ)</option>
+                  <option value="quarterly">٣ مانگ — 10,000 د.ع (٩٠ ڕۆژ)</option>
+                  <option value="annual" selected>١ ساڵ — 15,000 د.ع (٣٦٥ ڕۆژ)</option>
+                </select>
+              </div>
               <div>
                 <label for="gen-code-count" class="block text-xs font-extrabold text-slate-700 mb-1">ژمارەی کۆدەکان</label>
                 <input id="gen-code-count" type="number" min="1" max="50" value="5" class="w-full rounded-xl border-2 border-[#EAE7F2] focus:border-calm-teal outline-none px-3.5 py-2 text-sm font-black bg-[#FAF9FC]" />
               </div>
               <div>
-                <label for="gen-code-note" class="block text-xs font-extrabold text-slate-700 mb-1">تێبینی (بۆ نموونە: ناوی قوتابخانە)</label>
+                <label for="gen-code-note" class="block text-xs font-extrabold text-slate-700 mb-1">تێبینی (بۆ نموونە: ناوی مامۆستا)</label>
                 <input id="gen-code-note" type="text" placeholder="ئارەزوومەندانە..." class="w-full rounded-xl border-2 border-[#EAE7F2] focus:border-calm-teal outline-none px-3.5 py-2 text-sm font-bold bg-[#FAF9FC]" />
               </div>
               <button type="button" id="gen-codes-btn" class="smart-btn w-full py-3 rounded-xl bg-gradient-to-l from-calm-teal to-calm-tealDark hover:opacity-95 text-white font-black text-sm shadow-md shadow-calm-teal/20">
@@ -427,7 +435,25 @@
       return `POL-${seg(4)}-${seg(4)}`;
     }
 
+    const PLAN_META = {
+      monthly: { label: "١ مانگ (5,000 د.ع)", days: 30, price: 5000, prefix: "P1M", cls: "bg-sky-100 text-sky-900" },
+      quarterly: { label: "٣ مانگ (10,000 د.ع)", days: 90, price: 10000, prefix: "P3M", cls: "bg-amber-100 text-amber-900" },
+      annual: { label: "١ ساڵ (15,000 د.ع)", days: 365, price: 15000, prefix: "P1Y", cls: "bg-purple-100 text-purple-900" }
+    };
+
+    function getPlanBadgeHtml(plan, durationDays) {
+      let key = plan;
+      if (!PLAN_META[key]) {
+        const d = Number(durationDays) || 365;
+        key = d <= 31 ? "monthly" : d <= 100 ? "quarterly" : "annual";
+      }
+      const m = PLAN_META[key];
+      return `<span class="px-2 py-0.5 rounded-lg text-[10px] font-black ${m.cls}">${m.label}</span>`;
+    }
+
     document.getElementById("gen-codes-btn").addEventListener("click", async () => {
+      const planKey = document.getElementById("gen-code-plan").value || "annual";
+      const meta = PLAN_META[planKey] || PLAN_META.annual;
       const count = Math.max(1, Math.min(50, Number(document.getElementById("gen-code-count").value) || 1));
       const note = document.getElementById("gen-code-note").value.trim();
       const btn = document.getElementById("gen-codes-btn");
@@ -435,21 +461,22 @@
       const generated = [];
       try {
         for (let i = 0; i < count; i++) {
-          const code = randomCode();
+          const code = randomCode().replace("POL-", meta.prefix + "-");
           await setDoc(doc(db, "activationCodes", code), {
             code,
             note,
             used: false,
             revoked: false,
-            plan: "annual",
-            durationDays: 365,
+            plan: planKey,
+            durationDays: meta.days,
+            priceIQD: meta.price,
             createdAt: serverTimestamp()
           });
           generated.push(code);
         }
         document.getElementById("gen-codes-text").textContent = generated.join("\n");
         document.getElementById("gen-codes-output").classList.remove("hidden");
-        showToast(`${generated.length} کۆدی ساڵانە دروست کران ✓`);
+        showToast(`${generated.length} کۆدی ${meta.label} دروست کران ✓`);
       } catch (err) {
         showToast("هەڵە: " + err.message);
       } finally {
@@ -507,6 +534,7 @@
           <div class="min-w-0">
             <div class="flex items-center gap-2 flex-wrap">
               <span dir="ltr" class="font-mono font-black text-sm text-calm-ink">${esc(c.code || c.id)}</span>
+              ${getPlanBadgeHtml(c.plan, c.durationDays)}
               ${badge}
               ${c.note ? `<span class="text-[11px] font-bold text-calm-muted">${esc(c.note)}</span>` : ""}
             </div>
@@ -563,7 +591,7 @@
             <span class="px-2 py-0.5 rounded-lg text-[10px] font-black ${isSusp ? "bg-rose-100 text-rose-800" : "bg-emerald-100 text-emerald-800"}">${isSusp ? "ڕاگیراوە" : "چالاک"}</span>
           </div>
           <div class="flex items-center justify-between text-[11px] font-bold text-calm-muted">
-            <span dir="ltr" class="font-mono">${esc(s.code || "—")}</span>
+            <span class="flex items-center gap-1.5">${getPlanBadgeHtml(s.plan, s.durationDays)} <span dir="ltr" class="font-mono">${esc(s.code || "—")}</span></span>
             <span dir="ltr">${esc(expStr)}</span>
           </div>
           <button type="button" data-toggle-sub="${esc(s.id)}" class="smart-btn w-full py-1.5 rounded-xl text-xs font-extrabold ${isSusp ? "bg-emerald-50 text-emerald-800" : "bg-rose-50 text-rose-700"}">

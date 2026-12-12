@@ -12,7 +12,8 @@ const TAB_TITLES = {
   star: 'ئەستێرەی وانە',
   posts: 'پۆستە ڕۆژانەکان',
   arena: 'مەیدانی پێشبڕکێ',
-  feedback: 'فیدباک'
+  feedback: 'فیدباک',
+  activate: 'چالاککردن'
 };
 
 function openNavDrawer() {
@@ -39,9 +40,50 @@ function closeNavDrawer() {
   }, 240);
 }
 
+const FREE_ALLOWED_TABS = new Set(['roster', 'points', 'groups', 'activate']);
+
+window.__isProAccount = true; // Updated dynamically by firebase-sync.js
+
+function applyFreemiumNavUI(isPro) {
+  window.__isProAccount = Boolean(isPro);
+  const banner = document.getElementById('free-activation-banner');
+  const navActWrap = document.getElementById('nav-activate-wrap');
+  if (banner) banner.classList.toggle('hidden', Boolean(isPro));
+  if (navActWrap) navActWrap.classList.toggle('hidden', Boolean(isPro));
+
+  // Add subtle lock style on locked nav drawer items
+  document.querySelectorAll('.nav-tab[data-tab]').forEach(btn => {
+    const t = btn.dataset.tab;
+    const locked = !isPro && !FREE_ALLOWED_TABS.has(t);
+    btn.classList.toggle('opacity-55', locked);
+  });
+
+  // Restrict group count dropdown options > 2 when on Free Tier
+  const grpSel = document.getElementById('group-count-select');
+  if (grpSel) {
+    Array.from(grpSel.options).forEach(opt => {
+      const val = Number(opt.value);
+      opt.disabled = !isPro && val > 2;
+    });
+    if (!isPro && Number(grpSel.value) > 2) {
+      grpSel.value = '2';
+    }
+  }
+
+  // If currently on a locked tab while not Pro, move to roster
+  if (!isPro && typeof appState !== 'undefined' && !FREE_ALLOWED_TABS.has(appState.activeTab)) {
+    switchTab('roster');
+  }
+}
+window.applyFreemiumNavUI = applyFreemiumNavUI;
+
 function switchTab(tabName) {
-  if (!TAB_TITLES[tabName]) tabName = 'home';
-  if (tabName === 'posts' && currentAppLang !== 'ckb') tabName = 'home';
+  if (!TAB_TITLES[tabName]) tabName = window.__isProAccount ? 'home' : 'roster';
+  if (tabName === 'posts' && currentAppLang !== 'ckb') tabName = window.__isProAccount ? 'home' : 'roster';
+  if (!window.__isProAccount && !FREE_ALLOWED_TABS.has(tabName)) {
+    showToast('ئەم بەشە تەنها بۆ هەژماری چالاککراوە — تکایە هەژمارەکەت چالاک بکە');
+    tabName = 'activate';
+  }
   appState.activeTab = tabName;
   saveState();
 

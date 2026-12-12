@@ -273,6 +273,18 @@
     <!-- Main Workspace (Fills Remaining Viewport Height Cleanly) -->
     <main id="main-workspace" class="px-3 sm:px-5 py-3">
 
+      <!-- Always-Visible Activation Strip for Unactivated Accounts (Shown in Every Section) -->
+      <div id="free-activation-banner" class="hidden shrink-0 mb-2.5 rounded-2xl bg-gradient-to-l from-[#59449F] to-[#463480] text-white px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 shadow-sm">
+        <div class="flex items-center gap-2 min-w-0 text-xs sm:text-sm font-extrabold">
+          <span class="shrink-0">🔑</span>
+          <span id="free-banner-text" class="truncate">وەشانی خۆڕایی (١ پۆل • ١٠ قوتابی • ٢ گرووپ) — بۆ کردنەوەی هەموو بەشەکان هەژمارەکەت چالاک بکە</span>
+        </div>
+        <button type="button" onclick="playUiClick('action'); switchTab('activate');"
+          class="smart-btn shrink-0 px-3.5 py-1.5 rounded-xl bg-white hover:bg-calm-tealSoft text-calm-tealDark font-black text-xs shadow-xs">
+          چالاککردنی هەژمار ←
+        </button>
+      </div>
+
       <!-- ==================== 0. HOME DASHBOARD PANEL ==================== -->
       <section id="panel-home" class="tab-panel active">
         <div class="space-y-4 pb-2">
@@ -1109,6 +1121,104 @@
           </div>
         </div>
       </section>
+
+      <!-- ==================== 11. ACCOUNT ACTIVATION PANEL (FREEMIUM -> PRO) ==================== -->
+      <section id="panel-activate" class="tab-panel">
+        <div class="max-w-4xl w-full mx-auto space-y-4 pb-4">
+          <!-- Header & Code Form Card -->
+          <div class="calm-card rounded-3xl p-5 sm:p-7 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+              <div class="flex items-center gap-3.5">
+                <div class="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-calm-plum to-calm-teal text-white flex items-center justify-center shadow-md shadow-calm-teal/20 shrink-0">
+                  <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+                  </svg>
+                </div>
+                <div>
+                  <h2 id="panel-act-heading" class="text-xl sm:text-2xl font-black text-calm-ink">چالاککردنی هەژمار</h2>
+                  <p id="panel-act-subtitle" class="text-xs sm:text-sm font-semibold text-calm-muted mt-0.5">کۆدی چالاککردنەکەت لێرە بنووسە بۆ کردنەوەی هەموو بەشەکان و لابردنی سنووری پۆل و قوتابییان.</p>
+                </div>
+              </div>
+              <span id="panel-act-status-pill" class="self-start sm:self-center px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-black text-xs shrink-0">وەشانی خۆڕایی</span>
+            </div>
+
+            <div id="panel-act-notice" class="hidden px-4 py-3 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs sm:text-sm font-extrabold"></div>
+
+            <!-- Code Entry Form -->
+            <form id="panel-activation-form" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+              <input id="panel-activation-code-input" type="text" dir="ltr" autocomplete="off" spellcheck="false" required
+                placeholder="P1Y-XXXX-XXXX"
+                class="flex-1 rounded-2xl border-2 border-[#EAE7F2] focus:border-calm-teal outline-none px-4 py-3 text-center text-base sm:text-lg font-black tracking-widest uppercase bg-[#FAF9FC] font-mono" />
+              <button type="submit" id="panel-activation-submit-btn"
+                class="smart-btn px-7 py-3.5 rounded-2xl bg-gradient-to-l from-calm-teal to-calm-tealDark hover:opacity-95 disabled:opacity-60 text-white font-black text-sm sm:text-base shadow-md shadow-calm-teal/20 shrink-0">
+                چالاککردن ✓
+              </button>
+            </form>
+            <p id="panel-activation-status" class="text-xs sm:text-sm font-extrabold min-h-[1.25rem]"></p>
+          </div>
+
+          <!-- 3 Subscription Plans -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <div class="calm-card rounded-3xl p-5 flex flex-col justify-between space-y-3">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-calm-tealSoft text-calm-tealDark text-[11px] font-black">مانگانە</span>
+                <h3 class="text-lg font-black text-calm-ink mt-2">پلانی ١ مانگ</h3>
+                <div class="text-2xl font-black text-calm-teal mt-1">5,000 د.ع</div>
+                <p class="text-xs font-semibold text-calm-muted mt-1">٣٠ ڕۆژ دەستگەیشتنی تەواو بە هەموو بەشەکان</p>
+              </div>
+            </div>
+
+            <div class="calm-card rounded-3xl p-5 flex flex-col justify-between space-y-3">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-black">وەرزانە</span>
+                <h3 class="text-lg font-black text-calm-ink mt-2">پلانی ٣ مانگ</h3>
+                <div class="text-2xl font-black text-calm-teal mt-1">10,000 د.ع</div>
+                <p class="text-xs font-semibold text-calm-muted mt-1">٩٠ ڕۆژ دەستگەیشتنی تەواو بە داشکاندنەوە</p>
+              </div>
+            </div>
+
+            <div class="calm-card rounded-3xl p-5 border-2 border-calm-teal bg-[#FDFCFE] flex flex-col justify-between space-y-3">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-calm-teal text-white text-[11px] font-black">باشترین هەڵبژاردە</span>
+                <h3 class="text-lg font-black text-calm-ink mt-2">پلانی ١ ساڵ</h3>
+                <div class="text-2xl font-black text-calm-teal mt-1">15,000 د.ع</div>
+                <p class="text-xs font-semibold text-calm-muted mt-1">٣٦٥ ڕۆژ دەستگەیشتنی تەواو بۆ هەموو ساڵەکە</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Details to Get Activation Code -->
+          <div class="calm-card rounded-3xl p-5 sm:p-6 space-y-4">
+            <div>
+              <h3 class="text-base sm:text-lg font-black text-calm-ink">پەیوەندی بۆ بەدەستهێنانی کۆدی چالاککردن</h3>
+              <p class="text-xs sm:text-sm font-semibold text-calm-muted mt-0.5">بۆ کڕین و وەرگرتنی کۆدی هەر پلانێک، لە ڕێگەی واتسئاپ یان ئیمێڵەوە پەیوەندیمان پێوە بکە:</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <a href="https://wa.me/abdulshaheed.mohammed" target="_blank" rel="noopener noreferrer"
+                class="smart-btn flex items-center gap-3 p-4 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 transition">
+                <div class="w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.88 11.88 0 005.76 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.07 21.8h-.01a9.9 9.9 0 01-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.87 9.87 0 01-1.52-5.25c0-5.46 4.45-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 012.9 7c0 5.46-4.44 9.88-9.9 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-xs font-black text-emerald-700">واتسئاپ (WhatsApp)</div>
+                  <div dir="ltr" data-no-i18n="1" class="text-xs sm:text-sm font-black text-emerald-950 truncate text-left">wa.me/abdulshaheed.mohammed</div>
+                </div>
+              </a>
+
+              <a href="mailto:abdulshaheedhamad@gmail.com"
+                class="smart-btn flex items-center gap-3 p-4 rounded-2xl bg-calm-tealSoft/75 hover:bg-calm-tealSoft border border-calm-teal/20 text-calm-tealDark transition">
+                <div class="w-11 h-11 rounded-xl bg-calm-teal text-white flex items-center justify-center shrink-0">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-xs font-black text-calm-teal">ئیمێڵ (Email)</div>
+                  <div dir="ltr" data-no-i18n="1" class="text-xs sm:text-sm font-black text-calm-ink truncate text-left">abdulshaheedhamad@gmail.com</div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <!-- Mobile Bottom Navigation Bar (Visible only on phones < 768px) -->
@@ -1174,6 +1284,14 @@
 
     <!-- Drawer Grouped Navigation Sections -->
     <nav class="flex-1 min-h-0 overflow-y-auto px-3.5 py-4 space-y-5">
+      <!-- Activation Section Button (Visible for Unactivated Accounts) -->
+      <div id="nav-activate-wrap" class="hidden">
+        <button id="nav-activate-btn" data-tab="activate" onclick="playUiClick('tab'); switchTab('activate'); closeNavDrawer();" class="nav-tab smart-btn flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-black bg-amber-50 text-amber-900 border border-amber-200">
+          <svg class="w-5 h-5 shrink-0 text-amber-600" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
+          <span>چالاککردن</span>
+        </button>
+      </div>
+
       <!-- Primary Home Dashboard Button -->
       <div>
         <button data-tab="home" onclick="playUiClick('tab'); switchTab('home'); closeNavDrawer();" class="nav-tab smart-btn flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-black">

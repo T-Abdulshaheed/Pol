@@ -4,6 +4,11 @@
 let classModalMode = 'add';
 
 function openAddClassModal() {
+  if (!window.__isProAccount && appState.classes.length >= 1) {
+    showToast('لە وەشانی خۆڕاییدا تەنها ١ پۆل ڕێگەپێدراوە — بۆ پۆلی زیاتر هەژمارەکەت چالاک بکە');
+    switchTab('activate');
+    return;
+  }
   classModalMode = 'add';
   document.getElementById('class-modal-title').textContent = 'زیادکردنی پۆلی نوێ';
   const input = document.getElementById('class-modal-input');
@@ -147,7 +152,12 @@ document.getElementById('roster-textarea').addEventListener('input', updateRoste
 function saveRosterNames() {
   const cls = getActiveClass();
   const raw = document.getElementById('roster-textarea').value;
-  const names = raw.split(/\r?\n/).map(n => n.trim()).filter(Boolean);
+  let names = raw.split(/\r?\n/).map(n => n.trim()).filter(Boolean);
+  if (!window.__isProAccount && names.length > 10) {
+    names = names.slice(0, 10);
+    document.getElementById('roster-textarea').value = names.join('\n');
+    showToast('لە وەشانی خۆڕاییدا تەنها ١٠ قوتابی ڕێگەپێدراوە — بۆ زیاتر هەژمارەکەت چالاک بکە');
+  }
 
   const existingPool = [...cls.students];
   const updatedStudents = names.map(name => {
@@ -315,7 +325,12 @@ function shuffleArray(arr) {
 function generateRandomGroups() {
   const cls = getActiveClass();
   const countSelect = document.getElementById('group-count-select');
-  const numGroups = Math.max(2, Math.min(8, Number(countSelect.value) || 4));
+  let numGroups = Math.max(2, Math.min(8, Number(countSelect.value) || 4));
+  if (!window.__isProAccount && numGroups > 2) {
+    numGroups = 2;
+    countSelect.value = '2';
+    showToast('لە وەشانی خۆڕاییدا تەنها ٢ گرووپ ڕێگەپێدراوە — بۆ زیاتر هەژمارەکەت چالاک بکە');
+  }
   cls.groupCount = numGroups;
 
   if (cls.students.length === 0) {

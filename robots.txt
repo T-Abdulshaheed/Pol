@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /app.html
+Disallow: /arena.html
+
+Sitemap: https://t-abdulshaheed.github.io/Polekem/sitemap.xml
